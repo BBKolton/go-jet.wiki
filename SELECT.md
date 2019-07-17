@@ -1,22 +1,22 @@
 
-SELECT statement is used to retrieve records from one or more tables in PostgreSQL.
+SELECT statement is used to retrieve records from one or more tables in PostgreSQL.  
 More about SELECT statement in postgres can be found at: https://www.postgresql.org/docs/11/sql-select.html
    
 Following clauses are supported:
-- SELECT(expressions...) - expressions to form output rows of the SELECT statement.
-- DISTINCT() - remove all duplicate rows from result set
-- FROM(tableSource...) - specifies one or more source tables for the SELECT.
-- WHERE(condition) - only rows for which condition returns true will be selected.
-- GROUP BY(groupingElement, ...) -  will condense into a single row all selected rows that share the same values for the grouped expressions.
-- HAVING(condition) - eliminates group rows that do not satisfy the condition
-- ORDER BY(orderBy, ...) - causes the result rows to be sorted according to the specified expression(s)
-- LIMIT(count) - specifies the maximum number of rows to return
-- OFFSET(start) - specifies the number of rows to skip before starting to return rows
-- FOR(lockMode) - how SELECT will lock rows as they are obtained from the table   
-Lock mode can be: jet.UPDATE(), jet.NO_KEY_UPDATE(), jet.SHARE() and jet.KEY_SHARE(), with optional clauses: NOWAIT() and SKIP_LOCKED().
-- UNION(select) / UNION_ALL(select) - computes the set union of the rows returned by the involved SELECT statements
-- INTERSECT(select) / INTERSECT_ALL(select) - computes the set intersection of the rows returned by the involved SELECT statements
-- EXCEPT(select) / EXCEPT_ALL(select) - computes the set of rows that are in the result of the left SELECT statement but not in the result of the right one
+- `SELECT(expressions...)` - expressions to form output rows of the SELECT statement.
+- `DISTINCT()` - remove all duplicate rows from result set
+- `FROM(tableSource...)` - specifies one or more source tables for the SELECT.
+- `WHERE(condition)` - only rows for which condition returns true will be selected.
+- `GROUP BY(groupingElement, ...)` -  will condense into a single row all selected rows that share the same values for the grouped expressions.
+- `HAVING(condition)` - eliminates group rows that do not satisfy the condition
+- `ORDER BY(orderBy, ...)` - causes the result rows to be sorted according to the specified expression(s)
+- `LIMIT(count)` - specifies the maximum number of rows to return
+- `OFFSET(start)` - specifies the number of rows to skip before starting to return rows
+- `FOR(lockMode)` - how SELECT will lock rows as they are obtained from the table   
+Lock mode can be: `jet.UPDATE()`, `jet.NO_KEY_UPDATE()`, `jet.SHARE()` and `jet.KEY_SHARE()`, with optional clauses: `NOWAIT()` and `SKIP_LOCKED()`.
+- `UNION(select)` / `UNION_ALL(select)` - computes the set union of the rows returned by the involved SELECT statements
+- `INTERSECT(select)` / `INTERSECT_ALL(select)` - computes the set intersection of the rows returned by the involved SELECT statements
+- `EXCEPT(select)` / `EXCEPT_ALL(select)` - computes the set of rows that are in the result of the left SELECT statement but not in the result of the right one
 
 _This list might be extended with feature Jet releases._
 
