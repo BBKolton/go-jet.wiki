@@ -1,4 +1,4 @@
-* [Installation](https://github.com/go-jet/jet/wiki/Installation)
+* [Home](https://github.com/go-jet/jet/wiki/)
 * [Generator](https://github.com/go-jet/jet/wiki/Generator)
 * [Model files](https://github.com/go-jet/jet/wiki/Model-data)
 * [SQL Builder](https://github.com/go-jet/jet/wiki/SQL-Builder) 
