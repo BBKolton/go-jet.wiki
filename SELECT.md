@@ -13,16 +13,7 @@ Following clauses are supported:
 - LIMIT(count) - specifies the maximum number of rows to return
 - OFFSET(start) - specifies the number of rows to skip before starting to return rows
 - FOR(lockMode) - how SELECT will lock rows as they are obtained from the table   
-  Lock mode can be:
-   - jet.UPDATE()
-   - jet.NO_KEY_UPDATE()
-   - jet.SHARE()
-   - jet.KEY_SHARE()
-
-    Lock mode can be extended with following clauses:
-    - NOWAIT()
-    - SKIP_LOCKED()
-
+Lock mode can be: jet.UPDATE(), jet.NO_KEY_UPDATE(), jet.SHARE() and jet.KEY_SHARE(), with optional clauses: NOWAIT() and SKIP_LOCKED().
 - UNION(select) / UNION_ALL(select) - computes the set union of the rows returned by the involved SELECT statements
 - INTERSECT(select) / INTERSECT_ALL(select) - computes the set intersection of the rows returned by the involved SELECT statements
 - EXCEPT(select) / EXCEPT_ALL(select) - computes the set of rows that are in the result of the left SELECT statement but not in the result of the right one
