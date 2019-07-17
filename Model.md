@@ -88,7 +88,7 @@ Name of the constant is in format `{CamelCase(enum_name)}_{CamelCase(enum_value_
 #### Example
 
 Enum `mpaa_rating`:
-```go
+```sql
 CREATE TYPE dvds.mpaa_rating AS ENUM
     ('G', 'PG', 'PG-13', 'R', 'NC-17');
 ```
