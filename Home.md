@@ -10,8 +10,10 @@ Install jet generator to GOPATH bin folder. This will allow generating jet files
 ```sh
 go install github.com/go-jet/jet/cmd/jet
 ```
+_*Make sure GOPATH bin folder is added to the PATH environment variable._
 
-Make sure GOPATH bin folder is added to the PATH environment variable.  
+### Table of contents
+
 
 * [Home](https://github.com/go-jet/jet/wiki/)
 * [Generator](https://github.com/go-jet/jet/wiki/Generator)
