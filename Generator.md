@@ -61,7 +61,7 @@ Done
 
 The same files can be generated manually from code.
 
-```
+```go
 import "github.com/go-jet/jet/generator/postgres"
 
 ...
