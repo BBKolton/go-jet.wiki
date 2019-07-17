@@ -172,7 +172,7 @@ Sql:
 
 #### 1. Classical select statement
 Columns selected are before table source selected
-```
+```go
 SELECT(
     Payment.AllColumns,
     Customer.AllColumns,
@@ -185,7 +185,7 @@ LIMIT(30)
 
 #### 2. Jet select statement
 Table sources are before columns selected. There is no FROM.
-```
+```go
 Payment.
     INNER_JOIN(Customer, Payment.CustomerID.EQ(Customer.CustomerID))
 SELECT(
@@ -205,7 +205,7 @@ of interest, and than about the columns.
 __How to write SELECT statement with sub-queries?__
 
 Sub-queries are composed first:  
-```
+```go
 // select film_id and title from film table that have 'R' rating.
 rRatingFilms := Film.
     SELECT(
@@ -220,13 +220,13 @@ rRatingFilms := Film.
 To use sub-query columns in SELECT statement expressions we have to export column from sub-query, 
 using `From` method. 
 
-```
+```go
 rFilmId := Film.FilmID.From(rRatingFilms)  //used for join condition
 ```
 
 Now we can write:
 
-```
+```go
 query := Actor.
     INNER_JOIN(FilmActor, Actor.ActorID.EQ(FilmActor.FilmID)).
     INNER_JOIN(rRatingFilms, FilmActor.FilmID.EQ(rFilmId)).
@@ -265,7 +265,7 @@ FROM dvds.actor
 
 #### What If sub-query projection is not a column?
 For instance:
-```
+```go
 customersPayments := Payment.
     SELECT(
         Payment.CustomerID,
@@ -279,6 +279,6 @@ customerId := Payment.CustomerID.From(customersPayments)
 
 To export `"amount_sum"` from `customersPayments` sub-query we have to create column first with appropriate type and a name.
 Because SUMf produces float expression we will create FloatColumn with name of the column alias `"amount_sum"` 
-```
+```go
 amountSum := FloatColumn("amount_sum").From(customersPayments)
 ```
