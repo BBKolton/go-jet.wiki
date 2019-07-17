@@ -13,7 +13,7 @@ See below table for type mapping.
 - fields are pointer types, if they relate to column that can be NULL. 
 - fields corresponds to primary key columns are tagged with `sql:"primary_key"`.
 _This tag is used during query execution to group row results into desired arbitrary structure. 
-See more at [Execution](https://github.com/go-jet/jet/wiki/Execution)_  
+See more at [Scan to arbitrary destination](https://github.com/go-jet/jet/wiki/Scan-to-arbitrary-destination)_  
 
 
 ##### Mappings of database types to Go types
