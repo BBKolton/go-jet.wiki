@@ -11,5 +11,18 @@ Install jet generator to GOPATH bin folder. This will allow generating jet files
 go install github.com/go-jet/jet/cmd/jet
 ```
 
-Make sure GOPATH bin folder is added to the PATH environment variable.
+Make sure GOPATH bin folder is added to the PATH environment variable.  
+
+* [Home](https://github.com/go-jet/jet/wiki/)
+* [Generator](https://github.com/go-jet/jet/wiki/Generator)
+* [Model files](https://github.com/go-jet/jet/wiki/Model-data)
+* [SQL Builder](https://github.com/go-jet/jet/wiki/SQL-Builder) 
+    * [Expressions](https://github.com/go-jet/jet/wiki/Expressions)
+    * [Statements](https://github.com/go-jet/jet/wiki/Statements)
+        * [SELECT](https://github.com/go-jet/jet/wiki/SELECT)
+        * [INSERT](https://github.com/go-jet/jet/wiki/INSERT)
+        * [UPDATE](https://github.com/go-jet/jet/wiki/UPDATE)
+        * [DELETE](https://github.com/go-jet/jet/wiki/DELETE)
+        * [LOCK](https://github.com/go-jet/jet/wiki/LOCK)
+* [Scan to arbitrary destination](https://github.com/go-jet/jet/wiki/Scan-to-arbitrary-destination)
 
