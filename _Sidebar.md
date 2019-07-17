@@ -1,6 +1,6 @@
 * [Home](https://github.com/go-jet/jet/wiki/)
 * [Generator](https://github.com/go-jet/jet/wiki/Generator)
-* [Model files](https://github.com/go-jet/jet/wiki/Model)
+* [Model](https://github.com/go-jet/jet/wiki/Model)
 * [SQL Builder](https://github.com/go-jet/jet/wiki/SQL-Builder) 
     * [Expressions](https://github.com/go-jet/jet/wiki/Expressions)
     * [Statements](https://github.com/go-jet/jet/wiki/Statements)
