@@ -32,7 +32,7 @@ Field name is camel case of column name. See below table for type mapping.
 #### Example
 
 Sql table `address`:
-```
+```sql
 CREATE TABLE dvds.address
 (
     address_id serial NOT NULL DEFAULT,
@@ -49,7 +49,7 @@ CREATE TABLE dvds.address
 
 Part of the table sql builder file for table `address`. 
 
-```
+```go
 package table
 
 import (
@@ -88,13 +88,13 @@ jet.StringExpression, meaning it can be used by string expressions methods.
 #### Example
 
 Enum `mpaa_rating`:
-```
+```go
 CREATE TYPE dvds.mpaa_rating AS ENUM
     ('G', 'PG', 'PG-13', 'R', 'NC-17');
 ```
 
 Enum SQL Builder file for `mpaa_rating`:
-```
+```go
 package enum
 
 import "github.com/go-jet/jet"
