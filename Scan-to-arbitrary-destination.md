@@ -239,6 +239,7 @@ Destination type names and field names are now changed. Every type has 'My' pref
  `LastName` is now string pointer etc.  
 Because we are using custom types with changed identifier, every column has to be aliased.  
 For instance: `City.CityID.AS("my_city.id")`, ` City.City.AS("myCity.Name")` etc.  
+
 **Table names, column names and aliases doesn't have to be in a snake case. CamelCase, PascalCase or some other mixed space is also supported,
 but it is strongly recommended to use snake case for database identifiers.**
 
