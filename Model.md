@@ -1,4 +1,4 @@
-Model files are simple Go struct types used to store result of SQL queries. Model types can be used alone or combined to form complex object composition to store database query result. They are auto-generated from database tables and enums. 
+Model file contains simple Go struct type used to store result of SQL queries. Model types can be used alone or combined to form complex object composition to store database query result. They are auto-generated from database tables and enums. 
 
 ### Table model files
 
