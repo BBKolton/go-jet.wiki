@@ -24,7 +24,7 @@ _*Make sure GOPATH bin folder is added to the PATH environment variable._
 
 ### Usage
 
-The only Jet prerequisite is to have database schema already defined with tables, enums etc, so that jet
+The only Jet prerequisite is to have database schema already defined with tables, enums etc, so that `jet`
 generator can generate necessary files.
 
 - If database schema is defined use `jet` generator to generate SQL Builder and Model files. File generation is very fast, and can be added as every pre-build step. Detail info about jet generator can be found at [Generator](https://github.com/go-jet/jet/wiki/Generator).
