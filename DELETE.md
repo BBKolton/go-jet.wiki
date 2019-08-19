@@ -1,10 +1,15 @@
-DELETE statement deletes rows that satisfy the WHERE clause from the specified table. More about delete statement
-in PostgreSQL: https://www.postgresql.org/docs/11/sql-delete.html
+DELETE statement deletes rows that satisfy the WHERE clause from the specified table. 
+More about delete statement can be found at:  
+PostgreSQL: https://www.postgresql.org/docs/11/sql-delete.html  
+MySQL: https://dev.mysql.com/doc/refman/8.0/en/delete.html  
+MariaDB: https://mariadb.com/kb/en/library/delete/  
 
 Following clauses are supported:
 - `WHERE(delete_condition)` - Only rows for which delete condition returns true will be deleted.
+- `ORDER_BY()` - rows are deleted in the order that is specified. (MySQL and MariaDB only)
+- `LIMIT` - maximum number of rows to be deleted. (MySQL and MariaDB only)
 - `RETURNING(output_expression...)` - An expressions to be computed and returned by the DELETE command after each row is deleted. 
-The expression can use any column names of the table. Write _TableName_.AllColumns to return all columns.
+The expression can use any column names of the table. Use _TableName_.AllColumns to return all columns. (PostgreSQL only)
 
 ### Example
 
@@ -30,7 +35,7 @@ To execute delete statement and get sql.Result:
 res, err := deleteStmt.Exec(db)
 ```
 
-To execute delete statement and return records deleted, 
+To execute PostgreSQL delete statement and return records deleted, 
 delete statement has to have RETURNING clause:
 
 ```go

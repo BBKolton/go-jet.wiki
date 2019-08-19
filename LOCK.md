@@ -1,18 +1,24 @@
 
 LOCK statement obtains a table-level lock, waiting if necessary for any conflicting locks to be released.
-More about LOCK statement in PostgreSQL: https://www.postgresql.org/docs/11/sql-lock.html  
+More about LOCK statement in:
+PostgreSQL: https://www.postgresql.org/docs/11/sql-lock.html  
+MySQL: https://dev.mysql.com/doc/refman/8.0/en/lock-tables.html
+MariaDB: https://mariadb.com/kb/en/library/lock-tables/
 
 Following clauses are supported:
 - `IN(mode)` - mode specifies which locks this lock conflicts with.  
-Mode can be: 
-    - `jet.LOCK_ACCESS_SHARE`          
-    - `jet.LOCK_ROW_SHARE`             
-    - `jet.LOCK_ROW_EXCLUSIVE`         
-    - `jet.LOCK_SHARE_UPDATE_EXCLUSIVE`
-    - `jet.LOCK_SHARE`                 
-    - `jet.LOCK_SHARE_ROW_EXCLUSIVE`   
-    - `jet.LOCK_EXCLUSIVE`             
-    - `jet.LOCK_ACCESS_EXCLUSIVE`      
+    - For PostgreSQL mode can be: 
+        - `LOCK_ACCESS_SHARE`          
+        - `LOCK_ROW_SHARE`             
+        - `LOCK_ROW_EXCLUSIVE`         
+        - `LOCK_SHARE_UPDATE_EXCLUSIVE`
+        - `LOCK_SHARE`                 
+        - `LOCK_SHARE_ROW_EXCLUSIVE`   
+        - `LOCK_EXCLUSIVE`             
+        - `LOCK_ACCESS_EXCLUSIVE`  
+    - For MySQL and MariaDB mode can be:
+        - `READ`
+        - `WRITE`
 - `NOWAIT()` - locked table should not wait for any conflicting locks to be released. If the specified lock(s) 
 cannot be acquired immediately without waiting, the transaction is aborted.
 
@@ -22,7 +28,7 @@ cannot be acquired immediately without waiting, the transaction is aborted.
 ```go
 lockStmt := Address.
         LOCK().
-        IN(jet.LOCK_ACCESS_SHARE).
+        IN(LOCK_ACCESS_SHARE).
         NOWAIT()
 ```
 

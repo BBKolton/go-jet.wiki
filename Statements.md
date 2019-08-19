@@ -12,7 +12,7 @@ _This list might be extended with feature Jet releases._
 ### Executing statements
 
 Statements can be executed with following methods:
-- `Query(db execution.DB, destination interface{}) error` - executes statements over database connection db and maps 
+- `Query(db execution.DB, destination interface{}) error` - executes parametrized statements over database connection db and maps 
 row result result set to destination.
 - `QueryContext(db execution.DB, context context.Context, destination interface{}) error` - executes statement with a 
 context over database connection db and maps row result result set to destination.
@@ -47,5 +47,5 @@ These include but are not limited to:
 
 Statements SQL can be debugged in two ways:
 
-- `Sql() (query string, args []interface{}, err error)` - retrieves parametrized sql query with list of arguments
-- `DebugSql() (query string, err error)` - retrieves debug query where every parametrized placeholder is replaced with its argument.
+- `Sql() (query string, args []interface{})` - retrieves parametrized sql query with list of arguments
+- `DebugSql() (query string)` - retrieves debug query where every parametrized placeholder is replaced with its argument.

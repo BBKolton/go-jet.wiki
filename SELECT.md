@@ -1,6 +1,9 @@
 
 SELECT statement is used to retrieve records from one or more tables in PostgreSQL.  
-More about SELECT statement in postgres can be found at: https://www.postgresql.org/docs/11/sql-select.html
+More about SELECT statement can be found at:  
+PostgreSQL - https://www.postgresql.org/docs/11/sql-select.html  
+MySQL - https://dev.mysql.com/doc/refman/8.0/en/select.html  
+MariaDB - https://mariadb.com/kb/en/library/select/  
    
 Following clauses are supported:
 - `SELECT(expressions...)` - expressions to form output rows of the SELECT statement.
@@ -13,7 +16,8 @@ Following clauses are supported:
 - `LIMIT(count)` - specifies the maximum number of rows to return
 - `OFFSET(start)` - specifies the number of rows to skip before starting to return rows
 - `FOR(lockMode)` - how SELECT will lock rows as they are obtained from the table   
-Lock mode can be: `jet.UPDATE()`, `jet.NO_KEY_UPDATE()`, `jet.SHARE()` and `jet.KEY_SHARE()`, with optional clauses: `NOWAIT()` and `SKIP_LOCKED()`.
+PostgreSQL lock mode can be: `UPDATE()`, `NO_KEY_UPDATE()`, `SHARE()` and `KEY_SHARE()`, with optional clauses: `NOWAIT()` and `SKIP_LOCKED()`.  
+MySQL lock modes can be: `UPDATE()` and `SHARE()`, with optional clauses: `NOWAIT()` and `SKIP_LOCKED()`.
 - `UNION(select)` / `UNION_ALL(select)` - computes the set union of the rows returned by the involved SELECT statements
 - `INTERSECT(select)` / `INTERSECT_ALL(select)` - computes the set intersection of the rows returned by the involved SELECT statements
 - `EXCEPT(select)` / `EXCEPT_ALL(select)` - computes the set of rows that are in the result of the left SELECT statement but not in the result of the right one
@@ -26,8 +30,8 @@ _This list might be extended with feature Jet releases._
 
 Sample SELECT clause written in Go:
 ```
-   jet.SELECT(
-        jet.Int(1).ADD(jet.Int(12)).SUB(jet.Int(21)),                               // arbitrary expression
+   SELECT(
+        Int(1).ADD(Int(12)).SUB(Int(21)),                               // arbitrary expression
         table.Film.Name,                                                            // column
         table.Customer.FirstName.CONCAT(table.Customer.LastName).AS("FullName")     // alias
    )
@@ -141,7 +145,7 @@ OFFSET 11
 
 ```
 Go:
-.FOR(jet.NO_KEY_UPDATE().SKIP_LOCKED())
+.FOR(NO_KEY_UPDATE().SKIP_LOCKED())
 
 SQL:
 FOR NO KEY UPDATE SKIP LOCKED
@@ -156,22 +160,20 @@ UNION_ALL(SELECT(Payment.Amount).FROM(Payment))
 
 Sql:
 (
-     (
-          SELECT payment.amount AS "payment.amount"
-          FROM dvds.payment
-     )
-     UNION
-     (
-          SELECT payment.amount AS "payment.amount"
-          FROM dvds.payment
-     )
+     SELECT payment.amount AS "payment.amount"
+     FROM dvds.payment
+)
+UNION
+(
+     SELECT payment.amount AS "payment.amount"
+     FROM dvds.payment
 );
 ```
 
 ### Two forms of select statements in Jet
 
 #### 1. Classical select statement
-Columns selected are before table source selected
+Columns selected are before table sources(`FROM` clause)
 ```go
 SELECT(
     Payment.AllColumns,
@@ -184,7 +186,7 @@ LIMIT(30)
 ```
 
 #### 2. Jet select statement
-Table sources are before columns selected. There is no FROM.
+Table sources are before columns selected. There is no `FROM` clause.
 ```go
 Payment.
     INNER_JOIN(Customer, Payment.CustomerID.EQ(Customer.CustomerID))

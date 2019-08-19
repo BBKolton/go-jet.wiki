@@ -16,7 +16,7 @@ _This tag is used during query execution to group row results into desired arbit
 See more at [Scan to arbitrary destination](https://github.com/go-jet/jet/wiki/Scan-to-arbitrary-destination)_  
 
 
-##### Mappings of database types to Go types
+##### Mappings of Postgres database types to Go types
 
 | Database type(postgres)                         | Go type                                            |
 | ----------------------------------------------- | -------------------------------------------------- |
@@ -33,9 +33,29 @@ See more at [Scan to arbitrary destination](https://github.com/go-jet/jet/wiki/S
 | text, character, character varying,             |                                                    |
 | and all remaining types                         |  string                                            |
 
+##### Mappings of MySQL and MariaDB database types to Go types
+
+| Database type(postgres)                         | Go type                                            |
+| ----------------------------------------------- | -------------------------------------------------- |
+| boolean or BIT(1)                               |  bool                                              |
+| tinylint [unsigned]                             |  [u]int8                                           |
+| smallint [unsigned]                             |  [u]int16                                          |
+| mediumint [unsigned]                            |  [u]int32                                          |
+| integer [unsigned]                              |  [u]int32                                          |
+| bigint  [unsigned]                              |  [u]int64                                          |
+| real                                            |  float32                                           |
+| numeric, decimal, double precision              |  float64                                           |
+| date, time, datetime, timestamp                 |  time.Time                                         |
+| binary, varbinary, tinyblob, blob,              |                                                    |
+| mediumblob, longblob                            |  []byte                                            |
+| enum                                            |  table name + enum name                            |
+| text, character, character varying,             |                                                    |
+| and all remaining types                         |  string                                            |
+
+
 #### Example:
 
-Sql table `address`:
+PostgreSQL table `address`:
 ```sql
 CREATE TABLE dvds.address
 (
@@ -76,7 +96,9 @@ type Address struct {
 
 Following rules are applied to generate model files from database enums:
 
-- for every enum there is one Go file generated. File name is a snake case of enum name. 
+- for every enum there is one Go file generated. 
+    - PostgreSQL: File name is a snake case of `enum name`.
+    - MySQL or MariaDB: File name is snake case of `table name` + `enum name`. 
 - every file contains one renamed string type. Type name is a camel case of enum name.
 Package name is always `model`.
 Enum type has two helper methods to: 
@@ -87,7 +109,7 @@ Name of the constant is in format `{CamelCase(enum_name)}_{CamelCase(enum_value_
 
 #### Example
 
-Enum `mpaa_rating`:
+PostgreSQL:
 ```sql
 CREATE TYPE dvds.mpaa_rating AS ENUM
     ('G', 'PG', 'PG-13', 'R', 'NC-17');
@@ -134,6 +156,56 @@ func (e *MpaaRating) Scan(value interface{}) error {
 }
 
 func (e MpaaRating) String() string {
+	return string(e)
+}
+```
+
+MySQL or MariaDB:
+```sql
+CREATE TABLE film (
+  rating ENUM('G','PG','PG-13','R','NC-17') DEFAULT 'G'
+)
+```
+
+```go
+package model
+
+import "errors"
+
+type FilmRating string
+
+const (
+	FilmRating_G    FilmRating = "G"
+	FilmRating_Pg   FilmRating = "PG"
+	FilmRating_Pg13 FilmRating = "PG-13"
+	FilmRating_R    FilmRating = "R"
+	FilmRating_Nc17 FilmRating = "NC-17"
+)
+
+func (e *FilmRating) Scan(value interface{}) error {
+	if v, ok := value.(string); !ok {
+		return errors.New("jet: Invalid data for FilmRating enum")
+	} else {
+		switch string(v) {
+		case "G":
+			*e = FilmRating_G
+		case "PG":
+			*e = FilmRating_Pg
+		case "PG-13":
+			*e = FilmRating_Pg13
+		case "R":
+			*e = FilmRating_R
+		case "NC-17":
+			*e = FilmRating_Nc17
+		default:
+			return errors.New("jet: Inavlid data " + string(v) + "for FilmRating enum")
+		}
+
+		return nil
+	}
+}
+
+func (e FilmRating) String() string {
 	return string(e)
 }
 ```

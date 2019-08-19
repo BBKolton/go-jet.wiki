@@ -1,12 +1,16 @@
 UPDATE changes the values of the specified columns in all rows that satisfy the condition.
-More about UPDATE statement in PostgreSQL: https://www.postgresql.org/docs/11/sql-update.html
+More about UPDATE statement can be found at:  
+PostgreSQL - https://www.postgresql.org/docs/11/sql-update.html  
+MySQL - https://dev.mysql.com/doc/refman/8.0/en/update.html  
+MariaDB - https://mariadb.com/kb/en/library/update/
 
 Following clauses are supported:
 - `UPDATE(columns...)` - list of columns to update
 - `SET(values...)` - list of values for columns
 - `MODEL(model)` - list of values for columns will be extracted from model object
 - `WHERE(condition)` - only rows for which condition returns true will be updated.
-- `RETURNING(output_expression...)` - An expressions to be computed and returned by the UPDATE statement after each row is updated. Expressions can use any column names of the table.    
+- `RETURNING(output_expression...)` - An expressions to be computed and returned by the UPDATE statement after each 
+row is updated. Expressions can use any column names of the table. (PostgreSQL only)  
 
 _*This list might be extended with feature Jet releases._ 
 
@@ -59,7 +63,7 @@ To execute update statement and get sql.Result:
 res, err := updateStmt.Exec(db)
 ```
 
-To execute update statement and return row records updated, statement has to have RETURNING clause:
+To execute PostgreSQL update statement and return row records updated, statement has to have RETURNING clause:
 ```go
 updateStmt := Link.
     UPDATE(Link.MutableColumns).

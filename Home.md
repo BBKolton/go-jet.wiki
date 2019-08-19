@@ -1,3 +1,13 @@
+## Jet
+Jet is a framework for writing type-safe SQL queries in Go, with ability to easily 
+convert database query result to desired arbitrary structure. Jet currently supports PostgreSQL, MySQL and MariaDB.
+Support for additional databases will be added in future jet releases.
+
+Jet is the easiest and fastest way to write complex SQL queries and map database query result 
+into complex object composition destination.
+![jet](./image/jet.png)
+
+
 ### Installation
 
 Use the bellow command to install jet

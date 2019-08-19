@@ -1,7 +1,9 @@
 
-
 INSERT statement is used to insert a single record or multiple records 
-into a table. More about PostgreSQL INSERT statement can be found here: https://www.postgresql.org/docs/11/sql-insert.html
+into a table. More about INSERT statement can be found here:  
+PostgreSQL - https://www.postgresql.org/docs/11/sql-insert.html  
+MySQL - https://dev.mysql.com/doc/refman/8.0/en/insert.html  
+MariaDB - https://mariadb.com/kb/en/library/update/  
 
 Following clauses are supported:
 - `INSERT(columns...)` - list of columns for insert
@@ -10,7 +12,7 @@ Following clauses are supported:
 - `MODELS([]model)`  - list of values for columns will be extracted from list of model objects
 - `QUERY(select)` - select statement that supplies the rows to be inserted.
 - `RETURNING(output_expression...)` - An expressions to be computed and returned by the INSERT statement after each row is inserted.
-The expressions can use any column names of the table. Write _TableName_.AllColumns to return all columns.
+The expressions can use any column names of the table. Use _TableName_.AllColumns to return all columns. (PostgreSQL only)
 
 
 _This list might be extended with feature Jet releases._ 
@@ -111,7 +113,7 @@ To execute insert statement and get sql.Result:
 res, err := insertStmt.Exec(db)
 ```
 
-To execute insert statement and return row records inserted, insert statement has to have RETURNING clause:
+To execute PostgreSQL insert statement and return row records inserted, insert statement has to have RETURNING clause:
 ```go
 insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
     VALUES(100, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
