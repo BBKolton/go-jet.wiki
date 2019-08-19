@@ -9,4 +9,4 @@
         * [UPDATE](https://github.com/go-jet/jet/wiki/UPDATE)
         * [DELETE](https://github.com/go-jet/jet/wiki/DELETE)
         * [LOCK](https://github.com/go-jet/jet/wiki/LOCK)
-* [Scan to arbitrary destination](https://github.com/go-jet/jet/wiki/Scan-to-arbitrary-destination)
+* [Scan to arbitrary destination](https://github.com/go-jet/jet/wiki/Query-Execution-Mapping-(QEM))
