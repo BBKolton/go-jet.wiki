@@ -1,8 +1,7 @@
-## Scan to arbitrary destination
 
 Statements `Query` and `QueryContext` methods perform scan and grouping of row result to arbitrary destination structure.
 
-- `Query(db execution.DB, destination interface{}) error` - executes statements over database connection db and stores row result in `destination`.
+- `Query(db execution.DB, destination interface{}) error` - executes statements over database connection db and stores row results in `destination`.
 - `QueryContext(db execution.DB, context context.Context, destination interface{}) error` - executes statement with a context over database connection db and stores row result in `destination`.
 
 Destination can be either a pointer to struct or a pointer to slice of structs.
@@ -30,7 +29,7 @@ stmt := City.
     WHERE(City.City.EQ(String("London")).OR(City.City.EQ(String("York")))).
     ORDER_BY(City.CityID, Address.AddressID, Customer.CustomerID)
 ```
-_Note that we are using jet select statement format([TODO]())_
+_Note that we are using [jet select](https://github.com/go-jet/jet/wiki/SELECT#2-jet-select-statement) statement format_
 
 Debug sql of above statement:
 ```sql
