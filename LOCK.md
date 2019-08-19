@@ -1,9 +1,9 @@
 
-LOCK statement obtains a table-level lock, waiting if necessary for any conflicting locks to be released.
-More about LOCK statement in:
-PostgreSQL: https://www.postgresql.org/docs/11/sql-lock.html  
-MySQL: https://dev.mysql.com/doc/refman/8.0/en/lock-tables.html
-MariaDB: https://mariadb.com/kb/en/library/lock-tables/
+LOCK statement obtains a table-level lock, waiting if necessary for any conflicting locks to be released.  
+More about LOCK statement can be found:  
+PostgreSQL - https://www.postgresql.org/docs/11/sql-lock.html  
+MySQL - https://dev.mysql.com/doc/refman/8.0/en/lock-tables.html  
+MariaDB - https://mariadb.com/kb/en/library/lock-tables/  
 
 Following clauses are supported:
 - `IN(mode)` - mode specifies which locks this lock conflicts with.  
