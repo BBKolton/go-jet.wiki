@@ -85,7 +85,7 @@ Key:                                        Object:
 (City(312))                              -> (*struct { model.City; Customers []struct { model.Customer; Address model.Address } })
 (City(312)),(Customer(252),Address(256)) -> (*struct { model.Customer; Address model.Address })
 ```
-After row 2 processing only one object is stored to cache, because city with city_id 312 is already in cache.
+After row 2 processing only one new object is stored to cache, because city with city_id 312 is already in cache.
 ```
 Key:                                        Object:
 (City(312))                              -> pulled from cache
