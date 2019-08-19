@@ -161,7 +161,7 @@ SQL builder expression type changes accordingly to database type.
 | CAST(exp).AS_TEXT()            | `CAST(table.Film.Description).AS_TEXT()`           | `film.description::text`                        |
 | CAST(exp).AS_DATE()            | `CAST(table.Film.Description).AS_DATE()`           | `film.description::date`                        |
 | CAST(exp).AS_TIME()            | `CAST(table.Film.Description).AS_TIME()`           | `film.description::time without time zone`      |
-| CAST(exp).AS_TIMEZ()           | `CAST(table.Film.Description).AS_TIMEZ()          | `film.description::time with time zone`          |
+| CAST(exp).AS_TIMEZ()           | `CAST(table.Film.Description).AS_TIMEZ()`          | `film.description::time with time zone`          |
 | CAST(exp).AS_TIMESTAMP()       | `CAST(table.Film.Description).AS_TIMESTAMP()`      | `film.description::timestamp without time zone` |
 | CAST(exp).AS_TIMESTAMPZ()      | `CAST(table.Film.Description).AS_TIMESTAMPZ()`     | `film.description::timestamp with time zone`    |
 
