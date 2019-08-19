@@ -5,8 +5,7 @@ convert database query result to desired arbitrary structure.
 Jet currently supports `PostgreSQL`, `MySQL` and `MariaDB`. Support for additional databases will be added in future releases.
 
 Jet is the easiest and fastest way to write complex SQL queries and map database query result 
-into complex object composition.  
-__It is not an ORM.__  
+into complex object composition. __It is not an ORM.__  
 ![jet](./image/jet.png)  
  
 ### Installation
