@@ -1,6 +1,6 @@
 
-INSERT statement is used to insert a single record or multiple records 
-into a table. More about INSERT statement can be found here:  
+INSERT statement is used to insert a single record or multiple records into a table.  
+More about INSERT statement can be at:  
 PostgreSQL - https://www.postgresql.org/docs/11/sql-insert.html  
 MySQL - https://dev.mysql.com/doc/refman/8.0/en/insert.html  
 MariaDB - https://mariadb.com/kb/en/library/update/  
