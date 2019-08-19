@@ -47,7 +47,7 @@ To write SQL queries for MySQL and MariaDB import:
 ```
 _*Dot import so that Go code resemble as much as native SQL. Dot import is not mandatory._
 
-Write SQL and store result into desired destination:
+- Write SQL: 
 ```go
 // sub-query
 rRatingFilms := SELECT(
@@ -73,7 +73,9 @@ query := SELECT(
 	     INNER_JOIN(Actor, Actor.ActorID.EQ(FilmActor.ActorID)
         ).
 	ORDER_BY(rFilmID, Actor.ActorID)
-
+```
+- Store result into desired destination:
+```go
 var dest []struct {
 	model.Film
 
