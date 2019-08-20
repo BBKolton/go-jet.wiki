@@ -48,7 +48,7 @@ connection parameters and root destination folder path for generated files.
 Assuming we are running local postgres database, with user `jet`, password `pass`, database `jetdb` and schema `dvds`, we will use this command:
 
 ```sh
-jet -host=localhost -port=5432 -user=jet -password=pass -dbname=jetdb -schema=dvds -path=./gen
+jet -source=PostgreSQL -host=localhost -port=5432 -user=jet -password=pass -dbname=jetdb -schema=dvds -path=./gen
 ```
 ```sh
 Connecting to postgres database: host=localhost port=5432 user=jet password=pass dbname=jetdb sslmode=disable 
