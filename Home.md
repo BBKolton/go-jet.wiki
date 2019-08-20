@@ -63,6 +63,7 @@ rRatingFilms := SELECT(
 	       WHERE(Film.Rating.EQ(enum.FilmRating.R)).
 	       AsTable("rFilms")
 
+// export column from sub-query
 rFilmID := Film.FilmID.From(rRatingFilms)
 
 // main-query
