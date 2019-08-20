@@ -24,13 +24,17 @@ _*Make sure GOPATH bin folder is added to the PATH environment variable._
 
 ### Usage
 
-The only Jet prerequisite is to have database schema already defined with tables, enums etc, so that `jet`
-generator can generate necessary files.
-
-- If database schema is defined use `jet` generator to generate SQL Builder and Model files. File generation is very fast, and can be added as every pre-build step. Detail info about jet generator can be found at [Generator](https://github.com/go-jet/jet/wiki/Generator).
 
 
-- Then next step is to import generated SQL Builder and Model files and write SQL queries in Go:
+Jet requires already defined database schema(with tables, enums etc), so that `jet` generator can generate SQL Builder and Model files. File generation is very fast, and can be added as every pre-build step. 
+Sample command:
+```sh
+jet -source=PostgreSQL -host=localhost -port=5432 -user=jet -password=pass -dbname=jetdb -schema=dvds -path=./gen
+```
+Detail info about jet generator can be found at [Generator](https://github.com/go-jet/jet/wiki/Generator).
+
+
+Then next step is to import generated SQL Builder and Model files and write SQL queries in Go:
 ```go
 import . "some_path/.gen/jetdb/dvds/table"
 import "some_path/.gen/jetdb/dvds/model"
@@ -47,7 +51,7 @@ To write SQL queries for MySQL and MariaDB import:
 ```
 _*Dot import so that Go code resemble as much as native SQL. Dot import is not mandatory._
 
-- Write SQL: 
+Write SQL: 
 ```go
 // sub-query
 rRatingFilms := SELECT(
@@ -74,7 +78,7 @@ query := SELECT(
         ).
 	ORDER_BY(rFilmID, Actor.ActorID)
 ```
-- Store result into desired destination:
+Store result into desired destination:
 ```go
 var dest []struct {
 	model.Film
