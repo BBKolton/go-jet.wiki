@@ -109,10 +109,10 @@ GROUP BY film.length
 ##### 6. HAVING clause
 ```
 Go:
-.HAVING(Film.Length.GT(Int(150))
+.HAVING(SUMi(Film.Length).GT(Int(150))
 
 SQL:
-HAVING film.length > 150
+HAVING SUMi(film.length) > 150
 ```
 
 ##### 7. ORDER BY clause
