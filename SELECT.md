@@ -112,7 +112,7 @@ Go:
 .HAVING(SUMi(Film.Length).GT(Int(150))
 
 SQL:
-HAVING SUMi(film.length) > 150
+HAVING SUM(film.length) > 150
 ```
 
 ##### 7. ORDER BY clause
