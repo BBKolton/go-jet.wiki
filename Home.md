@@ -7,7 +7,11 @@ Jet currently supports `PostgreSQL`, `MySQL` and `MariaDB`. Future releases will
 Jet is the easiest and fastest way to write complex SQL queries and map database query result 
 into complex object composition. __It is not an ORM.__  
 ![jet](./image/jet.png)  
- 
+
+### Motivation
+
+https://medium.com/@go.jet/jet-5f3667efa0cc 
+
 ### Installation
 
 Use the bellow command to install jet
