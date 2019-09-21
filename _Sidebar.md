@@ -9,4 +9,4 @@
         * [UPDATE](https://github.com/go-jet/jet/wiki/UPDATE)
         * [DELETE](https://github.com/go-jet/jet/wiki/DELETE)
         * [LOCK](https://github.com/go-jet/jet/wiki/LOCK)
-* [Query Execution Mapping (QEM)](https://github.com/go-jet/jet/wiki/Query-Execution-Mapping-(QEM))
+* [Query Execution Mapping (QEM)](https://github.com/go-jet/jet/wiki/Query-Result-Mapping-(QRM))
