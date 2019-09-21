@@ -420,4 +420,23 @@ type MyCity struct {
     Customers []MyCustomer
 }
 ```
+### Specifying primary keys
 
+Model types generated from database views does not contain any field with `primary_key` tag. Because there is no `primary_key` field those types can not be used as a grouping destination. For instance:
+
+```go
+var dest []struct {
+    model.ActorInfo       // <- view model file, without `primary_key` fields
+    Films []model.Film    
+}
+```
+Querying into above destination would not give correct result, because `Films` slice does not know to which `ActorInfo` it relates.  
+To overcome this issue, we have to manually specify primary keys for view model files.
+
+```go
+var dest []struct {
+    model.ActorInfo     `sql:"primary_key=ID"`    //coma separated list of field names
+    Films []model.Film    
+}
+```
+Above tag can be used to set new primary key fields on a model type with already defined primary key fields.
