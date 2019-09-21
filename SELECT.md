@@ -12,6 +12,7 @@ Following clauses are supported:
 - `WHERE(condition)` - only rows for which condition returns true will be selected.
 - `GROUP BY(groupingElement, ...)` -  will condense into a single row all selected rows that share the same values for the grouped expressions.
 - `HAVING(condition)` - eliminates group rows that do not satisfy the condition
+- `WINDOW(name)` - starts composing name window definition
 - `ORDER BY(orderBy, ...)` - causes the result rows to be sorted according to the specified expression(s)
 - `LIMIT(count)` - specifies the maximum number of rows to return
 - `OFFSET(start)` - specifies the number of rows to skip before starting to return rows
@@ -26,7 +27,7 @@ _This list might be extended with feature Jet releases._
 
 ### Examples per clause
 
-##### 1. SELECT clause
+#### SELECT clause
 
 Sample SELECT clause written in Go:
 ```go
@@ -48,7 +49,7 @@ SELECT 1 + 12 - 21,
 `film.name AS "film.name"` - column names are aliased by default. Alias is used during execution to map row result to 
 appropriate `model` structure.   
 
-##### 2. DISTINCT clause
+#### DISTINCT clause
 
 ```go
 SELECT(Film.Name).
@@ -60,7 +61,7 @@ Raw SQL:
 SELECT DISTINCT film.name
 ```
 
-##### 3. FROM clause
+#### FROM clause
 
 ```go
 Go:
@@ -77,7 +78,7 @@ SQL:
        INNER JOIN Language ON (Language.LanguageID = Film.FilmID)
 ```
 
-##### 4. WHERE clause
+#### WHERE clause
 
 ```go
 Go:
@@ -88,7 +89,7 @@ SQL:
 WHERE film.length > 150
 ```
 
-##### 5. GROUP BY clause
+#### GROUP BY clause
 ```go
 Go:
 .GROUP_BY(Film.Length)
@@ -97,8 +98,35 @@ Go:
 SQL:
 GROUP BY film.length
 ```
-
-##### 6. HAVING clause
+#### WINDOW
+```go
+Payment.SELECT(
+        AVG(Payment.Amount).OVER(),
+        ROW_NUMBER().OVER(Window("w1")),
+        RANK().OVER(
+            Window("w2").
+            ORDER_BY(Payment.CustomerID).
+            RANGE(PRECEDING(UNBOUNDED), FOLLOWING(UNBOUNDED)),
+        ),
+        AVG(Payment.Amount).OVER(Window("w3").ROWS(PRECEDING(1), FOLLOWING(2))),
+    ).
+    WHERE(Payment.PaymentID.LT(Int(10))).
+    WINDOW("w1").AS(PARTITION_BY(Payment.PaymentDate)).
+    WINDOW("w2").AS(Window("w1")).
+    WINDOW("w3").AS(Window("w2").ORDER_BY(Payment.CustomerID)).
+    ORDER_BY(Payment.CustomerID)
+```
+```sql
+SELECT AVG(payment.amount) OVER (),
+     ROW_NUMBER() OVER (w1),
+     RANK() OVER (w2 ORDER BY payment.customer_id RANGE BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING),
+     AVG(payment.amount) OVER (w3 ROWS BETWEEN 1 PRECEDING AND 2 FOLLOWING)
+FROM dvds.payment
+WHERE payment.payment_id < 10
+WINDOW w1 AS (PARTITION BY payment.payment_date), w2 AS (w1), w3 AS (w2 ORDER BY payment.customer_id)
+ORDER BY payment.customer_id;
+```
+#### HAVING clause
 ```go
 Go:
 .HAVING(SUMi(Film.Length).GT(Int(150))
@@ -108,7 +136,7 @@ SQL:
 HAVING SUM(film.length) > 150
 ```
 
-##### 7. ORDER BY clause
+#### ORDER BY clause
 ```go
 Go:
 .ORDER_BY(Film.Length)
@@ -117,7 +145,7 @@ Go:
 SQL:
 ORDER BY film.length
 ```
-##### 8. LIMIT clause
+#### LIMIT clause
 ```go
 Go:
 .LIMIT(11)
@@ -127,7 +155,7 @@ SQL:
 LIMIT 11
 ```
 
-##### 9. OFFSET clause
+#### OFFSET clause
 ```go
 Go:
 .OFFSET(11)
@@ -137,7 +165,7 @@ SQL:
 OFFSET 11
 ```
 
-##### 9. FOR clause 
+#### FOR clause 
 
 ```go
 Go:
@@ -148,7 +176,7 @@ SQL:
 FOR NO KEY UPDATE SKIP LOCKED
 ```
 
-##### 10. Set clauses (UNION, UNION_ALL, INTERSECT, INTERSECT_ALL, EXCEPT, EXCEPT_ALL)
+#### 10. Set clauses (UNION, UNION_ALL, INTERSECT, INTERSECT_ALL, EXCEPT, EXCEPT_ALL)
 
 ```go
 Go:
