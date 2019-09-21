@@ -53,12 +53,14 @@ jet -source=PostgreSQL -host=localhost -port=5432 -user=jet -password=pass -dbna
 ```sh
 Connecting to postgres database: host=localhost port=5432 user=jet password=pass dbname=jetdb sslmode=disable 
 Retrieving schema information...
-    FOUND 15  table(s),  1  enum(s)
+	FOUND 15 table(s), 7 view(s), 1 enum(s)
 Destination directory: ./gen/jetdb/dvds
-Cleaning up schema destination directory...
+Cleaning up destination directory...
 Generating table sql builder files...
-Generating table model files...
+Generating view sql builder files...
 Generating enum sql builder files...
+Generating table model files...
+Generating view model files...
 Generating enum model files...
 Done
 ```   
@@ -75,12 +77,13 @@ jet -source=MySQL -host=localhost -port=3306 -user=jet -password=pass -dbname=dv
 ```sh
 Connecting to MySQL database: jet:pass@tcp(localhost:3306)/dvds
 Retrieving database information...
-        FOUND 16 table(s),  1 enum(s)
+        FOUND 16 table(s), 7 view(s), 1 enum(s)
 Destination directory: gen/dvds
-Cleaning up destination directory...
 Generating table sql builder files...
-Generating table model files...
+Generating view sql builder files...
 Generating enum sql builder files...
+Generating table model files...
+Generating view model files...
 Generating enum model files...
 Done
 ```
@@ -120,31 +123,34 @@ err = mysql.Generate("./.gen", mysql.DBConnection{
 
 
 Whether the files are generated from command line or from the code, generator will:
-- connect to database and retrieve information about the _tables_ and _enums_
+- connect to database and retrieve information about the _tables_, _views_ and _enums_
 - delete everything in destination folder
-- table and enum information are used as a template to generate two types of Go files:
-  * SQL Builder files - used to write type safe SQL statements in Go (`enum` and `table` package)
+- table, view, and enum information are used as a template to generate two types of Go files:
+  * SQL Builder files - used to write type safe SQL statements in Go (`table`, `view` and `enum` package)
   * Model files - used to combine and store result from database queries (`model` package)
 
 Generated files folder structure will look like this:  
 ##### PostgreSQL:
 ```
-|-- gen                               # destination folder
+|-- gen                               # -path
 |   `-- jetdb                         # database name
 |       `-- dvds                      # schema name
-|           |-- enum                  # sql builder folder for enums
+|           |-- enum                  # sql builder package for enums
 |           |   |-- mpaa_rating.go
-|           |-- table                 # sql builder folder for tables
+|           |-- table                 # sql builder package for tables
 |               |-- actor.go
 |               |-- address.go
-|               |-- film.go
-                ...
-|           |-- model                 # Plain Old Data for every enum and table
+|               |-- category.go
+|               ...
+|           |-- view                 # sql builder package for views
+|               |-- actor_info.go
+|               |-- film_list.go
+|               ...
+|           |-- model                 # data model types for each table, view and enum
 |           |   |-- actor.go
 |           |   |-- address.go
-|           |   |-- film.go
-                ...
-
+|           |   |-- mpaa_rating.go
+|           |   ...
 ```
 
 ##### MySQL or MariaDB:
@@ -158,10 +164,14 @@ Generated files folder structure will look like this:
 |           |-- address.go
 |           |-- film.go
             ...
+|       |-- view                 # sql builder package for views
+|           |-- actor_info.go
+|           |-- film_list.go
+|           ...
 |       |-- model                 # Plain Old Data for every enum and table
-|       |   |-- actor.go
-|       |   |-- address.go
-|       |   |-- film.go
-                ...
+|           |-- actor.go
+|           |-- address.go
+|           |-- film.go
+            ...
 
 ```
