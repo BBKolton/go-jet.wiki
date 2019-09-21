@@ -1,8 +1,8 @@
-Model file contains simple Go struct type used to store result of SQL queries. Model types can be used alone or combined to form complex object composition to store database query result. They are auto-generated from database tables and enums. 
+Model file contains simple Go struct type used to store result of SQL queries. Model types can be used alone or combined to form complex object composition to store database query result. They are auto-generated from database tables, views and enums. 
 
-### Table model files
+### Table and view model files
 
-Following rules are applied to generate model types from database tables:
+Following rules are applied to generate model types from database tables and views:
 
 - for every table there is one Go file generated. File name is in snake case of the table name. 
 - every model file contains one struct type. Type name is a camel case of table name. Package name
@@ -11,9 +11,8 @@ is always `model`.
 See below table for type mapping.
 - fields are pointer types, if they relate to column that can be NULL. 
 - fields corresponds to primary key columns are tagged with `sql:"primary_key"`.
-_This tag is used during query execution to group row results into desired arbitrary structure. 
-See more at [Scan to arbitrary destination](https://github.com/go-jet/jet/wiki/Scan-to-arbitrary-destination)_  
-
+This tag is used during query execution to group row results into desired arbitrary structure. 
+See more at [Query Result Mapping (QRM)](https://github.com/go-jet/jet/wiki/Query-Result-Mapping-(QRM))  
 
 ##### Mappings of Postgres database types to Go types
 
