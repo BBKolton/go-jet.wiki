@@ -12,13 +12,13 @@ _This list might be extended with feature Jet releases._
 ### Executing statements
 
 Statements can be executed with following methods:
-- `Query(db qrm.DB, dest interface{}) error` - executes statement over database connection db and maps 
-result set to destination.
+- `Query(db qrm.DB, dest interface{}) error` - executes statement over database connection `db` and maps 
+result set to destination `dest`.
 - `QueryContext(context context.Context, db qrm.DB, dest interface{}) error` - executes statement with a 
-context over database connection db and maps result set to destination.
-- `Exec(db qrm.DB) (sql.Result, error)` - executes statement over db connection and returns `sql.Result`.
+context over database connection `db` and maps result set to destination `dest`.
+- `Exec(db qrm.DB) (sql.Result, error)` - executes statement over database connection `db` and returns `sql.Result`.
 - `ExecContext(context context.Context, db qrm.DB) (sql.Result, error)` - executes statement with context over 
-db connection and returns `sql.Result`.
+database connection `db` and returns `sql.Result`.
 
 Each execution method first creates parameterized sql query with list of arguments and then initiates appropriate call on database connection `db qrm.DB`. 
 
