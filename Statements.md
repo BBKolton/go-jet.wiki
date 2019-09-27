@@ -12,21 +12,21 @@ _This list might be extended with feature Jet releases._
 ### Executing statements
 
 Statements can be executed with following methods:
-- `Query(db execution.DB, destination interface{}) error` - executes parametrized statements over database connection db and maps 
-row result result set to destination.
-- `QueryContext(db execution.DB, context context.Context, destination interface{}) error` - executes statement with a 
-context over database connection db and maps row result result set to destination.
-- `Exec(db execution.DB) (sql.Result, error)` - executes statement over db connection and returns `sql.Result`.
-- `ExecContext(db execution.DB, context context.Context) (sql.Result, error)` - executes statement with context over 
+- `Query(db qrm.DB, dest interface{}) error` - executes statement over database connection db and maps 
+result set to destination.
+- `QueryContext(context context.Context, db qrm.DB, dest interface{}) error` - executes statement with a 
+context over database connection db and maps result set to destination.
+- `Exec(db qrm.DB) (sql.Result, error)` - executes statement over db connection and returns `sql.Result`.
+- `ExecContext(context context.Context, db qrm.DB) (sql.Result, error)` - executes statement with context over 
 db connection and returns `sql.Result`.
 
-Each execution method first creates parametrized sql query with list of arguments and then initiates query on database connection.
-Exec and ExecContext are just a wrappers around database `Exec` and `ExecContext`.
+Each execution method first creates parameterized sql query with list of arguments and then initiates appropriate call on database connection `db qrm.DB`. 
 
-`Query` and `QueryContext` are bit more complex, the are wrappers around database `Query` and `QueryContext`, 
-but they also perform grouping of row result to arbitrary `destination` structure. 
+Exec and ExecContext are just a wrappers around `db qrm.DB` call to `Exec` and `ExecContext`.
 
-Database connection can be of any type that implements following interface:
+`Query` and `QueryContext` are Query Result Mapping (QRM) methods. They execute statement over `db qrm.DB` with `Query` or `QueryContext` methods while performing grouping of each row result into the `destination`. 
+
+Database connection `db qrm.DB` can be of any type that implements following interface:
 
 ```go
 type DB interface {
@@ -45,7 +45,7 @@ These include but are not limited to:
 
 ### Debugging statements
 
-Statements SQL can be debugged in two ways:
+Statements generated SQL can be viewed by two methods:
 
 - `Sql() (query string, args []interface{})` - retrieves parametrized sql query with list of arguments
-- `DebugSql() (query string)` - retrieves debug query where every parametrized placeholder is replaced with its argument.
+- `DebugSql() (query string)` - retrieves debug query where every parametrized placeholder is replaced with its argument textual represenatation.
