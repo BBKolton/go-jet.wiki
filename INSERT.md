@@ -113,7 +113,7 @@ To execute insert statement and get sql.Result:
 res, err := insertStmt.Exec(db)
 ```
 
-To execute PostgreSQL insert statement and return row records inserted, insert statement has to have RETURNING clause:
+To executw insert statement and return row records inserted, insert statement has to have RETURNING clause:
 ```go
 insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
     VALUES(100, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
