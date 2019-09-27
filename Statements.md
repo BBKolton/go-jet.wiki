@@ -45,7 +45,7 @@ These include but are not limited to:
 
 ### Debugging statements
 
-Statements generated SQL can be viewed by two methods:
+SQL generated from the statement can be seen by:
 
-- `Sql() (query string, args []interface{})` - retrieves parametrized sql query with list of arguments
+- `Sql() (query string, args []interface{})` - retrieves parameterized sql query with list of arguments
 - `DebugSql() (query string)` - retrieves debug query where every parametrized placeholder is replaced with its argument textual represenatation.
