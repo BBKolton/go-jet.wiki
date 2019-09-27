@@ -1,8 +1,8 @@
 
 `Query` and `QueryContext` statement methods perform scan and grouping of each row result to arbitrary destination structure.
 
-- `Query(db execution.DB, destination interface{}) error` - executes statements over database connection db and stores row results in `destination`.
-- `QueryContext(db execution.DB, context context.Context, destination interface{}) error` - executes statement with a context over database connection db and stores row result in `destination`.
+- `Query(db qrm.DB, destination interface{}) error` - executes statements over database connection db and stores row results in `destination`.
+- `QueryContext(db qrm.DB, context context.Context, destination interface{}) error` - executes statement with a context over database connection db and stores row result in `destination`.
 
 Destination can be either a pointer to struct or a pointer to slice of structs.
 
