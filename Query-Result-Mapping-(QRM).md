@@ -434,8 +434,8 @@ Querying into above destination would not give correct result, because `Films` s
 To overcome this issue, we have to manually specify primary keys for view model files.
 
 ```go
-var dest []struct {
-    model.ActorInfo     `sql:"primary_key=ID"`    //coma separated list of field names
+var dest []struct {                               // ID is a field name in model.ActorInfo
+    model.ActorInfo     `sql:"primary_key=ID"`    // coma separated list of field names
     Films []model.Film    
 }
 ```
