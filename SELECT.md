@@ -100,24 +100,27 @@ GROUP BY film.length
 ```
 #### WINDOW
 ```go
-Payment.SELECT(
-        AVG(Payment.Amount).OVER(),
-        ROW_NUMBER().OVER(Window("w1")),
-        RANK().OVER(
-            Window("w2").
-            ORDER_BY(Payment.CustomerID).
-            RANGE(PRECEDING(UNBOUNDED), FOLLOWING(UNBOUNDED)),
-        ),
-        AVG(Payment.Amount).OVER(Window("w3").ROWS(PRECEDING(1), FOLLOWING(2))),
-    ).
-    WHERE(Payment.PaymentID.LT(Int(10))).
-    WINDOW("w1").AS(PARTITION_BY(Payment.PaymentDate)).
-        WINDOW("w2").AS(Window("w1")).
-        WINDOW("w3").AS(Window("w2").ORDER_BY(Payment.CustomerID)).
-    ORDER_BY(Payment.CustomerID)
+SELECT(
+    AVG(Payment.Amount).OVER(),
+    MINf(Payment.Amount).OVER(PARTITION_BY(Payment.CustomerID).ORDER_BY(Payment.PaymentDate.DESC())),
+    ROW_NUMBER().OVER(Window("w1")),
+    RANK().OVER(
+       Window("w2").
+       ORDER_BY(Payment.CustomerID).
+       RANGE(PRECEDING(UNBOUNDED), FOLLOWING(UNBOUNDED)),
+    ),
+    AVG(Payment.Amount).OVER(Window("w3").ROWS(PRECEDING(1), FOLLOWING(2))),
+).
+FROM(Payment).
+WHERE(Payment.PaymentID.LT(Int(10))).
+WINDOW("w1").AS(PARTITION_BY(Payment.PaymentDate)).
+   WINDOW("w2").AS(Window("w1")).
+   WINDOW("w3").AS(Window("w2").ORDER_BY(Payment.CustomerID)).
+ORDER_BY(Payment.CustomerID)
 ```
 ```sql
 SELECT AVG(payment.amount) OVER (),
+     MIN(payment.amount) OVER (PARTITION BY payment.customer_id ORDER BY payment.payment_date DESC),
      ROW_NUMBER() OVER (w1),
      RANK() OVER (w2 ORDER BY payment.customer_id RANGE BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING),
      AVG(payment.amount) OVER (w3 ROWS BETWEEN 1 PRECEDING AND 2 FOLLOWING)
