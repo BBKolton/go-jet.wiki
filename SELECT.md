@@ -112,11 +112,9 @@ SELECT(
     AVG(Payment.Amount).OVER(Window("w3").ROWS(PRECEDING(1), FOLLOWING(2))),
 ).
 FROM(Payment).
-WHERE(Payment.PaymentID.LT(Int(10))).
 WINDOW("w1").AS(PARTITION_BY(Payment.PaymentDate)).
    WINDOW("w2").AS(Window("w1")).
    WINDOW("w3").AS(Window("w2").ORDER_BY(Payment.CustomerID)).
-ORDER_BY(Payment.CustomerID)
 ```
 ```sql
 SELECT AVG(payment.amount) OVER (),
