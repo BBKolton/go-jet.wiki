@@ -12,10 +12,8 @@ _This list might be extended with feature Jet releases._
 ### Executing statements
 
 Statements can be executed with following methods:
-- `Query(db qrm.DB, dest interface{}) error` - executes statement over database connection `db` and maps 
-result set to destination `dest`.
-- `QueryContext(context context.Context, db qrm.DB, dest interface{}) error` - executes statement with a 
-context over database connection `db` and maps result set to destination `dest`.
+- `Query(db qrm.DB, dest interface{}) error` - executes statement over database connection `db` and stores query result in destination `dest`. Destination can be either pointer to struct or pointer to a slice. If destination is pointer to struct and query result set is empty, method returns `qrm.ErrNoRows`.
+- `QueryContext(context context.Context, db qrm.DB, dest interface{}) error` - executes statement with a `context` over database connection `db` and stores query result in destination `dest`. Destination can be either pointer to struct or pointer to a slice. If destination is pointer to struct and query result set is empty, method returns qrm.ErrNoRows.
 - `Exec(db qrm.DB) (sql.Result, error)` - executes statement over database connection `db` and returns `sql.Result`.
 - `ExecContext(context context.Context, db qrm.DB) (sql.Result, error)` - executes statement with context over 
 database connection `db` and returns `sql.Result`.
