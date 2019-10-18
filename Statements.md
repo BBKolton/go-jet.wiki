@@ -46,4 +46,4 @@ These include but are not limited to:
 SQL generated from the statement can be seen by:
 
 - `Sql() (query string, args []interface{})` - retrieves parameterized sql query with list of arguments
-- `DebugSql() query string` - retrieves debug query where every parametrized placeholder is replaced with its argument textual represenatation.
+- `DebugSql() (query string)` - retrieves debug query where every parametrized placeholder is replaced with its argument textual represenatation.
