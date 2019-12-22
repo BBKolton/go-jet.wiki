@@ -10,6 +10,7 @@ Jet sql builder supports following expression types:
  - Timez expressions (Time with time zone)
  - Timestamp expressions
  - Timestampz expressions (Timestamp with time zone)  
+ - Interval expressions 
 
 _*This list might be extended with feature Jet releases._  
 
@@ -18,7 +19,7 @@ MySQL and MariaDB does not support Timez and Timestampz expression.
 
 ### Literal Types
 For every expression type there is a method to create one expression literal type.  
-Literal type examples:
+#### Literal types examples:
 
 ```go
 Bool(true)  
@@ -30,6 +31,34 @@ Time(23, 6, 6, 1)
 Timez(23, 6, 6, 222, +200)  
 Timestamp(2010, 10, 21, 15, 30, 12, 333)  
 Timestampz(2010, 10, 21, 15, 30, 12, 444, 0)
+```
+##### Interval expressions:  
+_PostgreSQL_:
+```go
+// INTERVAL creates new interval expression from the list of quantity-unit pairs.
+// For example: INTERVAL(1, DAY, 3, MINUTE)
+INTERVAL(1, YEAR, 10, MONTH)
+INTERVAL(1, YEAR, 10, MONTH, 20, DAY, 3, HOUR)
+
+// INTERVALd creates interval expression from time.Duration
+INTERVALd(2*time.Hour+3*time.Minute+4*time.Second+5*time.Microsecond) 
+
+// INTERVALe creates new Interval type from expresion and unit type.
+INTERVALe(Film.DurationInHours, HOUR)
+```
+
+MySQL and MariaDB:
+```go
+// INTERVAL creates new temporal interval.
+// In a case of MICROSECOND, SECOND, MINUTE, HOUR, DAY, WEEK, MONTH, QUARTER, YEAR unit type
+// value parameter should be number. For example: INTERVAL(1, DAY)
+// In a case of other unit types, value should be string with appropriate format.
+// For example: INTERVAL("10:08:50", HOUR_SECOND)
+INTERVAL(15, SECOND)
+INTERVAL("25:15:08.000100", HOUR_MICROSECOND)
+
+// INTERVALd creates temporal interval from duration
+INTERVALd(3*time.Minute+4*time.Second+5*time.Microsecond)
 ```
 
 There is also: 
