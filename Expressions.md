@@ -42,9 +42,6 @@ INTERVAL(1, YEAR, 10, MONTH, 20, DAY, 3, HOUR)
 
 // INTERVALd creates interval expression from time.Duration
 INTERVALd(2*time.Hour+3*time.Minute+4*time.Second+5*time.Microsecond) 
-
-// INTERVALe creates new Interval type from expresion and unit type.
-INTERVALe(Film.DurationInHours, HOUR)
 ```
 
 MySQL and MariaDB:
@@ -59,6 +56,9 @@ INTERVAL("25:15:08.000100", HOUR_MICROSECOND)
 
 // INTERVALd creates temporal interval from duration
 INTERVALd(3*time.Minute+4*time.Second+5*time.Microsecond)
+
+// INTERVALe creates new Interval type from expresion and unit type.
+INTERVALe(Film.DurationInHours, HOUR)
 ```
 
 There is also: 
