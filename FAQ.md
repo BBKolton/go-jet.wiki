@@ -2,7 +2,7 @@
 
 ```go
 columnsToSelect := []string{"customer_id", "create_date"}
-
+showFullName := true
 // ...
 
 projectionList := ProjectionList{}
