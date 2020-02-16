@@ -1,13 +1,15 @@
 ### How to construct dynamic projection list?
 
 ```go
-columnsToSelect := []string{"customer_id", "create_date"}
-showFullName := true
+var request struct {
+	ColumnsToSelect []string
+	ShowFullName    bool
+}
 // ...
 
 projectionList := ProjectionList{}
 
-for _, columnName := range columnsToSelect {
+for _, columnName := range request.ColumnsToSelect {
 	switch columnName {
 	case Customer.CustomerID.Name():
 		projectionList = append(projectionList, Customer.CustomerID)
@@ -18,7 +20,7 @@ for _, columnName := range columnsToSelect {
 	}
 }
 
-if showFullName {
+if request.ShowFullName {
 	projectionList = append(projectionList, Customer.FirstName.CONCAT(Customer.LastName))
 }
 
