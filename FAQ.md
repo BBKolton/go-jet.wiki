@@ -1,6 +1,10 @@
 ### How to construct dynamic projection list?
 
 ```go
+columnsToSelect := []string{"customer_id", "create_date"}
+
+// ...
+
 projectionList := ProjectionList{}
 
 for _, columnName := range columnsToSelect {
@@ -21,4 +25,32 @@ if showFullName {
 stmt := SELECT(projectionList).
 	FROM(Customer).
 	LIMIT(3)
+```
+
+### How to construct dynamic condition?
+
+```go
+var request struct {
+	CustomerID *int64
+	Email      *string
+	Active     *bool
+}
+
+// ....
+
+condition := Bool(true)
+
+if request.CustomerID != nil {
+	condition = condition.AND(Customer.CustomerID.EQ(Int(*request.CustomerID)))
+}
+if request.Email != nil {
+	condition = condition.AND(Customer.Email.EQ(String(*request.Email)))
+}
+if request.Active != nil {
+	condition = condition.AND(Customer.Activebool.EQ(Bool(*request.Active)))
+}
+
+stmt := SELECT(Customer.AllColumns).
+	FROM(Customer).
+	WHERE(condition)
 ```
