@@ -10,3 +10,5 @@
         * [DELETE](https://github.com/go-jet/jet/wiki/DELETE)
         * [LOCK](https://github.com/go-jet/jet/wiki/LOCK)
 * [Query Result Mapping (QRM)](https://github.com/go-jet/jet/wiki/Query-Result-Mapping-(QRM))
+* [FAQ]
+    * [How to construct dynamic projection list?](https://github.com/go-jet/jet/wiki/ProjectionList) 
