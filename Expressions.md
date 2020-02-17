@@ -32,7 +32,7 @@ Timez(23, 6, 6, 222, +200)
 Timestamp(2010, 10, 21, 15, 30, 12, 333)  
 Timestampz(2010, 10, 21, 15, 30, 12, 444, 0)
 ```
-##### Interval expressions:  
+##### Interval type:  
 _PostgreSQL_:
 ```go
 // INTERVAL creates new interval expression from the list of quantity-unit pairs.
