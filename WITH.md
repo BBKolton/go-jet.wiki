@@ -8,7 +8,7 @@ MariaDB - https://mariadb.com/kb/en/with
 ## Example
 ### PostgreSQL
 
-```go
+```java
 removeDiscontinuedOrders := CTE("remove_discontinued_orders")
 updateDiscontinuedPrice := CTE("update_discontinued_price")
 logDiscontinuedProducts := CTE("log_discontinued")
@@ -55,7 +55,7 @@ err = stmt.Query(tx, &resp)
 
 ### MySQL and MariaDB
 
-```go
+```java
 salesRep := CTE("sales_rep")
 customerSalesRep := CTE("customer_sales_rep")
 
