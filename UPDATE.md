@@ -40,7 +40,7 @@ WHERE link.name = 'Bing';
 
 Short-hand notation to update values from model data:
 
-```go
+```java
 yahoo := model.Link{
     URL:  "http://www.yahoo.com",
     Name: "Yahoo",
