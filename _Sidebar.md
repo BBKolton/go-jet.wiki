@@ -9,6 +9,7 @@
         * [UPDATE](https://github.com/go-jet/jet/wiki/UPDATE)
         * [DELETE](https://github.com/go-jet/jet/wiki/DELETE)
         * [LOCK](https://github.com/go-jet/jet/wiki/LOCK)
+        * [WITH](https://github.com/go-jet/jet/wiki/WITH)
 * [Query Result Mapping (QRM)](https://github.com/go-jet/jet/wiki/Query-Result-Mapping-(QRM))
 * [FAQ](https://github.com/go-jet/jet/wiki/FAQ)
     * [How to construct dynamic projection list?](https://github.com/go-jet/jet/wiki/FAQ#how-to-construct-dynamic-projection-list)
