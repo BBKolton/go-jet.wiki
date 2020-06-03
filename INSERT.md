@@ -11,6 +11,9 @@ Following clauses are supported:
 - `MODEL(model)` - list of values for columns will be extracted from model object
 - `MODELS([]model)`  - list of values for columns will be extracted from list of model objects
 - `QUERY(select)` - select statement that supplies the rows to be inserted.
+- `ON CONFLICT` - specifies an alternative action to raising a unique violation or exclusion constraint violation error (PostgreSQL only).
+- `ON DUPLICATE KEY UPDATE` - enables existing rows to be updated if a row to be inserted would cause a 
+duplicate value in a UNIQUE index or PRIMARY KEY(MySQL and MariaDB).
 - `RETURNING(output_expression...)` - An expressions to be computed and returned by the INSERT statement after each row is inserted.
 The expressions can use any column names of the table. Use _TableName_.AllColumns to return all columns. (PostgreSQL only)
 
@@ -21,7 +24,7 @@ _This list might be extended with feature Jet releases._
 ## Example
 ### Insert row by row
 
-```go
+```java
 insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
     VALUES(100, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
     VALUES(101, "http://www.google.com", "Google", DEFAULT).
@@ -29,7 +32,7 @@ insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
 ```
 Debug SQL of above insert statement:
 
-```sql
+```java
 INSERT INTO test_sample.link (id, url, name, description) VALUES
      (100, 'http://www.postgresqltutorial.com', 'PostgreSQL Tutorial', DEFAULT),
      (101, 'http://www.google.com', 'Google', DEFAULT),
@@ -39,7 +42,7 @@ INSERT INTO test_sample.link (id, url, name, description) VALUES
 
 
 There is also shorthand notation for inserting model data:
-```go
+```java
 tutorial := model.Link{
     ID:   100,
     URL:  "http://www.postgresqltutorial.com",
@@ -64,14 +67,14 @@ insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
     MODEL(yahoo)
 ```
 Or event shorter if model data is in the slice:
-```go
+```java
 insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
     MODELS([]model.Link{turorial, google, yahoo})
 ```
 `Link.ID, Link.URL, Link.Name, Link.Description` - is the same as `Link.AllColumns` 
 so above statement can be simplified to:
 
-```go
+```java
 insertStmt := Link.INSERT(Link.AllColumns).
     MODELS([]model.Link{turorial, google, yahoo})
 ```
@@ -79,14 +82,14 @@ insertStmt := Link.INSERT(Link.AllColumns).
 `Link.ID` is a primary key autoincrement column so it can be omitted in INSERT statement.  
 `Link.MutableColumns` - is shorthand notation for list of all columns minus primary key columns.
 
-```go
+```java
 insertStmt := Link.INSERT(Link.MutableColumns).
     MODELS([]model.Link{turorial, google, yahoo})
 ```
 
 Inserts using `VALUES`, `MODEL` and `MODELS` can appear as the part of the same insert statement.
 
-```go
+```java
 insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description, Link.Description).
     VALUES(101, "http://www.google.com", "Google", DEFAULT, DEFAULT).
     MODEL(turorial).
@@ -94,7 +97,7 @@ insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description, Link.D
 ``` 
 
 ### Insert using query
-```go
+```java
 // duplicate first 10 entries
 insertStmt := Link.
     INSERT(Link.URL, Link.Name).
@@ -104,16 +107,60 @@ insertStmt := Link.
             WHERE(Link.ID.GT(Int(0)).AND(Link.ID.LT_EQ(10))),
     )
 ```
+### [PostgreSQL] Insert with ON CONFLICT check
+
+```java
+Employee.INSERT(Employee.AllColumns).
+MODEL(employee).
+ON_CONFLICT(Employee.EmployeeID).DO_NOTHING()
+```
+
+```java
+Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
+VALUES(100, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
+ON_CONFLICT(Link.ID).DO_UPDATE(
+    SET(
+        Link.ID.SET(Link.EXCLUDED.ID),
+        Link.URL.SET(String("http://www.postgresqltutorial2.com")),
+    ),
+)
+```
+
+```java
+Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
+VALUES(100, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
+ON_CONFLICT(Link.ID).
+    WHERE(Link.ID.MUL(Int(2)).GT(Int(10))).
+    DO_UPDATE(
+        SET(
+            Link.ID.SET(
+                IntExp(SELECT(MAXi(Link.ID).ADD(Int(1))).
+                    FROM(Link)),
+            ),
+            ColumnList{Link.Name, Link.Description}.SET(ROW(Link.EXCLUDED.Name, String("new description"))),
+        ).WHERE(Link.Description.IS_NOT_NULL()),
+    )
+```
+
+### [MySQL] Insert with ON DUPLICATE KEY UPDATE check
+```java
+Link.INSERT().
+VALUES(randId, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
+ON_DUPLICATE_KEY_UPDATE(
+    Link.ID.SET(Link.ID.ADD(Int(11))),
+    Link.Name.SET(String("PostgreSQL Tutorial 2")),
+)
+```
 
 ## Execute statement
 
 To execute insert statement and get sql.Result:
 
-```go
+```java
 res, err := insertStmt.Exec(db)
 ```
 
-To executw insert statement and return row records inserted, insert statement has to have RETURNING clause:
+To execute insert statement and return records inserted, insert statement has to have RETURNING clause:
 ```go
 insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
     VALUES(100, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
