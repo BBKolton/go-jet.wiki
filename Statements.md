@@ -47,3 +47,18 @@ SQL generated from the statement can be seen by:
 
 - `Sql() (query string, args []interface{})` - retrieves parameterized sql query with list of arguments
 - `DebugSql() (query string)` - retrieves debug query where every parametrized placeholder is replaced with its argument textual represenatation.
+
+### Logging statements
+
+Statements can be automatically logged, before they are executed, by setting a new global logger function.
+For example:  
+
+```go
+postgres.SetLogger(func(ctx context.Context, statement postgres.PrintableStatement) {
+    loggedSQL, loggedSQLArgs = statement.Sql()
+    fmt.Println(loggedSQL, loggedSQLArgs)
+
+    loggedDebugSQL = statement.DebugSql()
+    fmt.Println(loggedDebugSQL)
+})
+```
