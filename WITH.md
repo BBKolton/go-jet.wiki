@@ -35,7 +35,10 @@ stmt := WITH(
     ),
     logDiscontinuedProducts.AS(
         ProductLogs.INSERT(ProductLogs.AllColumns).
-        QUERY(SELECT(updateDiscontinuedPrice.AllColumns()).FROM(updateDiscontinuedPrice)).
+        QUERY(
+               SELECT(updateDiscontinuedPrice.AllColumns()).
+               FROM(updateDiscontinuedPrice),
+        ).
         RETURNING(ProductLogs.AllColumns),
     ),
 )(
