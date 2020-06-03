@@ -56,7 +56,7 @@ To write SQL queries for MySQL and MariaDB import:
 _*Dot import so that Go code resemble as much as native SQL. Dot import is not mandatory._
 
 Write SQL: 
-```go
+```java
 // sub-query
 rRatingFilms := SELECT(
 		    Film.FilmID,
