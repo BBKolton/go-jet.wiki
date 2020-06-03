@@ -16,11 +16,18 @@ _*This list might be extended with feature Jet releases._
 
 ## Example
 
-```go
+```java
 // replace all Bing links with Yahoo
-updateStmt := Link.
-    UPDATE(Link.Name, Link.URL).
+updateStmt := Link.UPDATE(Link.Name, Link.URL).
     SET("Yahoo", "http://yahoo.com").
+    WHERE(Link.Name.EQ(String("Bing")))
+
+// OR using type-safe SET (recommended)
+updateStmt := Link.UPDATE().
+    SET(
+        Link.Name.SET(String("Yahoo")),
+        Link.URL.SET(String("http://yahoo.com")),
+    ).
     WHERE(Link.Name.EQ(String("Bing")))
 ```
 
@@ -48,7 +55,7 @@ updateStmt := Link.
 `Link.Name, Link.URL, Link.Description` - can be replaced with Link.MutableColumns(all columns minus primary key column).  
 Primary key columns usually are not updated.
 
-```go
+```java
 updateStmt := Link.
     UPDATE(Link.MutableColumns).
     MODEL(yahoo).
@@ -59,12 +66,12 @@ updateStmt := Link.
 
 To execute update statement and get sql.Result:
 
-```go
+```java
 res, err := updateStmt.Exec(db)
 ```
 
 To execute PostgreSQL update statement and return row records updated, statement has to have RETURNING clause:
-```go
+```java
 updateStmt := Link.
     UPDATE(Link.MutableColumns).
     MODEL(yahoo).
