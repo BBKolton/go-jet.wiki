@@ -107,7 +107,7 @@ insertStmt := Link.
             WHERE(Link.ID.GT(Int(0)).AND(Link.ID.LT_EQ(10))),
     )
 ```
-### [PostgreSQL] Insert with ON CONFLICT check
+### [PostgreSQL] Insert with ON CONFLICT update
 
 ```java
 Employee.INSERT(Employee.AllColumns).
@@ -142,7 +142,7 @@ ON_CONFLICT(Link.ID).
     )
 ```
 
-### [MySQL] Insert with ON DUPLICATE KEY UPDATE check
+### [MySQL] Insert with ON DUPLICATE KEY UPDATE
 ```java
 Link.INSERT().
 VALUES(randId, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
