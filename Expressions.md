@@ -36,7 +36,6 @@ Timestampz(2010, 10, 21, 15, 30, 12, 444, 0)
 _PostgreSQL_:
 ```go
 // INTERVAL creates new interval expression from the list of quantity-unit pairs.
-// For example: INTERVAL(1, DAY, 3, MINUTE)
 INTERVAL(1, YEAR, 10, MONTH)
 INTERVAL(1, YEAR, 10, MONTH, 20, DAY, 3, HOUR)
 
