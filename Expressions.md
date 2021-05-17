@@ -23,14 +23,15 @@ For every expression type there is a method to create one expression literal typ
 
 ```go
 Bool(true)  
-Integer(11)  
+Int(11), UInt(22), Int64(-10000), UInt64(200000), ....
 Float(23.44)  
 String("John Doe")  
 Date(2010, 12, 3)  
-Time(23, 6, 6, 1)  
-Timez(23, 6, 6, 222, +200)  
-Timestamp(2010, 10, 21, 15, 30, 12, 333)  
-Timestampz(2010, 10, 21, 15, 30, 12, 444, 0)
+Time(23, 6, 6, 1)   
+Timez(23, 6, 6, 222, +200)    
+Timestamp(2010, 10, 21, 15, 30, 12, 333)    
+Timestampz(2010, 10, 21, 15, 30, 12, 444, 0)    
+Bytea("byte array"), Bytea([]byte("byte array"))   
 ```
 ##### Interval type:  
 _PostgreSQL_:
