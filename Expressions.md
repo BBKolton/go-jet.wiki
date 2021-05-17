@@ -25,13 +25,14 @@ For every expression type there is a method to create one expression literal typ
 Bool(true)  
 Int(11), UInt(22), Int64(-10000), UInt64(200000), ....
 Float(23.44)  
-String("John Doe")  
+String("John Doe"), UUID(uuid.MustParse("a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"))   
 Date(2010, 12, 3)  
 Time(23, 6, 6, 1)   
 Timez(23, 6, 6, 222, +200)    
 Timestamp(2010, 10, 21, 15, 30, 12, 333)    
 Timestampz(2010, 10, 21, 15, 30, 12, 444, 0)    
-Bytea("byte array"), Bytea([]byte("byte array"))   
+Bytea("byte array"), Bytea([]byte("byte array"))  
+
 ```
 ##### Interval type:  
 _PostgreSQL_:
