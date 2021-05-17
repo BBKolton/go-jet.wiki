@@ -289,6 +289,34 @@ FROM dvds.actor
      ) AS "rFilms" ON (film_actor.film_id = "rFilms"."film.film_id");
 ```
 
+#### LATERAL queries
+
+```java
+Lateral queries have similar syntax as sub-queries and can be used in FROM clause the same way as tables or sub-queries.
+
+languages := LATERAL(
+	SELECT(
+		Language.AllColumns,
+	).FROM(
+		Language,
+	).WHERE(
+		Language.Name.NOT_IN(String("spanish")).
+			AND(Film.LanguageID.EQ(Language.LanguageID)),   // Film.Language is from main statement (bellow)
+	),
+).AS("languages")
+
+stmt := SELECT(
+	Film.FilmID,
+	Film.Title,
+	languages.AllColumns(),
+).FROM(
+	Film, 
+        languages,
+).WHERE(
+	Film.FilmID.EQ(Int(1))
+)
+```
+
 
 #### What If sub-query projection is not a column?
 For instance:
