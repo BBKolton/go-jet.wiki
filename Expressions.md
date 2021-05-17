@@ -225,7 +225,12 @@ There are wrappers for all supported types:
 **Cast wrapper does NOT inject cast operator to generated SQL.**
 
 ## Raw Operator
-There is a RAW operator expression, that accepts raw sql as a string. It can be used for any unsupported functions, operators or expressions. 
+RAW operator expression can be used for any unsupported functions, operators or expressions. 
 For example:  
 
-```Raw("current_database()")``` _can be cast or wrapped, as needed._
+```go
+Raw("current_database()")
+Raw("(#duration + film.duration) / %arg", RawArg{"#duration": 11, "%arg": 200})
+``` 
+
+Raw can be casted or wrapped to desired expression type, or helper methods can be used RawInt, RawFloat, etc...
