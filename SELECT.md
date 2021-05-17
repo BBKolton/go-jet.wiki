@@ -291,8 +291,9 @@ FROM dvds.actor
 
 #### LATERAL queries
 
+Lateral queries have a similar syntax as sub-queries and can be used in a FROM clause in the same way as tables or sub-queries.
+
 ```java
-Lateral queries have similar syntax as sub-queries and can be used in FROM clause the same way as tables or sub-queries.
 
 languages := LATERAL(
 	SELECT(
