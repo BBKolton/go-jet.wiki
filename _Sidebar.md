@@ -14,3 +14,4 @@
 * [FAQ](https://github.com/go-jet/jet/wiki/FAQ)
     * [How to construct dynamic projection list?](https://github.com/go-jet/jet/wiki/FAQ#how-to-construct-dynamic-projection-list)
     * [How to construct dynamic condition?](https://github.com/go-jet/jet/wiki/FAQ#how-to-construct-dynamic-condition) 
+    * [How to use jet in multi-tenant systems?](https://github.com/go-jet/jet/wiki/How-to-use-jet-in-multi-tenant-systems)
