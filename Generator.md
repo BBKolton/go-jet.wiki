@@ -6,17 +6,38 @@ This files can be generated in two ways:
 
 #### 1) Generating from command line
 
-Install jet to GOPATH bin folder. This will allow generating jet files from the command line.
+Install jet to one of the folder from PATH environment variable. This will allow generating jet files from any location inside the shell.
+
+Jet generator executables can be installed in the following ways:
+
+1) Install jet generator to GOPATH/bin folder:
+```sh
+cd $GOPATH/src/ && GO111MODULE=off go get -u github.com/go-jet/jet/cmd/jet
+```
+*Make sure GOPATH/bin folder is added to the PATH environment variable.*
+
+2) Install jet generator to specific folder:
 
 ```sh
-go install github.com/go-jet/jet/cmd/jet
+git clone https://github.com/go-jet/jet.git
+cd jet && go build -o dir_path ./cmd/jet
 ```
+*Make sure `dir_path` folder is added to the PATH environment variable.*
 
-Make sure GOPATH bin folder is added to the PATH environment variable.
+3) (Go1.16+) Install jet generator using go install:
+```sh
+go install github.com/go-jet/jet/v2/cmd/jet@latest
+```
+*Jet generator is installed to the directory named by the GOBIN environment variable, 
+which defaults to $GOPATH/bin or $HOME/go/bin if the GOPATH environment variable is not set.*
+
 
 Test jet generator can be found in the PATH.
 ```sh
-Jet generator 2.0.0
+
+$ jet version
+
+Jet generator 2.5.0
 
 Usage:
   -source string
@@ -89,7 +110,7 @@ Done
 ```
 #### 2) Generating from code
 
-The same files can be generated manually from code.  
+The same files can be generated manually from the code.  
 __PostgreSQL:__
 ```go
 import "github.com/go-jet/jet/generator/postgres"
