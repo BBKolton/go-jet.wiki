@@ -4,7 +4,7 @@ To generate files we need running database instance containing already defined d
 
 This files can be generated in two ways:
 
-#### 1) Generating from command line
+### 1) Generating from command line
 
 Install jet to one of the folder from PATH environment variable. This will allow generating jet files from any location inside the shell.
 
@@ -108,7 +108,7 @@ Generating view model files...
 Generating enum model files...
 Done
 ```
-#### 2) Generating from code
+### 2) Generating from code
 
 The same files can be generated manually from the code.  
 __PostgreSQL:__
