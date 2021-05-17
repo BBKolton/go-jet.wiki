@@ -24,7 +24,7 @@ For every expression type there is a method to create one expression literal typ
 ```go
 Bool(true)  
 Int(11), UInt(22), Int64(-10000), UInt64(200000), ....
-Float(23.44)  
+Float(23.44), Decimal("11.20000345")      
 String("John Doe"), UUID(uuid.MustParse("a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11"))   
 Date(2010, 12, 3)  
 Time(23, 6, 6, 1)   
