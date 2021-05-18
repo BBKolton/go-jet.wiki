@@ -8,8 +8,6 @@ Following statements are supported:
 * [LOCK](https://github.com/go-jet/jet/wiki/LOCK)
 * [WITH](https://github.com/go-jet/jet/wiki/WITH)
 
-_This list might be extended with feature Jet releases._ 
-
 ### Executing statements
 
 Statements can be executed with following methods:
