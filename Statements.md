@@ -74,7 +74,7 @@ stmt := RawStatement(`
 		 actor.last_name AS "actor.last_name",
 		 actor.last_update AS "actor.last_update"
 	FROM dvds.actor
-	WHERE actor.actor_id IN (actorID1, #actorID2, #actorID3) AND ((actorID1 / #actorID2) <> (#actorID2 * $actorID3))
+	WHERE actor.actor_id IN (actorID1, #actorID2, $actorID3) AND ((actorID1 / #actorID2) <> (#actorID2 * $actorID3))
 	ORDER BY actor.actor_id`,
 	RawArgs{
 		"actorID1": int64(1),
