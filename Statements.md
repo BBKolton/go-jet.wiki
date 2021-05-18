@@ -69,7 +69,7 @@ It is possible to write raw SQL queries without using generated SQL builder type
 
 ```go
 stmt := RawStatement(`
-	SELECT DISTINCT actor.actor_id AS "actor.actor_id",
+	SELECT actor.actor_id AS "actor.actor_id",
 		 actor.first_name AS "actor.first_name",
 		 actor.last_name AS "actor.last_name",
 		 actor.last_update AS "actor.last_update"
