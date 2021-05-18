@@ -105,6 +105,22 @@ actor := model.Actor{}
 err := query.QueryContext(ctx, db, &actor)
 ...
 ```
+#### Execute statement using ExecContext
+
+```go
+linkData := model.Link{
+	ID:   1000,
+	URL:  "http://www.duckduckgo.com",
+	Name: "Duck Duck go",
+}
+
+stmt := Link.
+	INSERT().
+	MODEL(linkData)
+
+res, err := stmt.ExecContext(ctx, db)
+...
+```
 
 #### Execute statement using Rows
 ```go
@@ -117,6 +133,7 @@ stmt := SELECT(
 )
 
 rows, err := stmt.Rows(ctx, db)
+defer rows.Close()
 
 for rows.Next() {
 	var inventory model.Inventory
