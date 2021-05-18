@@ -12,11 +12,12 @@ _This list might be extended with feature Jet releases._
 ### Executing statements
 
 Statements can be executed with following methods:
-- `Query(db qrm.DB, dest interface{}) error` - executes statement over database connection `db` and stores query result in destination `dest`. Destination can be either pointer to struct or pointer to a slice. If destination is pointer to struct and query result set is empty, method returns `qrm.ErrNoRows`.
-- `QueryContext(context context.Context, db qrm.DB, dest interface{}) error` - executes statement with a `context` over database connection `db` and stores query result in destination `dest`. Destination can be either pointer to struct or pointer to a slice. If destination is pointer to struct and query result set is empty, method returns qrm.ErrNoRows.
-- `Exec(db qrm.DB) (sql.Result, error)` - executes statement over database connection `db` and returns `sql.Result`.
+- `Query(db qrm.DB, dest interface{}) error` - executes statement over database connection/transaction `db` and stores query result in destination `dest`. Destination can be either pointer to struct or pointer to a slice. If destination is pointer to struct and query result set is empty, method returns `qrm.ErrNoRows`.
+- `QueryContext(context context.Context, db qrm.DB, dest interface{}) error` - executes statement with a `context` over database connection/transaction `db` and stores query result in destination `dest`. Destination can be either pointer to struct or pointer to a slice. If destination is pointer to struct and query result set is empty, method returns qrm.ErrNoRows.
+- `Exec(db qrm.DB) (sql.Result, error)` - executes statement over database connection/transaction `db` and returns `sql.Result`.
 - `ExecContext(context context.Context, db qrm.DB) (sql.Result, error)` - executes statement with context over 
-database connection `db` and returns `sql.Result`.
+database/transaction connection `db` and returns `sql.Result`.
+- `Rows(ctx context.Context, db qrm.DB) (*Rows, error)` - executes statements over db connection/transaction and returns rows
 
 Each execution method first creates parameterized sql query with list of arguments and then initiates appropriate call on database connection `db qrm.DB`. 
 
@@ -87,3 +88,46 @@ var actor []model.Actor
 err := stmt.Query(db, &actor)
 ```
 `RawArgs` contains named arguments for a placeholders in raw statement query. Named arguments naming convention does not have to follow any format, it just have to match exactly named arguments in the raw query. For postgres queries it is recommended NOT to use ($1, $2, ...) for named arguments.
+
+## Examples
+
+#### Execute statement using QueryContext
+
+```go
+stmt := SELECT(
+	Actor.AllColumns,
+).FROM(
+	Actor,
+).WHERE(
+	Actor.ActorID.EQ(Int(2)),
+)
+
+actor := model.Actor{}
+err := query.QueryContext(ctx, db, &actor)
+...
+```
+
+#### Execute statement using Rows
+```go
+stmt := SELECT(
+	Inventory.AllColumns,
+).FROM(
+	Inventory,
+).ORDER_BY(
+	Inventory.InventoryID.ASC(),
+)
+
+rows, err := stmt.Rows(ctx, db)
+
+for rows.Next() {
+	var inventory model.Inventory
+	err = rows.Scan(&inventory)
+        ...
+}
+
+err = rows.Close()
+...
+
+err = rows.Err()
+...
+```
