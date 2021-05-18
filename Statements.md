@@ -62,3 +62,28 @@ postgres.SetLogger(func(ctx context.Context, statement postgres.PrintableStateme
     fmt.Println(loggedDebugSQL)
 })
 ```
+
+## Raw Statements
+
+It is possible to write raw SQL queries without using generated SQL builder types. All the benefits of type safety and code competitions are lost, and the programmer has to be careful to correctly name the statement projections so that the QRM can scan query result.
+
+```go
+stmt := RawStatement(`
+	SELECT DISTINCT actor.actor_id AS "actor.actor_id",
+		 actor.first_name AS "actor.first_name",
+		 actor.last_name AS "actor.last_name",
+		 actor.last_update AS "actor.last_update"
+	FROM dvds.actor
+	WHERE actor.actor_id IN (actorID1, #actorID2, #actorID3) AND ((actorID1 / #actorID2) <> (#actorID2 * $actorID3))
+	ORDER BY actor.actor_id`,
+	RawArgs{
+		"actorID1": int64(1),
+		"#actorID2": int64(2),
+		"$actorID3": int64(3),
+	},
+)
+
+var actor []model.Actor
+err := stmt.Query(db, &actor)
+```
+`RawArgs` contains named arguments for a placeholders in raw statement query. Named arguments naming convention does not have to follow any format, it just have to match exactly named arguments in the raw query. For postgres queries it is recommended NOT to use ($1, $2, ...) for named arguments.
