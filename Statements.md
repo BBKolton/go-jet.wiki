@@ -6,6 +6,7 @@ Following statements are supported:
 * [UPDATE](https://github.com/go-jet/jet/wiki/UPDATE)
 * [DELETE](https://github.com/go-jet/jet/wiki/DELETE)
 * [LOCK](https://github.com/go-jet/jet/wiki/LOCK)
+* [WITH](https://github.com/go-jet/jet/wiki/WITH)
 
 _This list might be extended with feature Jet releases._ 
 
