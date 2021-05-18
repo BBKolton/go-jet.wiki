@@ -15,4 +15,4 @@
     * [How to construct dynamic projection list?](https://github.com/go-jet/jet/wiki/FAQ#how-to-construct-dynamic-projection-list)
     * [How to construct dynamic condition?](https://github.com/go-jet/jet/wiki/FAQ#how-to-construct-dynamic-condition) 
     * [How to use jet in multi-tenant environment?](https://github.com/go-jet/jet/wiki/How-to-use-jet-in-multi-tenant-systems)
-    * [How to work with exact decimal types?](https://github.com/go-jet/jet/wiki/How-to-convert-work-with-exact-decimal-types%3F)
+    * [How to work with exact decimal types?](https://github.com/go-jet/jet/wiki/How-to-work-with-exact-decimal-types%3F)
