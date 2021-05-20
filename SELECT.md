@@ -62,7 +62,7 @@ SELECT DISTINCT film.name
 ```
 
 #### FROM clause
-
+The FROM clause specifies one or more source tables for the SELECT. 
 ```go
 Go:
 1) .FROM(Film)
@@ -70,12 +70,14 @@ Go:
       Film.
         INNER_JOIN(Language, Langauge.LanguageID.EQ(Film.FilmID))
    )
+3) .FROM(Film, Language, Artist) // If multiple sources are specified, the result is a implicit CROSS JOIN
 ```
 ```sql
 SQL:
 1) FROM dvds.film
 2) FROM Film 
        INNER JOIN Language ON (Language.LanguageID = Film.FilmID)
+3) FROM Film, Language, Artists
 ```
 
 #### WHERE clause
