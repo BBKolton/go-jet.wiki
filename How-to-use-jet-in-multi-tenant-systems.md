@@ -6,7 +6,7 @@
 		ORDER_BY(Artist.ArtistId).
 		LIMIT(10)
 
-        Artist2 := Artist.FromSchema("chinook2") // the same code generated used for different schema/database
+        Artist2 := Artist.FromSchema("chinook2") // the same generated SQL builder type used for different schema/database
 
 	multiTenant2 := 
 		SELECT(Artist2.AllColumns).
