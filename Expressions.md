@@ -230,7 +230,7 @@ For example:
 
 ```go
 Raw("current_database()")
-Raw("(#duration + film.duration) / %arg", RawArg{"#duration": 11, "%arg": 200})
+Raw("(#duration + film.duration) / $arg", RawArg{"#duration": 11, "$arg": 200})
 ``` 
 
-Raw can be casted or wrapped to desired expression type, or helper methods can be used RawInt, RawFloat, etc...
+Raw can be casted or wrapped to desired expression type, or helper methods can be used `RawInt`, `RawFloat`, etc...
