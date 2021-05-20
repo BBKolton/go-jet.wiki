@@ -1,5 +1,5 @@
 
-Jet sql builder supports following expression types:
+Jet SQL builder supports following expression types:
 
  - Bool expressions
  - Integer expressions
