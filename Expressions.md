@@ -225,7 +225,7 @@ There are wrappers for all supported types:
 **Cast wrapper does NOT inject cast operator to generated SQL.**
 
 ## Raw Operator
-Raw operator expression can be used for any unsupported functions, operators or expressions. 
+Raw function can be used for any unsupported functions, operators or expressions. 
 For example:  
 
 ```go
