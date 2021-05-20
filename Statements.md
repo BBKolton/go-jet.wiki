@@ -65,7 +65,7 @@ postgres.SetLogger(func(ctx context.Context, statement postgres.PrintableStateme
 
 ## Raw Statements
 
-It is possible to write raw SQL queries without using generated SQL builder types. All the benefits of type safety and code competitions are lost, and the programmer has to be careful to correctly name the statement projections so that the QRM can scan query result.
+It is possible to write raw SQL queries without using generated SQL builder types. All the benefits of type safety and code competitions are lost, and the programmer has to be careful to correctly name statement projections, so that QRM can scan query result.
 
 ```go
 stmt := RawStatement(`
