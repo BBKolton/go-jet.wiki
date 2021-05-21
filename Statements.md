@@ -90,7 +90,7 @@ err := stmt.Query(db, &actor)
 
 ## Examples
 
-#### Execute statement using QueryContext
+#### Execute statement using QueryContext method
 
 ```go
 stmt := SELECT(
@@ -105,7 +105,7 @@ actor := model.Actor{}
 err := query.QueryContext(ctx, db, &actor)
 ...
 ```
-#### Execute statement using ExecContext
+#### Execute statement using ExecContext method
 
 ```go
 linkData := model.Link{
@@ -122,7 +122,7 @@ res, err := stmt.ExecContext(ctx, db)
 ...
 ```
 
-#### Execute statement using Rows
+#### Execute statement using Rows method
 ```go
 stmt := SELECT(
 	Inventory.AllColumns,
