@@ -232,5 +232,6 @@ For example:
 Raw("current_database()")
 Raw("(#duration + film.duration) / $arg", RawArg{"#duration": 11, "$arg": 200})
 ``` 
-`RawArgs` contains named arguments for a placeholders in raw statement query. Named arguments naming convention does not have to follow any format, it just have to match named arguments exactly in the raw query. *For postgres queries it is recommended NOT to use ($1, $2, ...) for named arguments.*    
+`RawArgs` contains named arguments for a placeholders in raw statement query. Named arguments naming convention does not have to follow any format, it just have to match named arguments exactly in the raw query. It is recommended NOT to use ($1, $2, ...) for postgres queries.   
+       
 Raw can be casted or wrapped to desired expression type, or helper function can be used `RawInt`, `RawFloat`, etc...
