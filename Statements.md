@@ -65,7 +65,7 @@ postgres.SetLogger(func(ctx context.Context, statement postgres.PrintableStateme
 
 ## Raw Statements
 
-It is possible to write raw SQL queries without using generated SQL builder types. All the benefits of type safety and code competitions are lost, and the programmer has to be careful to correctly name statement projections, so that QRM can scan query result.
+It is possible to write raw SQL queries without using generated SQL builder types. With raw sql queries all the benefits of type safety and code competitions are lost. Programmer has to be careful to correctly name statement projections, otherwise QRM wont be able to scan query result. Every projection has to be aliased in `destination type name`.`field name` format.
 
 ```go
 stmt := RawStatement(`
@@ -86,7 +86,7 @@ stmt := RawStatement(`
 var actor []model.Actor
 err := stmt.Query(db, &actor)
 ```
-`RawArgs` contains named arguments for a placeholders in raw statement query. Named arguments naming convention does not have to follow any format, it just have to match named arguments exactly in the raw query. *For postgres queries it is recommended NOT to use ($1, $2, ...) for named arguments.*
+`RawArgs` contains named arguments for a placeholders in raw statement query. Named arguments naming convention does not have to follow any format, it just have to match named arguments exactly from the raw query. *It is recommended NOT to use ($1, $2, ...) for postgres queries.*
 
 ## Examples
 
