@@ -70,7 +70,7 @@ Go:
       Film.
         INNER_JOIN(Language, Langauge.LanguageID.EQ(Film.FilmID))
    )
-3) .FROM(Film, Language, Artist) // If multiple sources are specified, the result is a implicit CROSS JOIN
+3) .FROM(Film, Language, Artist) // implicit CROSS JOIN
 ```
 ```sql
 SQL:
