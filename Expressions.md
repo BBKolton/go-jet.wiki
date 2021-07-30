@@ -174,6 +174,19 @@ Following operators are only available on string expressions:
 | `NOT_REGEXP_LIKE`                | `table.Film.Name.NOT_REGEXP_LIKE(String("^Wind"))`         | PostgreSQL: `staff.active !~* ^Wind`, MySQL: `staff.active NOT REGEXP ^Wind`
 
 
+## Row expression
+A ROW constructor creates expression that builds a row value using values for its member fields. 
+
+```go
+SELECT(Actor.AllColumns).
+FROM(Actor).
+WHERE(
+    ROW(Actor.ActorID, Actor.FirstName).IN(
+                ROW(Int(1), String("Joe")),
+                ROW(Int(2), String("Nick")),
+            ),
+)
+```
 
 ## SQL Cast Operators
 
@@ -224,21 +237,6 @@ There are wrappers for all supported types:
  - TimestampzExp(exp)
 ```
 **Cast wrapper does NOT inject cast operator to generated SQL.**
-
-
-## Row expression
-A ROW constructor creates expression that builds a row value using values for its member fields. 
-
-```go
-SELECT(Actor.AllColumns).
-FROM(Actor).
-WHERE(
-    ROW(Actor.ActorID, Actor.FirstName).IN(
-                ROW(Int(1), String("Joe")),
-                ROW(Int(2), String("Nick")),
-            ),
-)
-```
 
 ## Raw Operator
 Raw function can be used for any of the unsupported functions, operators or expressions. 
