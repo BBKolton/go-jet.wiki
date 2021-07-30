@@ -11,6 +11,7 @@ Jet SQL builder supports following expression types:
  - Timestamp expressions
  - Timestampz expressions (Timestamp with time zone)  
  - Interval expressions 
+ - Row expressions
 
 _*This list might be extended with feature Jet releases._  
 
@@ -223,6 +224,21 @@ There are wrappers for all supported types:
  - TimestampzExp(exp)
 ```
 **Cast wrapper does NOT inject cast operator to generated SQL.**
+
+
+## Row expression
+A ROW constructor creates expression that builds a row value using values for its member fields. 
+
+```go
+SELECT(Actor.AllColumns).
+FROM(Actor).
+WHERE(
+    ROW(Actor.ActorID, Actor.FirstName).IN(
+                ROW(Int(1), String("Joe")),
+                ROW(Int(2), String("Nick")),
+            ),
+)
+```
 
 ## Raw Operator
 Raw function can be used for any of the unsupported functions, operators or expressions. 
