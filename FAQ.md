@@ -1,3 +1,21 @@
+### How to execute jet statement in SQL transaction?
+
+```go
+tx, err := db.Begin()
+...
+stmt := SELECT(...)
+...
+var dest Dest
+err = stmt.QueryContext(ctx, tx, &dest) // or stmt.Query(tx, &dest)
+// or
+res, err := stmt.ExecContext(ctx, tx) // or stmt.Exec(tx)
+...
+tx.Commit()
+
+```
+More information on the execution of the statement can be found [here](https://github.com/go-jet/jet/wiki/Statements#executing-statements).
+
+
 ### How to construct dynamic projection list?
 
 ```go
