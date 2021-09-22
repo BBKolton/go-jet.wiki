@@ -12,6 +12,7 @@
         * [WITH](https://github.com/go-jet/jet/wiki/WITH)
 * [Query Result Mapping (QRM)](https://github.com/go-jet/jet/wiki/Query-Result-Mapping-(QRM))
 * [FAQ](https://github.com/go-jet/jet/wiki/FAQ)
+    * [How to execute jet statement in SQL transaction](https://github.com/go-jet/jet/wiki/FAQ#how-to-execute-jet-statement-in-sql-transaction)
     * [How to construct dynamic projection list?](https://github.com/go-jet/jet/wiki/FAQ#how-to-construct-dynamic-projection-list)
     * [How to construct dynamic condition?](https://github.com/go-jet/jet/wiki/FAQ#how-to-construct-dynamic-condition) 
     * [How to use jet in multi-tenant environment?](https://github.com/go-jet/jet/wiki/How-to-use-jet-in-multi-tenant-systems)
