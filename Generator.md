@@ -90,7 +90,10 @@ __PostgreSQL__
 To generate jet SQL Builder and Data Model files from postgres database we need to call `jet` generator with postgres 
 connection parameters and root destination folder path for generated files.   
 Assuming we are running local postgres database, with user `jet`, password `pass`, database `jetdb` and schema `dvds`, we will use this command:
-
+```sh
+jet -dsn=postgresql://jet:pass@localhost:5432/jetdb -schema=dvds -path=./.gen
+```
+or 
 ```sh
 jet -source=PostgreSQL -host=localhost -port=5432 -user=jet -password=pass -dbname=jetdb -schema=dvds -path=./gen
 ```
@@ -113,24 +116,22 @@ __MySQL or MariaDB__
 
 To generate jet SQL Builder and Data Model files from MySQL or MariaDB database we need to provide `jet` generator with 
 connection parameters and root destination folder path for generated files.   
-Assuming we are running local database, with user `jet`, password `pass`, database `jetdb`, we will use this command:
+```sh
+jet -dsn="mariadb://jet:pass@tcp(localhost:3306)/dvds" -path=./gen
+```
+or
 ```sh
 jet -source=MySQL -host=localhost -port=3306 -user=jet -password=pass -dbname=dvds -path=./gen
 ```
 
+__SQLite__
+
+To generate jet SQL Builder and Data Model files from SQLite database we just need to provide database file path and destination folder path.
+
 ```sh
-Connecting to MySQL database: jet:pass@tcp(localhost:3306)/dvds
-Retrieving database information...
-        FOUND 16 table(s), 7 view(s), 1 enum(s)
-Destination directory: gen/dvds
-Generating table sql builder files...
-Generating view sql builder files...
-Generating enum sql builder files...
-Generating table model files...
-Generating view model files...
-Generating enum model files...
-Done
+jet -dsn="file:///path/to/sqlite/database/file" -schema=dvds -path=./gen
 ```
+
 ## Generating from the code
 
 The same files can be generated manually from the code.  
@@ -224,7 +225,7 @@ Generated files folder structure will look like this:
 All aspects of generated model and SQLBuilder files can be customized. 
 For instance there is often a need to change the type of the model field:
 ```go
-err := postgres.Generate(
+err := postgres.Generate(   #or GenerateDSN()
 	"./gen/dest/dir",
 	dbConnection,
 	template.Default(postgres2.Dialect).
