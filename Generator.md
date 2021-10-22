@@ -218,7 +218,7 @@ err := postgres.Generate(
 							UseField(func(column metadata.Column) template.TableModelField {
 								defaultTableModelField := template.DefaultTableModelField(column)
 
-								if schemaMetaData.Name == "public" && 
+								if schema.Name == "public" && 
 									table.Name == "accounts" && 
 									column.Name == "balance" {
 								   defaultTableModelField.Type = template.NewType(decimal.Decimal{})
