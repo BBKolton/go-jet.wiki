@@ -1,3 +1,8 @@
+## Contents
+   - [Generating from command line](#generating-from-command-line)
+   - [Generating from the code](#generating-from-the-code)
+       - [Generator customization](#generator-customization)
+
 
 Before we can write SQL queries in Go we have to generate necessary Go files. 
 To generate files we need running database instance containing already defined database schema. 
@@ -196,3 +201,46 @@ Generated files folder structure will look like this:
             ...
 
 ```
+
+### Generator customization
+All aspects of generated model and SQLBuilder files can be customized. 
+For instance there is often a need to change the type of the model field:
+```go
+err := postgres.Generate(
+	"./gen/dest/dir",
+	dbConnection,
+	template.Default(postgres2.Dialect).
+		UseSchema(func(schema metadata.Schema) template.Schema {
+			return template.DefaultSchema(schemaMetaData).
+				UseModel(template.DefaultModel().
+					UseTable(func(table metadata.Table) template.TableModel {
+						return template.DefaultTableModel(table).
+							UseField(func(column metadata.Column) template.TableModelField {
+								defaultTableModelField := template.DefaultTableModelField(column)
+
+								if schemaMetaData.Name == "public" && 
+									table.Name == "accounts" && 
+									column.Name == "balance" {
+								   defaultTableModelField.Type = template.NewType(decimal.Decimal{})
+								}
+								return defaultTableModelField
+							})
+					}),
+				)
+		}),
+)
+```
+
+It is also possible to:       
+    - [skip model file generation](https://github.com/go-jet/jet/blob/f2e4b8551c48b97d0cd2d3deff47dc1b2aa2f04e/tests/postgres/generator_template_test.go#L56),    
+    - [skip sql builder file generation](https://github.com/go-jet/jet/blob/f2e4b8551c48b97d0cd2d3deff47dc1b2aa2f04e/tests/postgres/generator_template_test.go#L74),   
+    - [change models destination path](https://github.com/go-jet/jet/blob/f2e4b8551c48b97d0cd2d3deff47dc1b2aa2f04e/tests/postgres/generator_template_test.go#L94),   
+    - [change sqlbuilder destination path](https://github.com/go-jet/jet/blob/f2e4b8551c48b97d0cd2d3deff47dc1b2aa2f04e/tests/postgres/generator_template_test.go#L112),   
+    - [rename model files](https://github.com/go-jet/jet/blob/f2e4b8551c48b97d0cd2d3deff47dc1b2aa2f04e/tests/postgres/generator_template_test.go#L135),   
+    - [rename sql builder files](https://github.com/go-jet/jet/blob/f2e4b8551c48b97d0cd2d3deff47dc1b2aa2f04e/tests/postgres/generator_template_test.go#L201),   
+    - [skip specific model files](https://github.com/go-jet/jet/blob/f2e4b8551c48b97d0cd2d3deff47dc1b2aa2f04e/tests/postgres/generator_template_test.go#L173),   
+    - [skip specific sql builder files](https://github.com/go-jet/jet/blob/f2e4b8551c48b97d0cd2d3deff47dc1b2aa2f04e/tests/postgres/generator_template_test.go#L201),    
+    - [add tags to fields of the model types](https://github.com/go-jet/jet/blob/f2e4b8551c48b97d0cd2d3deff47dc1b2aa2f04e/tests/postgres/generator_template_test.go#L274),   
+    - [change type of the model field](https://github.com/go-jet/jet/blob/f2e4b8551c48b97d0cd2d3deff47dc1b2aa2f04e/tests/postgres/generator_template_test.go#L316),   
+    - [change type of sql builder column](https://github.com/go-jet/jet/blob/f2e4b8551c48b97d0cd2d3deff47dc1b2aa2f04e/tests/postgres/generator_template_test.go#L359)  
+
