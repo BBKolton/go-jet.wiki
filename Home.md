@@ -33,7 +33,7 @@ _*Make sure GOPATH bin folder is added to the PATH environment variable._
 Jet requires already defined database schema(with tables, views, enums etc), so that `jet` generator can generate SQL Builder and Model files. File generation is very fast, and can be added as every pre-build step. 
 Sample command:
 ```sh
-jet -source=PostgreSQL -host=localhost -port=5432 -user=jet -password=pass -dbname=jetdb -schema=dvds -path=some_path
+jet -dsn=postgresql://jet:jet@localhost:5432/jetdb -schema=dvds -path=./.gen
 ```
 Detail info about jet generator can be found at [Generator](https://github.com/go-jet/jet/wiki/Generator).
 
