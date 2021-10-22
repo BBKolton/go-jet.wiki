@@ -141,7 +141,8 @@ import "github.com/go-jet/jet/generator/postgres"
 
 ...
 
-err = postgres.Generate("./gen", postgres.DBConnection{
+err = postgres.Generate("./gen", // or GenerateDSN(...)
+  postgres.DBConnection{
     Host:       "localhost",
     Port:       5432,
     User:       "jet",
@@ -157,7 +158,8 @@ import "github.com/go-jet/jet/generator/mysql"
 
 ...
 
-err = mysql.Generate("./.gen", mysql.DBConnection{
+err = mysql.Generate("./.gen", // or GenerateDSN(...)
+   mysql.DBConnection{
     Host:     "localhost",
     Port:     3306,
     User:     "jet",
@@ -222,10 +224,10 @@ Generated files folder structure will look like this:
 ```
 
 ### Generator customization
-All aspects of generated model and SQLBuilder files can be customized. 
+All aspects of generated model and SQLBuilder files can be customized.    
 For instance there is often a need to change the type of the model field:
 ```go
-err := postgres.Generate(   #or GenerateDSN()
+err := postgres.Generate(   //or GenerateDSN(...)
 	"./gen/dest/dir",
 	dbConnection,
 	template.Default(postgres2.Dialect).
