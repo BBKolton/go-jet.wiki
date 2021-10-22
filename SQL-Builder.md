@@ -138,7 +138,7 @@ var MpaaRating = &struct {
 ```
 
 ### Column list
-In addition to the generated `AllColumns` and `MutableColumns` lists, the developer can create a new ColumnList:
+In addition to the generated `AllColumns` and `MutableColumns` lists, the developer can create new ColumnList:
 ```go
 updateColumnList := ColumnList{Link.Description, Link.Name, Link.URL}
 
