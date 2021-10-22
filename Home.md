@@ -14,17 +14,33 @@ https://medium.com/@go.jet/jet-5f3667efa0cc
 
 ### Installation
 
-Use the bellow command to install jet
+Use the command bellow to add jet as a dependency into `go.mod` project:
 ```sh
-$ go get -u github.com/go-jet/jet
+$ go get -u github.com/go-jet/jet/v2
 ```
 
-Install jet generator to GOPATH bin folder. This will allow generating jet files from the command line.
+Jet generator can be install in the following ways:
+
+1) Install jet generator to GOPATH/bin folder:
+```sh
+cd $GOPATH/src/ && GO111MODULE=off go get -u github.com/go-jet/jet/cmd/jet
+```
+*Make sure GOPATH/bin folder is added to the PATH environment variable.*
+
+2) Install jet generator to specific folder:
 
 ```sh
-go install github.com/go-jet/jet/cmd/jet
+git clone https://github.com/go-jet/jet.git
+cd jet && go build -o dir_path ./cmd/jet
 ```
-_*Make sure GOPATH bin folder is added to the PATH environment variable._
+*Make sure `dir_path` folder is added to the PATH environment variable.*
+
+3) (Go1.16+) Install jet generator using go install:
+```sh
+go install github.com/go-jet/jet/v2/cmd/jet@latest
+```
+*Jet generator is installed to the directory named by the GOBIN environment variable, 
+which defaults to $GOPATH/bin or $HOME/go/bin if the GOPATH environment variable is not set.*
 
 ### Usage
 
