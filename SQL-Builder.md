@@ -130,3 +130,19 @@ var MpaaRating = &struct {
 	NC17: postgres.NewEnumValue("NC-17"),
 }
 ```
+
+### Column list
+In addition to the generated `AllColumns` and `MutableColumns` lists, the developer can create a new ColumnList:
+```go
+updateColumnList := ColumnList{Link.Description, Link.Name, Link.URL}
+
+```
+It is also possible to create new ColumnList by excluding columns from the existing lists:
+```go
+Address.AllColumns.Except(Address.LastUpdate)
+Address.AllColumns.Except(Address.PostalCode, Address.Phone, Address.LastUpdate)
+Address.AllColumns.Except(StringColumn("postal_code"), StringColumn("phone"), TimestampColumn("last_update"))
+
+excludedColumns := ColumnList{Address.PostalCode, Address.Phone, Address.LastUpdate, Film.Title}
+Address.AllColumns.Except(excludedColumns)
+```
