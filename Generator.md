@@ -40,13 +40,24 @@ which defaults to $GOPATH/bin or $HOME/go/bin if the GOPATH environment variable
 Test jet generator can be found in the PATH.
 ```sh
 
-$ jet version
+$ jet -h
 
-Jet generator 2.5.0
+Jet generator 2.6.0
 
 Usage:
+  -dsn string
+        Data source name. Unified format for connecting to database.
+        PostgreSQL: https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING
+                Example:
+                        postgresql://user:pass@localhost:5432/dbname
+        MySQL: https://dev.mysql.com/doc/refman/8.0/en/connecting-using-uri-or-key-value-pairs.html
+                Example:
+                        mysql://jet:jet@tcp(localhost:3306)/dvds
+        SQLite: https://www.sqlite.org/c3ref/open.html#urifilenameexamples
+                Example:
+                        file://path/to/database/file
   -source string
-        Database system name (PostgreSQL, MySQL or MariaDB)
+        Database system name (PostgreSQL, MySQL, MariaDB or SQLite)
   -host string
         Database host path (Example: localhost)
   -port int
@@ -60,11 +71,18 @@ Usage:
   -params string
         Additional connection string parameters(optional)
   -schema string
-        Database schema name. (default "public") (ignored for MySQL and MariaDB)
+        Database schema name. (default "public") (ignored for MySQL, MariaDB and SQLite)
   -sslmode string
-        Whether or not to use SSL(optional) (default "disable") (ignored for MySQL and MariaDB)
+        Whether or not to use SSL(optional) (default "disable") (ignored for MySQL, MariaDB and SQLite)
   -path string
         Destination dir for files generated.
+
+Example commands:
+
+        $ jet -source=PostgreSQL -dbname=jetdb -host=localhost -port=5432 -user=jet -password=jet -schema=dvds -path=./gen
+        $ jet -dsn=postgresql://jet:jet@localhost:5432/jetdb -schema=dvds -path=./gen
+        $ jet -source=postgres -dsn="user=jet password=jet host=localhost port=5432 dbname=jetdb" -schema=dvds -path=./gen
+        $ jet -source=sqlite -dsn="file://path/to/sqlite/database/file" -schema=dvds -path=./gen
 ```
 
 __PostgreSQL__
