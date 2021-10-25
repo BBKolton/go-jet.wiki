@@ -438,7 +438,7 @@ var dest []struct {
 }
 ```
 Querying into above destination would not give correct result, because `Films` slice does not know to which `ActorInfo` it relates.  
-To overcome this issue, we have to manually specify primary keys for view model files.
+To overcome this issue, we have to manually specify primary keys for view model types.
 
 ```go
 var dest []struct {                               // ID is a field name in model.ActorInfo
