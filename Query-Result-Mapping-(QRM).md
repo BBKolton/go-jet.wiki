@@ -190,7 +190,7 @@ Destinations are not limited to just generated model types, any destination will
 corresponds to `model type name`.`field name`. Only letters are compared, and cases(lowercase, uppercase, CamelCase,...) are ignored.
 Custom model types can be of any Go lang base types plus any type that implements `sql.Scanner` interface (UUID, decimal.Decimal{}, ...).
  
-Lets rewrite above example to use custom named model types:
+Lets rewrite above example to use custom model types instead generated ones:
 
 ```go
 type MyAddress struct {
@@ -214,9 +214,7 @@ type MyCity struct {
 
 dest2 := []MyCity{}
 
-stmt2 := City.
-    INNER_JOIN(Address, Address.CityID.EQ(City.CityID)).
-    INNER_JOIN(Customer, Customer.AddressID.EQ(Address.AddressID)).
+stmt2 := 
     SELECT(
         City.CityID.AS("my_city.id"),                 //snake case
         City.City.AS("myCity.Name"),                  //camel case
@@ -224,17 +222,23 @@ stmt2 := City.
         Address.Address.AS("my address.address line"), //with spaces
         Customer.CustomerID.AS("my_customer.id"),
         Customer.LastName.AS("my_customer.last_name"),
-    ).
-    WHERE(City.City.EQ(String("London")).OR(City.City.EQ(String("York")))).
-    ORDER_BY(City.CityID, Address.AddressID, Customer.CustomerID)
+    ).FROM(
+        City.
+            INNER_JOIN(Address, Address.CityID.EQ(City.CityID)).
+            INNER_JOIN(Customer, Customer.AddressID.EQ(Address.AddressID)),
+    ).WHERE(
+        City.City.EQ(String("London")).OR(City.City.EQ(String("York"))),
+    ).ORDER_BY(
+        City.CityID, Address.AddressID, Customer.CustomerID,
+    )
 
 err := stmt2.Query(db, &dest2)
 ```
 
 Destination type names and field names are now changed. Every type has 'My' prefix, every primary key column is named `ID`,
- `LastName` is now string pointer etc.  
-Because we are using custom types with changed field identifier, every column has to be aliased.  
-For instance: `City.CityID.AS("my_city.id")` -> `MyCity.ID`, `City.City.AS("myCity.Name")` -> `MyCity.Name` etc.  
+ `LastName` is now string pointer, etc.  
+Now, since we use custom types with changed field identifiers, each column must have an alias for the query mapping to work.  
+For instance: `City.CityID.AS("my_city.id")` -> `MyCity.ID`, `City.City.AS("myCity.Name")` -> `MyCity.Name` , etc.  
 
 **Table names, column names and aliases doesn't have to be in a snake case. CamelCase, PascalCase or some other mixed space is also supported,
 but it is strongly recommended to use snake case for database identifiers.**
@@ -284,9 +288,9 @@ Json of new destination is also changed:
 
 #### Anonymous custom types
 
-There is no need to create new named type for every custom model. 
-Destination type can be declared inline without naming any new type.
- 
+There is no need to create new named type every time. 
+The destination type can be declared inline without naming of any new type.
+
 ```go
 var dest []struct {
     CityID int32 `sql:"primary_key"`
@@ -320,7 +324,7 @@ stmt := City.
 err := stmt.Query(db, &dest)
 ```
 Aliasing is now simplified. Alias contains only (column/field) name. 
-On the other hand, we can not have 3 fields named `ID`, because aliases have to be unique.
+On the other hand, we can not have 3 fields named `ID`, because aliases must be unique.
 
 ### Tagging model types
 
@@ -338,7 +342,7 @@ var dest []struct {
         LastName   *string `alias:"last_name"`                   
 
         Address struct {
-            AddressID   int32 `sql:"primary_key" alias:"AddressId"` // cammel case for alias will work as well
+            AddressID   int32 `sql:"primary_key" alias:"AddressId"` // camel case for alias will work as well
             AddressLine string `alias:"address.address"`            // full alias will work as well
         } `alias:"address.*"`                                       // struct is now refering to all address.* columns
 
