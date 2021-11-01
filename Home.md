@@ -74,30 +74,33 @@ _*Dot import so that Go code resemble as much as native SQL. Dot import is not m
 Write SQL: 
 ```java
 // sub-query
-rRatingFilms := SELECT(
-		    Film.FilmID,
-		    Film.Title,
-		    Film.Rating,
-	       ).
-               FROM(Film).
-	       WHERE(Film.Rating.EQ(enum.FilmRating.R)).
-	       AsTable("rFilms")
+rRatingFilms := 
+    SELECT(
+        Film.FilmID,
+        Film.Title,
+        Film.Rating,
+    ).FROM(
+        Film,
+    ).WHERE(
+        Film.Rating.EQ(enum.FilmRating.R),
+    ).AsTable("rFilms")
 
 // export column from sub-query
 rFilmID := Film.FilmID.From(rRatingFilms)
 
 // main-query
 query := SELECT(
-		Actor.AllColumns,
-		FilmActor.AllColumns,
-		rRatingFilms.AllColumns(),
-	).
-        FROM(
-           rRatingFilms.
-	     INNER_JOIN(FilmActor, FilmActor.FilmID.EQ(rFilmID)).
-	     INNER_JOIN(Actor, Actor.ActorID.EQ(FilmActor.ActorID)
-        ).
-	ORDER_BY(rFilmID, Actor.ActorID)
+        Actor.AllColumns,
+        FilmActor.AllColumns,
+        rRatingFilms.AllColumns(),
+    ).FROM(
+        rRatingFilms.
+            INNER_JOIN(FilmActor, FilmActor.FilmID.EQ(rFilmID)).
+	    INNER_JOIN(Actor, Actor.ActorID.EQ(FilmActor.ActorID),
+    ).ORDER_BY(
+        rFilmID, 
+        Actor.ActorID, 
+    )
 ```
 Store result into desired destination:
 ```go
