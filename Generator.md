@@ -225,7 +225,7 @@ Generated files folder structure will look like this:
 
 ### Generator customization
 All aspects of generated model and SQLBuilder files can be customized.    
-For instance there is often a need to change the type of the specific model field. In this example we'll use exact decimal type - `decimal.Decimal{}` to prevent possible loss of precision during conversion to float.
+For instance, there is often a need to change the type of the specific model field. In this example we'll use exact decimal type - `decimal.Decimal{}`, instead default float64, to prevent possible loss of precision during conversion.
 ```go
 err := postgres.Generate(   //or GenerateDSN(...)
 	"./gen/dest/dir",
