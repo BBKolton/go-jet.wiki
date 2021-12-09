@@ -1,7 +1,7 @@
 ## Contents 
 
 - [Supported clauses](#supported-clauses)
-    - [Examples per clause](#examples-per-clause)
+    - [Example per clause](#example-per-clause)
 - [Two forms of select statements](#two-forms-of-select-statements)
 - [Sub-query](#sub-query)
     - [How to write sub-queries?](#how-to-write-sub-queries)
@@ -37,7 +37,7 @@ MySQL lock modes can be: `UPDATE()` and `SHARE()`, with optional clauses: `NOWAI
 
 _This list might be extended with feature Jet releases._
 
-### Examples per clause
+### Example per clause
 
 #### SELECT clause
 
