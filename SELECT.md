@@ -1,11 +1,23 @@
+## Contents 
+
+- [Supported clauses](#supported-clauses)
+    - [Examples per clause](#examples-per-clause)
+- [Two forms of select statements](#two-forms-of-select-statements)
+- [Sub-query](#sub-query)
+    - [How to write sub-queries?](#how-to-write-sub-queries)
+    - [Lateral queries](#lateral-queries)
+    - [What if sub-query projection is not a column?](#what-if-sub-query-projection-is-not-a-column)   
+
+   
 
 SELECT statement is used to retrieve records from one or more tables in PostgreSQL.  
 More about SELECT statement can be found at:  
 PostgreSQL - https://www.postgresql.org/docs/11/sql-select.html  
 MySQL - https://dev.mysql.com/doc/refman/8.0/en/select.html  
 MariaDB - https://mariadb.com/kb/en/library/select/  
-   
-Following clauses are supported:
+
+### Supported clauses
+
 - `SELECT(expressions...)` - expressions to form output rows of the SELECT statement.
 - `DISTINCT()` - remove all duplicate rows from result set
 - `FROM(tableSource...)` - specifies one or more source tables for the SELECT.
@@ -197,7 +209,7 @@ UNION
 );
 ```
 
-### Two forms of select statements in Jet
+### Two forms of select statements
 
 #### 1. Classical select statement
 Columns selected are before table sources(`FROM` clause)
@@ -229,9 +241,9 @@ Second form is added, because sometimes feels more natural to first think about 
 of interest, and than about the columns.  
 **Both forms produces exactly the same raw SQL.** 
 
-## Sub-queries
+### Sub-query
 
-__How to write SELECT statement with sub-queries?__
+#### How to write sub-queries?
 
 Sub-queries are composed first:  
 ```java
@@ -291,7 +303,7 @@ FROM dvds.actor
      ) AS "rFilms" ON (film_actor.film_id = "rFilms"."film.film_id");
 ```
 
-#### LATERAL queries
+#### Lateral queries
 
 Lateral queries have a similar syntax as sub-queries and can be used in a FROM clause in the same way as tables or sub-queries.
 
@@ -321,7 +333,7 @@ stmt := SELECT(
 ```
 
 
-#### What If sub-query projection is not a column?
+#### What if sub-query projection is not a column?
 For instance:
 ```java
 customersPayments := Payment.
