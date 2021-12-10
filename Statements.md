@@ -90,8 +90,10 @@ err := stmt.Query(db, &actor)
 
 ## Examples
 
-#### Execute statement using QueryContext method
+#### Execute statement using `QueryContext` method
 
+`QueryContext` can be used to map a statement result into into single object or to the slice destination:
+1) Single object destination
 ```go
 stmt := SELECT(
 	Actor.AllColumns,
@@ -103,8 +105,22 @@ stmt := SELECT(
 
 actor := model.Actor{}
 err := query.QueryContext(ctx, db, &actor)
-...
 ```
+2) Slice destination
+```go
+stmt := SELECT(
+	Actor.AllColumns,
+).FROM(
+	Actor,
+).WHERE(
+	Actor.ActorID.GT(Int(20)),
+)
+
+actors := []model.Actor{}
+err := query.QueryContext(ctx, db, &actor)
+```
+
+
 #### Execute statement using ExecContext method
 
 ```go
