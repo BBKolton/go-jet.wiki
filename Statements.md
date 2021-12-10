@@ -1,4 +1,4 @@
-# Contents
+## Contents
 
 - [Executing statements](#executing-statements)
 - [Debugging statements](#debugging-statements)
@@ -93,8 +93,8 @@ stmt := RawStatement(`
 	},
 )
 
-var actor []model.Actor
-err := stmt.Query(db, &actor)
+var actors []model.Actor
+err := stmt.Query(db, &actors)
 ```
 `RawArgs` contains named arguments for a placeholders in raw statement query. Named arguments naming convention does not have to follow any format, it just have to match named arguments exactly from the raw query. *It is recommended NOT to use ($1, $2, ...) for postgres queries.*
 
