@@ -117,7 +117,7 @@ stmt := SELECT(
 )
 
 actors := []model.Actor{}
-err := query.QueryContext(ctx, db, &actor)
+err := query.QueryContext(ctx, db, &actors)
 ```
 
 
