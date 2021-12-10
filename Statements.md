@@ -1,3 +1,15 @@
+# Contents
+
+- [Executing statements](#executing-statements)
+- [Debugging statements](#debugging-statements)
+- [Logging statements](#logging-statements)
+- [Raw statements](#raw-statements)
+- [Examples](#examples)
+    - [Execute statement using QueryContext method](#execute-statement-using-querycontext-method)
+    - [Execute statement using ExecContext method](#execute-statement-using-execcontext-method)
+    - [Execute statement using Rows method](#execute-statemetn-using-rows-method)
+
+### Executing statements
 
 Following statements are supported: 
 
@@ -7,8 +19,6 @@ Following statements are supported:
 * [DELETE](https://github.com/go-jet/jet/wiki/DELETE)
 * [LOCK](https://github.com/go-jet/jet/wiki/LOCK)
 * [WITH](https://github.com/go-jet/jet/wiki/WITH)
-
-### Executing statements
 
 Statements can be executed with following methods:
 - `Query(db qrm.DB, dest interface{}) error` - executes statement over database connection/transaction `db` and stores query result in destination `dest`. Destination can be either pointer to struct or pointer to a slice. If destination is pointer to struct and query result set is empty, method returns `qrm.ErrNoRows`.
@@ -63,7 +73,7 @@ postgres.SetLogger(func(ctx context.Context, statement postgres.PrintableStateme
 })
 ```
 
-## Raw Statements
+### Raw Statements
 
 It is possible to write raw SQL queries without using generated SQL builder types. Using raw sql queries all the benefits of type safety and code competitions are lost. Programmer has to be careful to correctly name statement projections, otherwise QRM will not be able to scan the result of the query. Every projection has to be aliased in `destination type name`.`field name` format.
 
@@ -88,7 +98,7 @@ err := stmt.Query(db, &actor)
 ```
 `RawArgs` contains named arguments for a placeholders in raw statement query. Named arguments naming convention does not have to follow any format, it just have to match named arguments exactly from the raw query. *It is recommended NOT to use ($1, $2, ...) for postgres queries.*
 
-## Examples
+### Examples
 
 #### Execute statement using `QueryContext` method
 
