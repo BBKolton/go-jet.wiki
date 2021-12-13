@@ -375,7 +375,7 @@ err := stmt.Query(db, &dest)
 This kind of mapping is more complicated than in previous examples, and it should avoided and used 
 only when there is no alternative. Usually this is the case in two scenarios:
 
-1) Self join
+##### 1) Self join
 
 ```go
 var dest []struct{
@@ -397,7 +397,7 @@ stmt := Employee.
 ```
 _This example could also be written without tag alias, by just introducing of a new type `type Manager model.Employee`._
 
-2) Slices of go base types (int32, float64, string, ...)
+##### 2) Slices of go base types (int32, float64, string, ...)
 
 ```go
 var dest struct {
