@@ -193,8 +193,9 @@ City of `London` has two customers, which is the product of object reuse in `ROW
 ### Custom model types
 
 Destinations are not limited to just generated model types, any destination will work, as long as projection name
-corresponds to `model type name`.`field name`. Only letters are compared, and cases(lowercase, uppercase, CamelCase,...) are ignored.
-Custom model types can be of any Go lang base types plus any type that implements `sql.Scanner` interface (UUID, decimal.Decimal{}, ...).
+corresponds to `model type name`.`field name`. Only letters are compared, and cases(lowercase, uppercase, CamelCase,...) are ignored.  
+**Go struct field has to be public for scan to work.**  
+Field type can be of any base Go lang type, plus any type that implements `sql.Scanner` interface (UUID, decimal.Decimal{}, ...).
  
 Lets rewrite above example to use custom model types instead generated ones:
 
