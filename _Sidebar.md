@@ -5,6 +5,7 @@
     * [Expressions](https://github.com/go-jet/jet/wiki/Expressions)
     * [Statements](https://github.com/go-jet/jet/wiki/Statements)
         * [SELECT](https://github.com/go-jet/jet/wiki/SELECT)
+            * [Subquery](https://github.com/go-jet/jet/wiki/Subquery)      
         * [INSERT](https://github.com/go-jet/jet/wiki/INSERT)
         * [UPDATE](https://github.com/go-jet/jet/wiki/UPDATE)
         * [DELETE](https://github.com/go-jet/jet/wiki/DELETE)
