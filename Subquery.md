@@ -1,4 +1,7 @@
-## Sub-query
+## Contents
+- [How to write sub-queries?](#how-to-write-sub-queries)
+- [Lateral queries](#lateral-queries)
+- [What if sub-query projection is not a column?](#what-if-sub-query-projection-is-not-a-column) 
 
 ### How to write sub-queries?
 
