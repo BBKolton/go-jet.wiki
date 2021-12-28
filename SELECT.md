@@ -353,7 +353,7 @@ stmt := SELECT(
 ```
 
 
-#### What if sub-query projection is not a column?
+#### What if sub-query projection is not a table column?
 For instance:
 ```java
 customersPayments := Payment.
