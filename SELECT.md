@@ -246,62 +246,82 @@ of interest, and than about the columns.
 #### How to write sub-queries?
 
 Sub-queries are composed first:  
-```java
-// select film_id and title from film table that have 'R' rating.
-rRatingFilms := Film.
-    SELECT(
-        Film.FilmID,
-        Film.Title,
-    ).
-    WHERE(Film.Rating.EQ(enum.MpaaRating.R)).
-    AsTable("rFilms")
+```go
+// select film_id, title and rating from film table that have 'R' rating.
+rRatingFilms := 
+	SELECT(
+		Film.FilmID,
+		Film.Title,
+		Film.Rating,
+	).FROM(
+		Film,
+	).WHERE(
+		Film.Rating.EQ(enum.MpaaRating.R),
+	).AsTable("rFilms")
 ```
-`AsTable("rFilms")` - allows SELECT statements to be seen as source table.    
+`AsTable("rFilms")` - allows SELECT statements to be used as a source table from `FROM` clause.    
 
 To use sub-query columns in SELECT statement expressions we have to export column from sub-query, 
 using `From` method. 
 
-```java
-rFilmId := Film.FilmID.From(rRatingFilms)  //used for join condition
+```go
+rFilmId := Film.FilmID.From(rRatingFilms)  // <- used for join condition
 ```
 
 Now we can write:
 
-```java
-query := Actor.
-    INNER_JOIN(FilmActor, Actor.ActorID.EQ(FilmActor.FilmID)).
-    INNER_JOIN(rRatingFilms, FilmActor.FilmID.EQ(rFilmId)).
-    SELECT(
-        Actor.AllColumns,
-        FilmActor.AllColumns,
-        rRatingFilms.AllColumns(),
-    )
+```go
+query := SELECT(
+		rRatingFilms.AllColumns(),
+		Actor.AllColumns,
+		FilmActor.AllColumns,
+	).FROM(
+		rRatingFilms.
+			INNER_JOIN(FilmActor, FilmActor.FilmID.EQ(rFilmID)).
+			INNER_JOIN(Actor, FilmActor.ActorID.EQ(Actor.ActorID)),
+	)
 ``` 
-`rRatingFilms.AllColumns(),` - sub-query columns needed for projection can be exported with AllColumns() method.
-No need to export each one of them with `From`.
+`rRatingFilms.AllColumns(),` - all sub-query columns required for projection can be exported with AllColumns() method.
+The effect is the same as each of the sub-query columns are exported one by one using the `From` method.
 
 Debug SQL of above example: 
 ```sql
-SELECT actor.actor_id AS "actor.actor_id",
+SELECT "rFilms"."film.film_id" AS "film.film_id",                -- <- the same alias names from sub-query
+     "rFilms"."film.title" AS "film.title",
+     "rFilms"."film.rating" AS "film.rating",
+     actor.actor_id AS "actor.actor_id",
      actor.first_name AS "actor.first_name",
      actor.last_name AS "actor.last_name",
      actor.last_update AS "actor.last_update",
      film_actor.actor_id AS "film_actor.actor_id",
      film_actor.film_id AS "film_actor.film_id",
-     film_actor.last_update AS "film_actor.last_update",
-     "rFilms"."film.film_id" AS "film.film_id",
-     "rFilms"."film.title" AS "film.title",
-     "rFilms"."film.rating" AS "film.rating"
-FROM dvds.actor
-     INNER JOIN dvds.film_actor ON (actor.actor_id = film_actor.film_id)
-     INNER JOIN (
-          SELECT film.film_id AS "film.film_id",
+     film_actor.last_update AS "film_actor.last_update" 
+FROM (
+          SELECT film.film_id AS "film.film_id",                -- <- the same alias names will appear in surrounding(main) query
                film.title AS "film.title",
                film.rating AS "film.rating"
           FROM dvds.film
           WHERE film.rating = 'R'
-     ) AS "rFilms" ON (film_actor.film_id = "rFilms"."film.film_id");
+     ) AS "rFilms"
+     INNER JOIN dvds.film_actor ON (film_actor.film_id = "rFilms"."film.film_id")
+     INNER JOIN dvds.actor ON (film_actor.actor_id = actor.actor_id);
 ```
+
+`AS "film.film_id",` - note that column aliases are the same in main query as they are in the sub-query. This is because default column aliases are just passed from the sub-query to surrounding query, or in this case main query. Default column aliases are NOT affected with a sub-query alias - `rFilms`.
+
+Since the sub-query column aliases, are default table alias in the main query, we can use the generated model types as the scan destination, without any modifications:
+
+```go
+var dest []struct {
+	model.Film             // <- data from sub-query
+
+	Actors []model.Actor
+}
+
+err := stmt.Query(db, &dest)
+```
+
+The same logic applies for common table expressions query used in [WITH statements](https://github.com/go-jet/jet/wiki/WITH) or in other common table expressions query.
 
 #### Lateral queries
 
