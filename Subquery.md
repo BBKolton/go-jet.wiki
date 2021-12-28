@@ -41,7 +41,7 @@ query := SELECT(
 			INNER_JOIN(Actor, FilmActor.ActorID.EQ(Actor.ActorID)),
 	)
 ``` 
-`rRatingFilms.AllColumns(),` - all sub-query columns required for projection can be exported with AllColumns() method.
+`rRatingFilms.AllColumns(),` - all sub-query columns required for projection can be exported with `AllColumns()` method.
 The effect is the same as each of the sub-query columns are exported one by one using the `From` method.
 
 Debug SQL of above example: 
