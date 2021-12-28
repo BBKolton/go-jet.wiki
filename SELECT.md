@@ -3,12 +3,8 @@
 - [Supported clauses](#supported-clauses)
     - [Example per clause](#example-per-clause)
 - [Two forms of select statements](#two-forms-of-select-statements)
-- [Sub-query](#sub-query)
-    - [How to write sub-queries?](#how-to-write-sub-queries)
-    - [Lateral queries](#lateral-queries)
-    - [What if sub-query projection is not a column?](#what-if-sub-query-projection-is-not-a-column)   
+- [Sub-query](https://github.com/go-jet/jet/wiki/Subquery)
 
-   
 
 SELECT statement is used to retrieve records from one or more tables in PostgreSQL.  
 More about SELECT statement can be found at:  
