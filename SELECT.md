@@ -113,7 +113,7 @@ SQL:
 GROUP BY film.length
 ```
 #### WINDOW
-```java
+```go
 SELECT(
     AVG(Payment.Amount).OVER(),
     MINf(Payment.Amount).OVER(PARTITION_BY(Payment.CustomerID).ORDER_BY(Payment.PaymentDate.DESC())),
@@ -191,7 +191,7 @@ FOR NO KEY UPDATE SKIP LOCKED
 
 #### 10. Set clauses (UNION, UNION_ALL, INTERSECT, INTERSECT_ALL, EXCEPT, EXCEPT_ALL)
 
-```java
+```go
 Go:
 SELECT(Payment.Amount).FROM(Payment)
 UNION_ALL(SELECT(Payment.Amount).FROM(Payment))
@@ -213,7 +213,7 @@ UNION
 
 #### 1. Classical select statement
 Columns selected are before table sources(`FROM` clause)
-```java
+```go
 SELECT(
     Payment.AllColumns,
     Customer.AllColumns,
@@ -226,7 +226,7 @@ LIMIT(30)
 
 #### 2. Jet select statement
 Table sources are before columns selected. There is no `FROM` clause.
-```java
+```go
 Payment.
     INNER_JOIN(Customer, Payment.CustomerID.EQ(Customer.CustomerID))
 SELECT(
@@ -327,7 +327,7 @@ The same logic applies as well for common table expression queries used in [WITH
 
 Lateral queries have a similar syntax as sub-queries and can be used in a FROM clause in the same way as tables or sub-queries.
 
-```java
+```go
 
 languages := LATERAL(
 	SELECT(
@@ -355,7 +355,7 @@ stmt := SELECT(
 
 #### What if sub-query projection is not a table column?
 For instance:
-```java
+```go
 customersPayments := Payment.
     SELECT(
         Payment.CustomerID,
@@ -369,6 +369,6 @@ customerId := Payment.CustomerID.From(customersPayments)
 
 To export `"amount_sum"` from `customersPayments` sub-query we have to create column first with appropriate type and a name.
 Because SUMf produces float expression we will create FloatColumn with name of the column alias `"amount_sum"` 
-```java
+```go
 amountSum := FloatColumn("amount_sum").From(customersPayments)
 ```
