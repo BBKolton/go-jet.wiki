@@ -321,7 +321,7 @@ var dest []struct {
 err := stmt.Query(db, &dest)
 ```
 
-The same logic applies for common table expressions query used in [WITH statements](https://github.com/go-jet/jet/wiki/WITH) or in other common table expressions query.
+The same logic applies as well for common table expression queries used in [WITH statement](https://github.com/go-jet/jet/wiki/WITH) or in other common table expression queries.
 
 #### Lateral queries
 
