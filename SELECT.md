@@ -307,7 +307,7 @@ FROM (
      INNER JOIN dvds.actor ON (film_actor.actor_id = actor.actor_id);
 ```
 
-`AS "film.film_id",` - note that column aliases are the same in main query as they are in the sub-query. This is because default column aliases are just passed from the sub-query to surrounding query, or in this case main query. Default column aliases are NOT affected with a sub-query alias - `rFilms`.
+Note that column aliases are the same in main query as they are in the sub-query. This is because default column aliases are just passed from the sub-query to surrounding query, or in this case main query. Default column aliases are NOT affected with a sub-query alias(`rFilms`).
 
 Since the sub-query column aliases, are default table alias in the main query, we can use the generated model types as the scan destination, without any modifications:
 
