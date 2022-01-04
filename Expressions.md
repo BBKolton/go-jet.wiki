@@ -87,7 +87,7 @@ Columns and literals can form arbitrary expressions but have to follow valid SQL
 For instance valid expressions are:
 
 ```go
-Bool(true).AND(Bool(false)).IS_FALSE()
+Bool(true).AND(Actor.IsActive).IS_FALSE()
 (table.Film.Length.GT(Int(100)).AND(table.Film.Length.LT(Int(200))).IS_TRUE()         
 ```
 
@@ -99,9 +99,9 @@ Int(11).LIKE(Float(22.2))      // integer expressions doesn't have LIKE method
  ```
 
 
-## Comparision Operators
+## Comparison Operators
 
-Jet supports following comparison operators for all expression types:
+Jet supports following comparison operators for all of the expression types:
 
 | Method                         | Example                                             | Generated sql                        |
 | ------------------------------ | ------------------------------------------------   |----------------------------          |
@@ -135,7 +135,7 @@ If the first argument is integer expression second argument can only be integer 
 
 ## Bit Operators
 
-Following operators are only available on integer expressions:
+Following operators are only available with integer expressions:
 
 | Method                         | Example                                             | Generated sql                        |
 | ------------------------------ | ------------------------------------------------   |----------------------------          |
@@ -149,7 +149,7 @@ Following operators are only available on integer expressions:
 
 ## Logical Operators
 
-Following operators are only available on boolean expressions:
+Following operators are only available with boolean expressions:
 
 | Method                         | Example                                                   | Generated sql                             |
 | ------------------------------ | ---------------------------------------------------------|----------------------------                |
@@ -163,7 +163,7 @@ Following operators are only available on boolean expressions:
 
 ## String Operators
 
-Following operators are only available on string expressions:
+Following operators are only available with string expressions:
 
 | Method                         | Example                                                      | Generated sql                          |
 | ------------------------------ | -------------------------------------------------------------|----------------------------            |
@@ -213,7 +213,7 @@ MySQL and MariaDB generates SQL in a form: `CAST(exp AS integer)`
 
 ## SQL Builder Cast Wrapper
 
-For some expressions sql builder can't deduce expression type directly. For instance scalar sub-query:
+For some expressions SQL builder can't deduce expression type directly. For instance scalar sub-query:
 ```go
     ( SELECT(MAXf(Film.RentalRate)).
       FROM(Film)                    ).LT(Float(11.1))
