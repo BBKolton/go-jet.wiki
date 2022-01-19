@@ -1,3 +1,11 @@
+## Contents
+
+* [How to write WITH statement?](#how-to-write-with-statement)
+    * [PostgreSQL Example](#postgresql-example)
+    * [MySQL and MariaDB Example](#mysql-and-mariadb-example)
+* [How to write WITH RECURSIVE statements?](#how-to-write-with-recursive-statements)
+
+   
 WITH statements provides a way to write auxiliary statements for use in a larger query. These statements, which are often referred 
 to as Common Table Expressions or CTEs, can be thought of as defining temporary tables that exist just for one query. 
 More about WITH statements can be found here:  
@@ -97,7 +105,9 @@ var dest []model.Customer
 err := stmt.Query(db, &dest)
 ```
 
-### WITH RECURSIVE Example
+### How to write WITH RECURSIVE statements?
+
+Using RECURSIVE, a WITH query can refer to its own output. The general form of a recursive WITH query is always a non-recursive term, then UNION (or UNION ALL), then a recursive term, where only the recursive term can contain a reference to the query's own output.
 
 ```golang
 subordinates := CTE("subordinates")
