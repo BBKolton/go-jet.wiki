@@ -61,13 +61,24 @@ appropriate `model` structure.
 
 ```go
 SELECT(Film.Name).
-.DISTINCT().
+DISTINCT().
+
+// PostgreSQL only
+SELECT(Film.Duration, Film.Rating, Film.Name).
+DISTINCT(Film.Duration, Film.Rating)
 ```
 
 Raw SQL:
 ```sql
-SELECT DISTINCT film.name
+SELECT DISTINCT film.name AS "film.name"
+
+// PostgreSQL only
+SELECT DISTINCT ON (film.duration, film.rating) film.duration AS "film.duration"
+     film.rating AS "film.rating"
+     film.name AS "film.name"
 ```
+
+
 
 #### FROM clause
 The FROM clause specifies one or more source tables for the SELECT. 
