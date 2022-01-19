@@ -24,7 +24,7 @@ rRatingFilms :=
 ```
 `AsTable("rFilms")` - allows SELECT statements to be used as a source table from `FROM` clause.    
 
-To use sub-query columns in main SELECT statement expressions we have to export column from sub-query, 
+To use sub-query columns in main SELECT statement expressions, we have to export column from sub-query, 
 using `From` method. 
 
 ```go
@@ -82,16 +82,15 @@ err := stmt.Query(db, &dest)
 
 The same logic applies as well for common table expression queries used in [WITH statement](https://github.com/go-jet/jet/wiki/WITH) or in other common table expression queries.
 
-### What if destination is a custom named model type?
+### What if destination is a custom named type?
 
-Let say destination for above sub-query example is:
+Let say destination for above sub-query is `MyFilm` struct now:
 
 ```golang
 type MyFilm struct {
-	Name     string             // <- !! Wrong alias
-        Duration time.Duration      // <- !! Wrong alias
-
-	Actors []model.Actor
+	Name     string             // <- !! No alias projection matching
+        Duration time.Duration      // <- !! No alias projection matching
+	Actors   []model.Actor
 }
 
 var dest []MyFilm
@@ -110,6 +109,7 @@ Debug SQL now contains correctly aliased projections for scan to work:
 SELECT "rFilms"."film.film_id" AS "my_film.film_id",       -- projections renamed from film.film_id to my_film.film_id
      "rFilms"."film.title" AS "my_film.title",
      "rFilms"."film.rating" AS "my_film.rating",
+     ...
 ```
 
 ### What if we are not interested in all sub-query projections?
@@ -122,7 +122,7 @@ query := SELECT(
                 ...
 ``` 
 
-`film.title` and `film.rating` now will not appear in the generated SQL:
+`film.title` and `film.rating` will not appear in the generated SQL anymore:
 
 ```sql
 SELECT "rFilms"."film.film_id" AS "film.film_id",             
@@ -146,10 +146,13 @@ customerId := Payment.CustomerID.From(customersPayments)
 ```
 
 To export `"amount_sum"` from `customersPayments` sub-query we have to create column first with appropriate type and a name.
-Because SUMf produces float expression we will create FloatColumn with a name of the column alias `"amount_sum"` 
+Since `SUMf` returns float expression, we will create FloatColumn named `"amount_sum"` and then export it from sub-query.
 ```go
 amountSum := FloatColumn("amount_sum").From(customersPayments)
 ```
+This is only required if `amount_sum` needs to appear in main query conditions (e.g. as part of JOIN or WHERE). 
+If this is not the case, `amount_sum` can be exported in the usual way, using `AllColumns()` method.
+
 
 ## Lateral queries
 
