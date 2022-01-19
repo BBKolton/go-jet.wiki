@@ -11,11 +11,9 @@
 tx, err := db.Begin()
 ...
 stmt := SELECT(...)
-...
+
 var dest Dest
-err = stmt.QueryContext(ctx, tx, &dest) // or stmt.Query(tx, &dest)
-// or
-res, err := stmt.ExecContext(ctx, tx) // or stmt.Exec(tx)
+err = stmt.QueryContext(ctx, tx, &dest) // or stmt.ExecContext(ctx, tx) 
 ...
 tx.Commit()
 
