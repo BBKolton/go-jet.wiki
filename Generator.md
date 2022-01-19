@@ -69,11 +69,11 @@ Usage:
   -dbname
         Database name. Used only if dsn is not set.
   -schema
-        Database schema name. Used only if dsn is not set. (default "public") (PostgreSQL only)
+        Database schema name. Used only if dsn is not set. (default "public")(PostgreSQL only)
   -params
         Additional connection string parameters(optional). Used only if dsn is not set.
   -sslmode
-        Whether or not to use SSL. Used only if dsn is not set. (optional)(default "disable") (PostgreSQL only)
+        Whether or not to use SSL. Used only if dsn is not set. (optional)(default "disable")(PostgreSQL only)
   -path
         Destination dir for files generated.
   -ignore-tables
