@@ -104,7 +104,7 @@ stmt := SELECT(Customer.AllColumns).
 
 Generator will by default represents, exact decimal types (`DECIMAL` and `NUMERIC`) as `float64` fields in the model types. This can lead to loss of precision during query result mapping.
 
-To overcome this issue, we need to create a new a type to store decimal values, and then instruct [generator to use this new type instead of default `float64`](https://github.com/go-jet/jet/wiki/Generator#generator-customization).
+To overcome this issue, we need to create a new type to store decimal values, and then instruct [generator to use this new type instead of default `float64`](https://github.com/go-jet/jet/wiki/Generator#generator-customization).
 
 **New type has to implement sql.Serializer and sql.Valuer interface.**
 ```go
