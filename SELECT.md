@@ -60,6 +60,8 @@ appropriate `model` structure.
 #### DISTINCT clause
 
 ```go
+// Go:
+
 SELECT(Film.Name).
 DISTINCT().
 
@@ -68,12 +70,14 @@ SELECT(Film.Duration, Film.Rating, Film.Name).
 DISTINCT(Film.Duration, Film.Rating)
 ```
 
-Raw SQL:
 ```sql
+-- SQL:
+
 SELECT DISTINCT film.name AS "film.name"
 
 // PostgreSQL only
-SELECT DISTINCT ON (film.duration, film.rating) film.duration AS "film.duration"
+SELECT DISTINCT ON (film.duration, film.rating) 
+     film.duration AS "film.duration"
      film.rating AS "film.rating"
      film.name AS "film.name"
 ```
