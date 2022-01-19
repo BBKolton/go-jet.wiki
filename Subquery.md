@@ -24,7 +24,7 @@ rRatingFilms :=
 ```
 `AsTable("rFilms")` - allows SELECT statements to be used as a source table from `FROM` clause.    
 
-To use sub-query columns in SELECT statement expressions we have to export column from sub-query, 
+To use sub-query columns in main SELECT statement expressions we have to export column from sub-query, 
 using `From` method. 
 
 ```go
