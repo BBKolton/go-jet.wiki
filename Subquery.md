@@ -1,7 +1,9 @@
 ## Contents
 - [How to write sub-queries?](#how-to-write-sub-queries)
+    - [What if destination is a custom model type?](#what-if-destination-is-a-custom-model-type)
+    - [What if sub-query projection is not a table column?](#what-if-sub-query-projection-is-not-a-table-column) 
 - [Lateral queries](#lateral-queries)
-- [What if sub-query projection is not a column?](#what-if-sub-query-projection-is-not-a-column) 
+
 
 ### How to write sub-queries?
 
@@ -101,7 +103,7 @@ Scan in this case would not work for `Name` and `Duration` destination field, be
 
 ```golang
 query := SELECT(
-		rRatingFilms.AllColumns().AS("my_film.*),  // change alias of all projections from the sub-query
+		rRatingFilms.AllColumns().AS("my_film.*),  // change alias of all sub-query projections
 		Actor.AllColumns,
 		FilmActor.AllColumns,
 	).
@@ -112,6 +114,26 @@ Debug SQL now has correctly aliased projections to work:
 SELECT "rFilms"."film.film_id" AS "my_film.film_id",       -- projections renamed from film.film_id to my_film.film_id
      "rFilms"."film.title" AS "my_film.title",
      "rFilms"."film.rating" AS "my_film.rating",
+```
+
+#### What if sub-query projection is not a table column?
+For instance:
+```go
+customersPayments := Payment.
+    SELECT(
+        Payment.CustomerID,
+        SUMf(Payment.Amount).AS("amount_sum"),
+    ).
+    GROUP_BY(Payment.CustomerID).
+    AsTable("customer_payment_sum")
+
+customerId := Payment.CustomerID.From(customersPayments)
+```
+
+To export `"amount_sum"` from `customersPayments` sub-query we have to create column first with appropriate type and a name.
+Because SUMf produces float expression we will create FloatColumn with a name of the column alias `"amount_sum"` 
+```go
+amountSum := FloatColumn("amount_sum").From(customersPayments)
 ```
 
 ### Lateral queries
@@ -144,22 +166,3 @@ stmt := SELECT(
 ```
 
 
-### What if sub-query projection is not a table column?
-For instance:
-```go
-customersPayments := Payment.
-    SELECT(
-        Payment.CustomerID,
-        SUMf(Payment.Amount).AS("amount_sum"),
-    ).
-    GROUP_BY(Payment.CustomerID).
-    AsTable("customer_payment_sum")
-
-customerId := Payment.CustomerID.From(customersPayments)
-```
-
-To export `"amount_sum"` from `customersPayments` sub-query we have to create column first with appropriate type and a name.
-Because SUMf produces float expression we will create FloatColumn with name of the column alias `"amount_sum"` 
-```go
-amountSum := FloatColumn("amount_sum").From(customersPayments)
-```
