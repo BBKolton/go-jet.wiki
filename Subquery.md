@@ -83,6 +83,35 @@ err := stmt.Query(db, &dest)
 
 The same logic applies as well for common table expression queries used in [WITH statement](https://github.com/go-jet/jet/wiki/WITH) or in other common table expression queries.
 
+#### What if destination is a custom model type?
+
+Let say destination for above sub-query example is:
+
+```golang
+var dest []MyFilm {
+	Name     string             // <- !! Wrong alias
+        Duration time.Duration      // <- !! Wrong alias
+
+	Actors []model.Actor
+}
+```
+Scan in this case would not work for `Name` and `Duration` destination field, because there is no projection aliased as `"my_film.name"` or `"my_film.duration"`. To fix the scan we can add [alias tag in our destination](https://github.com/go-jet/jet/wiki/Query-Result-Mapping-(QRM)#tagging-model-type-fields) or we can update alias in the main query:
+
+```golang
+query := SELECT(
+		rRatingFilms.AllColumns().AS("my_film.*),  // change alias of all projections from the sub-query
+		Actor.AllColumns,
+		FilmActor.AllColumns,
+	).
+```
+
+Debug SQL now has correctly aliased projections to work:
+```sql
+SELECT "rFilms"."film.film_id" AS "my_film.film_id",       -- projections renamed from film.film_id to my_film.film_id
+     "rFilms"."film.title" AS "my_film.title",
+     "rFilms"."film.rating" AS "my_film.rating",
+```
+
 ### Lateral queries
 
 Lateral queries have a similar syntax as sub-queries and can be used in a FROM clause in the same way as tables or sub-queries.
