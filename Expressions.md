@@ -107,8 +107,9 @@ Jet supports the following comparison operators for all expression types:
 | ------------------------------ | ------------------------------------------------   |----------------------------            |
 | `EQ`                             | `Int(1).EQ(table.Film.Length)`                   | `1 = film.length`                      |
 | `NOT_EQ`                         | `Int(1).EQ(table.Film.Length)`                   | `1 != film.length`                     |
-| `IS_DISTINCT_FROM`               | `Int(1).IS_DISTINCT_FROM(table.Film.Length)`     | postgres: `1 IS DISTINCT FROM film.length`, mysql: `1 <=> film.length`    |
-| `IS_NOT_DISTINCT_FROM`           | `Int(1).IS_NOT_DISTINCT_FROM(table.Film.Length)` | postgres: `1 IS NOT DISTINCT FROM film.length`, mysql: `NOT(1 <=> film.length)`|
+| `IS_DISTINCT_FROM`               | `Int(1).IS_DISTINCT_FROM(table.Film.Length)`     | postgres: `1 IS DISTINCT FROM film.length`,    mysql: `1 <=> film.length`    |
+| `IS_NOT_DISTINCT_FROM`           | `Int(1).IS_NOT_DISTINCT_FROM(table.Film.Length)` | postgres: `1 IS NOT DISTINCT FROM film.length`, 
+   mysql: `NOT(1 <=> film.length)`|
 | `LT`                             | `Int(1).LT(table.Film.Length)`                   | `1 < film.length`                      |
 | `LT_EQ`                          | `Int(1).LT_EQ(table.Film.Length)`                | `1 <= film.length`                     |
 | `GT`                             | `Int(1).GT(table.Film.Length)`                   | `1 > film.length`                      |
