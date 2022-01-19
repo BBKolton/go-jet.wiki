@@ -95,15 +95,13 @@ stmt := SELECT(Customer.AllColumns).
 ## How to work with exact decimal types?
 
 
-Exact decimal types (`DECIMAL` and `NUMERIC`) are by default converted to `float64`. This can lead to loss of precision during query result mapping.
-Currently it's not possible to customize generated model types. This feature will be added later.   
-But it is possible to create custom model type, and even to combine custom with generated model types.
+Exact decimal types (`DECIMAL` and `NUMERIC`), generator will by default represents as `float64` fields in model types. This can lead to loss of precision during query result mapping.
 
-For instance:  
-Assuming table name is `my_table`, and `my_table` has column `money` of the type `NUMERIC`. 
+To overcome this issue, we need to create new a type just to handle decimal types, and instruct [generator to use this new type instead of default `float64`](https://github.com/go-jet/jet/wiki/Generator#generator-customization).
 
+**New type has to implement sql.Serializer and sql.Valuer interface.**
 ```go
-type MoneyType int64  // or some other type 
+type MoneyType int64  // or some other representation 
 
 func (m *MoneyType) Scan(value interface{}) error {   // value is string 
  ...  add implementation
@@ -112,22 +110,29 @@ func (m *MoneyType) Scan(value interface{}) error {   // value is string
 func (m MoneyType) Value() (driver.Value, error) {
  ...  add implementation
 }
+```
 
+Similar behavior can be achieve without customizing generator. For instance, assuming table name is `my_table`, and `my_table` has column `money` of the type `NUMERIC`. 
+
+We can create a new custom model type, by wrapping generated `MyTable` type.
+```go
 type MyTable struct {
-    model.MyTable
-    Money MoneyType       // overwrite just Money field from model.MyTable
+    model.MyTable         // MyTable.Money contains float64 value
+    Money MoneyType       // contains exact decimal value
 }
 ```
 
-It is also possible to use some of the third party decimal libraries:
+New `MyTable` type can be used in any place `model.MyTable` is used, as a `QueryContext` destination or as a model for `INSERT` or `UPDATE` statements.
+
+
+It is also possible to use some of the existing third party decimal libraries:
 
 ```go
 import "github.com/shopspring/decimal"
 
 type MyTable struct {
     model.MyTable
-    Money decimal.Decimal  // overwrite just Money field from model.MyTable
+    Money decimal.Decimal  
 }
 ```
 
-New `MyTable` type can now be used in any place `model.MyTable` is used(as a `QueryContext` destination or as model for `INSERT` or `UPDATE`).
