@@ -5,14 +5,25 @@ PostgreSQL - https://www.postgresql.org/docs/12/queries-with.html
 MySQL - https://dev.mysql.com/doc/refman/8.0/en/with.html  
 MariaDB - https://mariadb.com/kb/en/with  
 
-## Example
-### PostgreSQL
 
-```java
+### How to write WITH statement?
+
+- CTE(Common Table Expression) defined in the WITH statement has to be declared before WITH statement. 
+- CTE can be:
+    - [posgres] defined as SELECT, INSERT, UPDATE or DELETE statement
+    - [mysql,sqlite] defined only as SELECT statements, but the main statement can be either SELECT, UPDATE or DELETE statement 
+    - [mariadb] CTE and main statement can only consist of SELECT statements
+- CTE exported columns can be (for better readability) defined before WITH statement (`discontinuedProductID`)
+
+#### PostgreSQL Example
+
+```golang
+// CTEs declarations
 removeDiscontinuedOrders := CTE("remove_discontinued_orders")
 updateDiscontinuedPrice := CTE("update_discontinued_price")
 logDiscontinuedProducts := CTE("log_discontinued")
 
+// CTE exported column. Can be used in other CTE(updateDiscontinuedPrice) or in the main CTE. 
 discontinuedProductID := OrderDetails.ProductID.From(removeDiscontinuedOrders)
 
 stmt := WITH(
@@ -49,13 +60,11 @@ stmt := WITH(
 var resp []model.ProductLogs
 err = stmt.Query(tx, &resp)
 ```
-- CTEs appearing in WITH statement have to be declared before WITH statement (`removeDiscontinuedOrders`, `updateDiscontinuedPrice`, `logDiscontinuedProducts`)
-- CTEs can be defined as SELECT, INSERT, UPDATE or DELETE statement
-- CTE exported columns can be (for better readability) defined before WITH statement (`discontinuedProductID`)
 
-### MySQL and MariaDB
 
-```java
+#### MySQL and MariaDB Example
+
+```golang
 salesRep := CTE("sales_rep")
 customerSalesRep := CTE("customer_sales_rep")
 
@@ -88,7 +97,33 @@ var dest []model.Customer
 err := stmt.Query(db, &dest)
 ```
 
-- CTEs appearing in WITH statement have to be declared before WITH statement (`salesRep`, `customerSalesRep`)
-- MySQL CTEs can be defined only as SELECT statements, but the main statement can be either SELECT, UPDATE or DELETE statement 
-- MariaDB CTEs can only be SELECT statements
-- CTE exported columns can be (for better readability) defined before WITH statement (`salesRepStaffID`, `salesRepFullName`)
+### WITH RECURSIVE Example
+
+```golang
+subordinates := CTE("subordinates")
+
+stmt := WITH_RECURSIVE(
+	subordinates.AS(
+		SELECT(
+			Employees.AllColumns,
+		).FROM(
+			Employees,
+		).WHERE(
+			Employees.EmployeeID.EQ(Int(2)),
+		).UNION(
+			SELECT(
+				Employees.AllColumns,
+			).FROM(
+				Employees.
+					INNER_JOIN(subordinates, Employees.EmployeeID.From(subordinates).EQ(Employees.ReportsTo)),
+			),
+		),
+	),
+)(
+	SELECT(
+		subordinates.AllColumns(),
+	).FROM(
+		subordinates,
+	),
+)
+```
