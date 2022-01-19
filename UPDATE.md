@@ -9,9 +9,9 @@ Following clauses are supported:
 - `SET(values...)` - list of values for columns
 - `MODEL(model)` - list of values for columns will be extracted from model object
 - `WHERE(condition)` - only rows for which condition returns true will be updated.
-- `FROM(tables...)` - table expression allowing columns from other tables to appear in the WHERE condition and update expressions. (PostgreSQL, SQLite only)
+- `FROM(tables...)` - table expression allowing columns from other tables to appear in the WHERE condition and update expressions. (postgres, sqlite)
 - `RETURNING(output_expression...)` - expressions to be computed and returned by the UPDATE statement after each 
-row is updated. Expressions can use any column names of the table. (PostgreSQL, SQLite only)  
+row is updated. Expressions can use any column names of the table. (postgres, sqlite)
 
 ## Example
 
