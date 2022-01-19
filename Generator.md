@@ -38,14 +38,16 @@ which defaults to $GOPATH/bin or $HOME/go/bin if the GOPATH environment variable
 
 
 Test jet generator can be found in the PATH.
-```sh
+```
 
 $ jet -h
 
-Jet generator 2.6.0
+Jet generator 2.7.0
 
 Usage:
-  -dsn string
+  -source
+        Database system name (postgres, mysql, mariadb or sqlite)
+  -dsn
         Data source name. Unified format for connecting to database.
         PostgreSQL: https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING
                 Example:
@@ -56,33 +58,37 @@ Usage:
         SQLite: https://www.sqlite.org/c3ref/open.html#urifilenameexamples
                 Example:
                         file://path/to/database/file
-  -source string
-        Database system name (PostgreSQL, MySQL, MariaDB or SQLite)
-  -host string
-        Database host path (Example: localhost)
-  -port int
-        Database port
-  -user string
-        Database user
-  -password string
-        The user’s password
-  -dbname string
-        Database name
-  -params string
-        Additional connection string parameters(optional)
-  -schema string
-        Database schema name. (default "public") (ignored for MySQL, MariaDB and SQLite)
-  -sslmode string
-        Whether or not to use SSL(optional) (default "disable") (ignored for MySQL, MariaDB and SQLite)
-  -path string
+  -host
+        Database host path. Used only if dsn is not set. (Example: localhost)
+  -port
+        Database port. Used only if dsn is not set.
+  -user
+        Database user. Used only if dsn is not set.
+  -password
+        The user’s password. Used only if dsn is not set.
+  -dbname
+        Database name. Used only if dsn is not set.
+  -schema
+        Database schema name. Used only if dsn is not set. (default "public") (PostgreSQL only)
+  -params
+        Additional connection string parameters(optional). Used only if dsn is not set.
+  -sslmode
+        Whether or not to use SSL. Used only if dsn is not set. (optional)(default "disable") (PostgreSQL only)
+  -path
         Destination dir for files generated.
+  -ignore-tables
+        Comma-separated list of tables to ignore
+  -ignore-views
+        Comma-separated list of views to ignore
+  -ignore-enums
+        Comma-separated list of enums to ignore
 
-Example commands:
+Example command:
 
-        $ jet -source=PostgreSQL -dbname=jetdb -host=localhost -port=5432 -user=jet -password=jet -schema=dvds -path=./gen
         $ jet -dsn=postgresql://jet:jet@localhost:5432/jetdb -schema=dvds -path=./gen
         $ jet -source=postgres -dsn="user=jet password=jet host=localhost port=5432 dbname=jetdb" -schema=dvds -path=./gen
-        $ jet -source=sqlite -dsn="file://path/to/sqlite/database/file" -schema=dvds -path=./gen
+        $ jet -source=mysql -host=localhost -port=3306 -user=jet -password=jet -dbname=jetdb -path=./gen
+        $ jet -source=sqlite -dsn="file://path/to/sqlite/database/file" -path=./gen
 ```
 
 __PostgreSQL__
@@ -95,7 +101,7 @@ jet -dsn=postgresql://jet:pass@localhost:5432/jetdb -schema=dvds -path=./.gen
 ```
 or 
 ```sh
-jet -source=PostgreSQL -host=localhost -port=5432 -user=jet -password=pass -dbname=jetdb -schema=dvds -path=./gen
+jet -source=postgres -host=localhost -port=5432 -user=jet -password=pass -dbname=jetdb -schema=dvds -path=./gen
 ```
 ```sh
 Connecting to postgres database: host=localhost port=5432 user=jet password=pass dbname=jetdb sslmode=disable 
@@ -129,7 +135,7 @@ __SQLite__
 To generate jet SQL Builder and Data Model files from SQLite database we just need to provide database file path and destination folder path.
 
 ```sh
-jet -dsn="file:///path/to/sqlite/database/file" -schema=dvds -path=./gen
+jet -dsn="file:///path/to/sqlite/database/file" -path=./gen
 ```
 
 ## Generating from the code
