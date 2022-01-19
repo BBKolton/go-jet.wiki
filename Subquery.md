@@ -1,11 +1,12 @@
 ## Contents
 - [How to write sub-queries?](#how-to-write-sub-queries)
-    - [What if destination is a custom model type?](#what-if-destination-is-a-custom-model-type)
+    - [What if destination is a custom named type?](#what-if-destination-is-a-custom-named-type)
+    - [What if we are not interested in all sub-query projections?](#what-if-we-are-not-interested-in-all-sub-query-projections)
     - [What if sub-query projection is not a table column?](#what-if-sub-query-projection-is-not-a-table-column) 
 - [Lateral queries](#lateral-queries)
 
 
-### How to write sub-queries?
+## How to write sub-queries?
 
 Sub-queries are composed first:  
 ```go
@@ -36,7 +37,6 @@ Now we can write:
 query := SELECT(
 		rRatingFilms.AllColumns(),
 		Actor.AllColumns,
-		FilmActor.AllColumns,
 	).FROM(
 		rRatingFilms.
 			INNER_JOIN(FilmActor, FilmActor.FilmID.EQ(rFilmID)).
@@ -54,10 +54,7 @@ SELECT "rFilms"."film.film_id" AS "film.film_id",                -- <- the same 
      actor.actor_id AS "actor.actor_id",
      actor.first_name AS "actor.first_name",
      actor.last_name AS "actor.last_name",
-     actor.last_update AS "actor.last_update",
-     film_actor.actor_id AS "film_actor.actor_id",
-     film_actor.film_id AS "film_actor.film_id",
-     film_actor.last_update AS "film_actor.last_update" 
+     actor.last_update AS "actor.last_update"
 FROM (
           SELECT film.film_id AS "film.film_id",                -- <- the same alias names will appear in surrounding(main) query
                film.title AS "film.title",
@@ -85,7 +82,7 @@ err := stmt.Query(db, &dest)
 
 The same logic applies as well for common table expression queries used in [WITH statement](https://github.com/go-jet/jet/wiki/WITH) or in other common table expression queries.
 
-#### What if destination is a custom model type?
+### What if destination is a custom named model type?
 
 Let say destination for above sub-query example is:
 
@@ -105,7 +102,6 @@ Scan in this case would not work for `Name` and `Duration` destination field, be
 query := SELECT(
 		rRatingFilms.AllColumns().AS("my_film.*),  // change alias of all sub-query projections
 		Actor.AllColumns,
-		FilmActor.AllColumns,
 	).
 ```
 
@@ -116,7 +112,26 @@ SELECT "rFilms"."film.film_id" AS "my_film.film_id",       -- projections rename
      "rFilms"."film.rating" AS "my_film.rating",
 ```
 
-#### What if sub-query projection is not a table column?
+### What if we are not interested in all sub-query projections?
+
+The list of sub-query projections can be easily reduced using the `Except` method:
+```golang
+query := SELECT(
+		rRatingFilms.AllColumns().Except(Film.Title, Film.Rating), 
+		Actor.AllColumns,
+                ...
+``` 
+
+`film.title` and `film.rating` now will not appear in the generated SQL:
+
+```sql
+SELECT "rFilms"."film.film_id" AS "film.film_id",             
+     actor.actor_id AS "actor.actor_id",
+     actor.first_name AS "actor.first_name",
+     ...
+```
+
+### What if sub-query projection is not a table column?
 For instance:
 ```go
 customersPayments := Payment.
@@ -136,7 +151,7 @@ Because SUMf produces float expression we will create FloatColumn with a name of
 amountSum := FloatColumn("amount_sum").From(customersPayments)
 ```
 
-### Lateral queries
+## Lateral queries
 
 Lateral queries have a similar syntax as sub-queries and can be used in a FROM clause in the same way as tables or sub-queries.
 
