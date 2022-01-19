@@ -60,17 +60,25 @@ SQL generated from the statement can be seen by:
 
 ### Logging statements
 
-Statements can be automatically logged, before they are executed, by setting a new global logger function.
-For example:  
+Statement execution information can be accessed automatically, for logging or other purposes, by providing a new global query logger function:
 
 ```go
-postgres.SetLogger(func(ctx context.Context, statement postgres.PrintableStatement) {
-    loggedSQL, loggedSQLArgs = statement.Sql()
-    fmt.Println(loggedSQL, loggedSQLArgs)
+postgres.SetQueryLogger(func(ctx context.Context, queryInfo postgres.QueryInfo) {
+	sql, args := queryInfo.Statement.Sql()
+	fmt.Printf("- SQL: %s Args: %v \n", sql, args)
+	fmt.Printf("- Debug SQL: %s \n", queryInfo.Statement.DebugSql())
 
-    loggedDebugSQL = statement.DebugSql()
-    fmt.Println(loggedDebugSQL)
-})
+	// Depending on how the statement is executed, RowsProcessed is:
+	//   - Number of rows returned for Query() and QueryContext() methods
+	//   - RowsAffected() for Exec() and ExecContext() methods
+	//   - Always 0 for Rows() method.
+	fmt.Printf("- Rows processed: %d\n", queryInfo.RowsProcessed)
+	fmt.Printf("- Duration %s\n", queryInfo.Duration.String())
+	fmt.Printf("- Execution error: %v\n", info.Err)
+
+	callerFile, callerLine, callerFunction = queryInfo.Caller()
+	fmt.Printf("- Caller file: %s, line: %d, function: %s\n", callerFile, callerLine, callerFunction)
+}
 ```
 
 ### Raw Statements
