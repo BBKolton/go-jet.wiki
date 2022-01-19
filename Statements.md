@@ -62,7 +62,7 @@ SQL generated from the statement can be seen by:
 
 Statement execution information can be accessed automatically, for logging or other purposes, by providing a new global query logger function:
 
-```go
+```golang
 postgres.SetQueryLogger(func(ctx context.Context, queryInfo postgres.QueryInfo) {
 	sql, args := queryInfo.Statement.Sql()
 	fmt.Printf("- SQL: %s Args: %v \n", sql, args)
