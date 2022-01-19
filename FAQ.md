@@ -124,8 +124,8 @@ Similar behavior can be achieved without customizing a generator. For instance, 
 We can create a new custom model type, by wrapping generated `MyTable` type.
 ```go
 type MyTable struct {
-    model.MyTable         // MyTable.Money contains float64 value
-    Money MoneyType       // contains exact decimal value
+    model.MyTable         // MyTable.Money will contain float64 value
+    Money MoneyType       // will contains exact decimal value
 }
 ```
 
