@@ -101,18 +101,20 @@ Int(11).LIKE(Float(22.2))      // integer expressions doesn't have LIKE method
 
 ## Comparison Operators
 
-Jet supports following comparison operators for all of the expression types:
+Jet supports the following comparison operators for all expression types:
 
-| Method                         | Example                                             | Generated sql                        |
-| ------------------------------ | ------------------------------------------------   |----------------------------          |
-| `EQ`                             | `Int(1).EQ(table.Film.Length)`                  | `1 = film.length`                      |
+| Method                         | Example                                            | Debug SQL                              |
+| ------------------------------ | ------------------------------------------------   |----------------------------            |
+| `EQ`                             | `Int(1).EQ(table.Film.Length)`                   | `1 = film.length`                      |
 | `NOT_EQ`                         | `Int(1).EQ(table.Film.Length)`                   | `1 != film.length`                     |
-| `IS_DISTINCT_FROM`               | `Int(1).IS_DISTINCT_FROM(table.Film.Length)`     | PostgreSQL: `1 IS DISTINCT FROM film.length`,   MySQL: `1 <=> film.length`    |
-| `IS_NOT_DISTINCT_FROM`           | `Int(1).IS_NOT_DISTINCT_FROM(table.Film.Length)` | PostgreSQL: `1 IS NOT DISTINCT FROM film.length`   MySQL: `NOT(1 <=> film.length)`|
+| `IS_DISTINCT_FROM`               | `Int(1).IS_DISTINCT_FROM(table.Film.Length)`     | postgres: `1 IS DISTINCT FROM film.length`, mysql: `1 <=> film.length`    |
+| `IS_NOT_DISTINCT_FROM`           | `Int(1).IS_NOT_DISTINCT_FROM(table.Film.Length)` | postgres: `1 IS NOT DISTINCT FROM film.length`, mysql: `NOT(1 <=> film.length)`|
 | `LT`                             | `Int(1).LT(table.Film.Length)`                   | `1 < film.length`                      |
 | `LT_EQ`                          | `Int(1).LT_EQ(table.Film.Length)`                | `1 <= film.length`                     |
 | `GT`                             | `Int(1).GT(table.Film.Length)`                   | `1 > film.length`                      |
 | `GT_EQ`                          | `Int(1).GT_EQ(table.Film.Length)`                | `1 >= film.length`                     |
+| `BETWEEN`                        | `Film.Length.BETWEEN(Int(100), Int(200))`        | `film.length BETWEEN 100 AND 200`      |
+| `NOT_BETWEEN`                    | `Film.Length.NOT_BETWEEN(Int(50), Int(250))`     | `film.length NOT BETWEEN 100 AND 200`  |
 
 *Left-hand side and right-hand side of operators have to be of the same type*
 
@@ -123,7 +125,7 @@ Following arithmetic operators are supported for integer and float expressions.
 If the first argument is float expression, second argument can be integer or float expression.
 If the first argument is integer expression second argument can only be integer expression.
 
-| Method                         | Example                                             | Generated sql                             |
+| Method                         | Example                                             | Debug SQL                            |
 | ------------------------------ | ------------------------------------------------   |----------------------------                |
 | `ADD`                            | `Int(1).ADD(table.Film.Length)`                  | `1 + film.length`                      |
 | `SUB`                            | `Float(1.11).SUB(Int(1))`                        | `1.11 + 1`                             |
@@ -137,7 +139,7 @@ If the first argument is integer expression second argument can only be integer 
 
 Following operators are only available with integer expressions:
 
-| Method                         | Example                                             | Generated sql                        |
+| Method                         | Example                                             | Debug SQL                       |
 | ------------------------------ | ------------------------------------------------   |----------------------------          |
 | `BIT_AND`                        | `Int(11).BIT_AND(table.Film.Length)`             | `11 & film.length`                     |
 | `BIT_OR`                         | `Int(11).BIT_OR(table.Film.Length)`              | `11 \| film.length`                    |
@@ -151,7 +153,7 @@ Following operators are only available with integer expressions:
 
 Following operators are only available with boolean expressions:
 
-| Method                         | Example                                                   | Generated sql                             |
+| Method                         | Example                                                   | Debug SQL                            |
 | ------------------------------ | ---------------------------------------------------------|----------------------------                |
 | `IS_TRUE`                        | `table.Staff.Active.IS_TRUE()`                             | `staff.active IS TRUE`                 |
 | `IS_NOT_TRUE`                    | `(table.Staff.Active.AND(Bool(true))).IS_NOT_TRUE()`   | `(staff.active AND true) IS NOT TRUE`  |
@@ -165,7 +167,7 @@ Following operators are only available with boolean expressions:
 
 Following operators are only available with string expressions:
 
-| Method                         | Example                                                      | Generated sql                          |
+| Method                         | Example                                                      | Debug SQL                         |
 | ------------------------------ | -------------------------------------------------------------|----------------------------            |
 | `CONCAT`                         | `table.Film.Name.CONCAT(table.Film.Description)`           | `film.name \|\| film.description`      |
 | `LIKE`                           | `table.Film.Name.LIKE(String("%Wind%"))`                   | `film.name LIKE %Wind%`                |
