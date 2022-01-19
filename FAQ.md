@@ -18,7 +18,7 @@ err = stmt.QueryContext(ctx, tx, &dest) // or stmt.ExecContext(ctx, tx)
 tx.Commit()
 
 ```
-More information on statement execution can be found [here](https://github.com/go-jet/jet/wiki/Statements#executing-statements).
+More information about statement execution can be found [here](https://github.com/go-jet/jet/wiki/Statements#executing-statements).
 
 
 ## How to construct dynamic projection list?
