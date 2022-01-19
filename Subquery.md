@@ -109,7 +109,7 @@ query := SELECT(
 	).
 ```
 
-Debug SQL now has correctly aliased projections to work:
+Debug SQL now contains correctly aliased projections for scan to work:
 ```sql
 SELECT "rFilms"."film.film_id" AS "my_film.film_id",       -- projections renamed from film.film_id to my_film.film_id
      "rFilms"."film.title" AS "my_film.title",
