@@ -95,7 +95,7 @@ stmt := SELECT(Customer.AllColumns).
 ## How to work with exact decimal types?
 
 
-Exact decimal types (`DECIMAL` and `NUMERIC`), generator will by default represents as `float64` fields in model types. This can lead to loss of precision during query result mapping.
+Generator will by default represents, exact decimal types (`DECIMAL` and `NUMERIC`) as `float64` fields in the model types. This can lead to loss of precision during query result mapping.
 
 To overcome this issue, we need to create a new a type to store decimal values, and then instruct [generator to use this new type instead of default `float64`](https://github.com/go-jet/jet/wiki/Generator#generator-customization).
 
@@ -112,7 +112,7 @@ func (m MoneyType) Value() (driver.Value, error) {
 }
 ```
 
-Similar behavior can be achieve without customizing a generator. For instance, assuming table name is `my_table`, and `my_table` has a column `money` of the type `NUMERIC`. 
+Similar behavior can be achieved without customizing a generator. For instance, assuming table name is `my_table`, and `my_table` has a column `money` of the type `NUMERIC`. 
 
 We can create a new custom model type, by wrapping generated `MyTable` type.
 ```go
