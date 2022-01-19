@@ -85,18 +85,18 @@ stmt := SELECT(Customer.AllColumns).
 ## How to use jet in multi-tenant environment?
 
 ```go    
-	multiTenant1 :=SELECT(Artist.AllColumns).
-		FROM(Artists)                    // default schema/database "chinook"
-		ORDER_BY(Artist.ArtistId).
-		LIMIT(10)
+multiTenant1 :=SELECT(Artist.AllColumns).
+	FROM(Artists)                    // default schema/database "chinook"
+	ORDER_BY(Artist.ArtistId).
+	LIMIT(10)
 
-        Artist2 := Artist.FromSchema("chinook2") // the same generated SQL builder type used for different schema/database
+Artist2 := Artist.FromSchema("chinook2") // the same generated SQL builder type used for different schema/database
 
-	multiTenant2 := 
-		SELECT(Artist2.AllColumns).
-		FROM(Artist2).
-		ORDER_BY(Artist2.ArtistId).
-		LIMIT(10)
+multiTenant2 := 
+	SELECT(Artist2.AllColumns).
+	FROM(Artist2).
+	ORDER_BY(Artist2.ArtistId).
+	LIMIT(10)
 ```
 
 ## How to work with exact decimal types?
