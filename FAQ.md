@@ -3,7 +3,7 @@
 * [How to construct dynamic projection list?](#how-to-construct-dynamic-projection-list)
 * [How to construct dynamic condition?](#how-to-construct-dynamic-condition)
 * [How to use jet in multi-tenant environment?](#how-to-use-jet-in-multi-tenant-environment)
-* [How to work with exact decimal types?](#how-to-work-with-exact-decimal-types)
+* [How to work with custom column types?](#how-to-work-with-custom-column-types)
 * [How to call custom or currently unsupported SQL function?](#how-to-call-custom-or-currently-unsupported-sql-function)
 ## How to execute jet statement in SQL transaction?
 
@@ -98,7 +98,7 @@ multiTenant2 :=
 	LIMIT(10)
 ```
 
-## How to work with exact decimal types?
+## How to work with custom column types?
 
 
 Generator will by default represents, exact decimal types (`DECIMAL` and `NUMERIC`) as `float64` fields in the model types. This can lead to loss of precision during query result mapping.
