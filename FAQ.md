@@ -83,7 +83,8 @@ stmt := SELECT(Customer.AllColumns).
 ## How to use jet in multi-tenant environment?
 
 ```go    
-multiTenant1 :=SELECT(Artist.AllColumns).
+multiTenant1 :=
+        SELECT(Artist.AllColumns).
 	FROM(Artists)                    // default schema/database "chinook"
 	ORDER_BY(Artist.ArtistId).
 	LIMIT(10)
