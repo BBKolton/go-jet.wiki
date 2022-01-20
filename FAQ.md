@@ -141,7 +141,7 @@ type MyTable struct {
 }
 ```
 
-## How to call custom or currently unsupported functions?
+## How to call custom or currently unsupported SQL functions?
 
 Lets say our database contains this SQL function:
 ```sql
