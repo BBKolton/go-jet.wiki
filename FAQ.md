@@ -4,7 +4,7 @@
 * [How to construct dynamic condition?](#how-to-construct-dynamic-condition)
 * [How to use jet in multi-tenant environment?](#how-to-use-jet-in-multi-tenant-environment)
 * [How to work with exact decimal types?](#how-to-work-with-exact-decimal-types)
-
+* [How to call custom or currently unsupported SQL function?](#how-to-call-custom-or-currently-unsupported-sql-function)
 ## How to execute jet statement in SQL transaction?
 
 ```go
@@ -141,7 +141,7 @@ type MyTable struct {
 }
 ```
 
-## How to call custom or currently unsupported SQL functions?
+## How to call custom or currently unsupported SQL function?
 
 Lets say our database contains this SQL function:
 ```sql
@@ -151,7 +151,7 @@ create function get_film_count(len_from int, len_to int)
 
 Developer can define utility function:
 ```golang
-func GET_FILM_COUNT(lenFrom, lenTo IntegerExpression) IntegerExpression {
+func GET_FILM_COUNT(lenFrom, lenTo IntegerExpression) IntegerExpression { //or (lenFrom, lenTo int) if there is no need to pass a column as a parameter
 	return IntExp(Func("dvds.get_film_count", lenFrom, lenTo))
 }
 ```
@@ -162,3 +162,21 @@ stmt := SELECT(
 	GET_FILM_COUNT(Int(100), Int(120)).AS("film_count"),
 )
 ```
+
+The same affect can be achieved using [Raw](https://github.com/go-jet/jet/wiki/Expressions#raw-expression) expression method:
+
+```golang
+stmt2 := SELECT(
+	Raw("dvds.get_film_count(#1, #2)", RawArgs{"#1": 100, "#2": 120}).AS("film_count"),
+)
+```
+
+With the loss of all jet benefits, the entire statement can also be written as a raw query, using [RawStatement](https://github.com/go-jet/jet/wiki/Statements#raw-statements) method:
+
+```golang
+stmt3 := RawStatement(`
+	SELECT dvds.get_film_count(#1, #2) AS "film_count";`, RawArgs{"#1": 100, "#2": 120},
+)
+```
+
+ 
