@@ -96,7 +96,7 @@ type MyFilm struct {
 
 var dest []MyFilm
 ```
-Scan in this case would not work for `Name` and `Duration` destination field, because there is no projection aliased as `"my_film.name"` or `"my_film.duration"`. To fix the scan we can add [alias tag in our destination](https://github.com/go-jet/jet/wiki/Query-Result-Mapping-(QRM)#tagging-model-type-fields) or we can update alias in the main query:
+Scan in this case would not work for `Name` and `Duration` destination fields, because there is no projection aliased as `"my_film.name"` or `"my_film.duration"`. To fix the scan we can add [alias tag in our destination](https://github.com/go-jet/jet/wiki/Query-Result-Mapping-(QRM)#tagging-model-type-fields) or we can update alias in the main query:
 
 ```golang
 query := SELECT(
