@@ -100,7 +100,7 @@ Scan in this case would not work for `Name` and `Duration` destination field, be
 
 ```golang
 query := SELECT(
-		rRatingFilms.AllColumns().AS("my_film.*),  // change alias of all sub-query projections
+		rRatingFilms.AllColumns().AS("my_film.*),  // will change alias of all sub-query projections
 		Actor.AllColumns,
 	).
 ```
