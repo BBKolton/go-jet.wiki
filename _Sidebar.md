@@ -17,5 +17,5 @@
     * [How to construct dynamic projection list?](https://github.com/go-jet/jet/wiki/FAQ#how-to-construct-dynamic-projection-list)
     * [How to construct dynamic condition?](https://github.com/go-jet/jet/wiki/FAQ#how-to-construct-dynamic-condition) 
     * [How to use jet in multi-tenant environment?](https://github.com/go-jet/jet/wiki/FAQ#how-to-use-jet-in-multi-tenant-environment)
-    * [How to work with exact decimal types?](https://github.com/go-jet/jet/wiki/FAQ#how-to-work-with-exact-decimal-types)
+    * [How to work with custom column types?](https://github.com/go-jet/jet/wiki/FAQ#how-to-work-with-custom-column-types)
     * [How to call custom or currently unsupported SQL function?](https://github.com/go-jet/jet/wiki/FAQ#how-to-call-custom-or-currently-unsupported-sql-function)
