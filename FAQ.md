@@ -141,3 +141,24 @@ type MyTable struct {
 }
 ```
 
+## How to call custom or currently unsupported functions?
+
+Lets say our database contains this SQL function:
+```sql
+create function get_film_count(len_from int, len_to int)
+...
+```
+
+Developer can define utility function:
+```golang
+func GET_FILM_COUNT(lenFrom, lenTo IntegerExpression) IntegerExpression {
+	return IntExp(Func("dvds.get_film_count", lenFrom, lenTo))
+}
+```
+And now, this new function can be called directly from the SQL query:
+
+```golang
+stmt := SELECT(
+	GET_FILM_COUNT(Int(100), Int(120)).AS("film_count"),
+)
+```
