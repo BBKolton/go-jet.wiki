@@ -88,8 +88,9 @@ Let say destination for above sub-query is `MyFilm` struct now:
 
 ```golang
 type MyFilm struct {
-	Name     string             // <- !! No alias projection matching
-        Duration time.Duration      // <- !! No alias projection matching
+	Name     string             // <- !! there is no matching alias projection 
+        Duration time.Duration      // <- !! 
+
 	Actors   []model.Actor
 }
 
