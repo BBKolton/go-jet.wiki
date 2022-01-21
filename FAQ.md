@@ -144,7 +144,7 @@ type MyTable struct {
 
 ## How to call custom or currently unsupported SQL function?
 
-Lets say our database contains this SQL function:
+Lets say our database contains following SQL function:
 ```sql
 create function get_film_count(len_from int, len_to int)
 ...
