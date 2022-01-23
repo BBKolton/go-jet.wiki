@@ -18,9 +18,9 @@ MariaDB - https://mariadb.com/kb/en/with
 
 - CTE(Common Table Expression) defined in the WITH statement has to be declared before WITH statement. 
 - CTE can be:
-    - [posgres] defined as SELECT, INSERT, UPDATE or DELETE statement
-    - [mysql,sqlite] defined only as SELECT statements, but the main statement can be either SELECT, UPDATE or DELETE statement 
-    - [mariadb] CTE and main statement can only consist of SELECT statements
+    - [`posgres`] defined as SELECT, INSERT, UPDATE or DELETE statement
+    - [`mysql`, `sqlite`] defined only as SELECT statements, but the main statement can be either SELECT, UPDATE or DELETE statement 
+    - [`mariadb`] CTE and main statement can only consist of SELECT statements
 - CTE exported columns can be (for better readability) defined before WITH statement
 
 #### PostgreSQL Example
