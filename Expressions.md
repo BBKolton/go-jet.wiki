@@ -130,7 +130,7 @@ If the first argument is integer expression second argument can only be integer 
 | `ADD`                            | `Int(1).ADD(table.Film.Length)`                  | `1 + film.length`                      |
 | `SUB`                            | `Float(1.11).SUB(Int(1))`                        | `1.11 + 1`                             |
 | `MUL`                            | `Int(1).MUL(table.Film.Length)`                  | `1 * film.length`                      |
-| `DIV`                            | `Float(1.11).DIV(Float(3.33)`                | `1.11 / 3.33`                          |
+| `DIV`                            | `Float(1.11).DIV(Float(3.33)`                    | `1.11 / 3.33`                          |
 | `MOD`                            | `Int(10).MOD(table.Film.Length)`                 | `10 % film.length`                     |
 | `POW`                            | `Float(10.01).POW(table.Film.Length)`            | `POW(film.length, 10.01)`              |
 
@@ -164,7 +164,7 @@ Following operators are only available with boolean expressions:
 | `AND`                            | `Staff.Active.AND(Account.Active)`                      | `staff.active AND account.active`          |
 | `OR`                             | `Staff.Active.OR(Account.Active)`                      | `staff.active OR account.active`          |
 
-There are also global functions `AND` and `OR`, which can be used for [better indentation]() of a complex condition in the Go code and in the generated SQL. 
+There are also global functions `AND` and `OR`, which can be used for [better indentation](https://github.com/go-jet/jet/blob/c29f0afd2bbc8364d6f1d46be24d1e4decb39616/tests/postgres/chinook_db_test.go#L51) of a complex condition in the Go code and in the generated SQL. 
 
 ## String Operators
 
