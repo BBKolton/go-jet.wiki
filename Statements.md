@@ -7,7 +7,7 @@
 - [Examples](#examples)
     - [Execute statement using QueryContext method](#execute-statement-using-querycontext-method)
     - [Execute statement using ExecContext method](#execute-statement-using-execcontext-method)
-    - [Execute statement using Rows method](#execute-statemetn-using-rows-method)
+    - [Execute statement using Rows method](#execute-statement-using-rows-method)
 
 ### Executing statements
 
@@ -160,8 +160,12 @@ res, err := stmt.ExecContext(ctx, db)
 ```go
 stmt := SELECT(
 	Inventory.AllColumns,
+	Film.AllColumns,
+	Store.AllColumns,
 ).FROM(
-	Inventory,
+	Inventory.
+		INNER_JOIN(Film, Film.FilmID.EQ(Inventory.FilmID)).
+		INNER_JOIN(Store, Store.StoreID.EQ(Inventory.StoreID)),
 ).ORDER_BY(
 	Inventory.InventoryID.ASC(),
 )
@@ -170,7 +174,13 @@ rows, err := stmt.Rows(ctx, db)
 defer rows.Close()
 
 for rows.Next() {
-	var inventory model.Inventory
+	var inventory struct {
+		model.Inventory
+
+		Film  model.Film
+		Store model.Store
+	}
+	
 	err = rows.Scan(&inventory)
         ...
 }
@@ -180,4 +190,14 @@ err = rows.Close()
 
 err = rows.Err()
 ...
+```
+Rows `Scan` method relies on reflection to map query result into any destination provided. For a very large result set reflection can add additional latency into processing. To avoid reflection developer can access underlying `sql.Rows` object and scan directly into destination fields:
+
+```golang
+for rows.Next() {
+	var inventory model.Inventory
+	
+	err = rows.Rows.Scan(&inventory.InventoryID, &inventory.FilmID, &inventory.StoreID, &inventory.LastUpdate)
+        ...
+}
 ```
