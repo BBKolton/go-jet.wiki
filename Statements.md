@@ -191,7 +191,7 @@ err = rows.Close()
 err = rows.Err()
 ...
 ```
-Rows `Scan` method relies on reflection to map query result into any destination provided. For a very large result set reflection can add additional latency into processing. To avoid reflection developer can access underlying `sql.Rows` object and scan directly into destination fields:
+Rows `Scan` method relies on reflection to map query result into any destination provided. For a very large result set reflection can introduce additional latency into processing. To avoid reflection developer can access underlying `sql.Rows` object and scan directly into destination fields:
 
 ```golang
 for rows.Next() {
