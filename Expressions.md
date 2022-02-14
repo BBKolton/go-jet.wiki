@@ -159,9 +159,12 @@ Following operators are only available with boolean expressions:
 | `IS_NOT_TRUE`                    | `(table.Staff.Active.AND(Bool(true))).IS_NOT_TRUE()`   | `(staff.active AND true) IS NOT TRUE`  |
 | `IS_FALSE`                       | `Bool(false).IS_FALSE()`                               | `false IS FALSE`                       |
 | `IS_NOT_FALSE`                   | `Bool(true).IS_NOT_FALSE()`                            | `true IS NOT FALSE`                    |
-| `IS_UNKNOWN`                     | `table.Staff.Active.IS_UNKNOWN()`                          | `staff.active IS UNKNOWN`              |
-| `IS_NOT_UNKNOWN`                 | `table.Staff.Active.IS_NOT_UNKNOWN()`                      | `staff.active IS NOT UNKNOWN`          |
+| `IS_UNKNOWN`                     | `Staff.Active.IS_UNKNOWN()`                          | `staff.active IS UNKNOWN`              |
+| `IS_NOT_UNKNOWN`                 | `Staff.Active.IS_NOT_UNKNOWN()`                      | `staff.active IS NOT UNKNOWN`          |
+| `AND`                            | `Staff.Active.AND(Account.Active)`                      | `staff.active AND account.active`          |
+| `OR`                             | `Staff.Active.OR(Account.Active)`                      | `staff.active OR account.active`          |
 
+There are also global functions `AND` and `OR`, which can be used for [better indentation]() of a complex condition in the Go code and in the generated SQL. 
 
 ## String Operators
 
@@ -198,7 +201,7 @@ SQL builder expression type changes accordingly to database type.
 | Method                         | Example                                          | PostgreSQL generated sql                                 |
 | ------------------------------ | -----------------------------------------------  | --------------------------------------------- |
 | `CAST(exp).AS_BOOL()`            | `CAST(table.Film.Description).AS_BOOL()`           | `film.description::boolean`                     |
-| `CAST(exp).AS_SMALLINT()`        | `CAST(table.Film.Description).AS_SMALLINT()`       | film.description::smallint                      |
+| `CAST(exp).AS_SMALLINT()`        | `CAST(table.Film.Description).AS_SMALLINT()`       | `film.description::smallint`                      |
 | `CAST(exp).AS_INTEGER()`         | `CAST(table.Film.Description).AS_INTEGER()`        | `film.description::integer`                     |
 | `CAST(exp).AS_BIGINT()`          | `CAST(table.Film.Description).AS_BIGINT()`         | `film.description::bigint`                      |
 | `CAST(exp).AS_NUMERIC()`         | `CAST(table.Film.Description).AS_NUMERIC(10, 6)`   | `film.description::numeric(10,6)`               |
