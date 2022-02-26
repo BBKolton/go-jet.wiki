@@ -387,14 +387,17 @@ var dest []struct{
 
 manager := Employee.AS("Manager")
 
-stmt := Employee.
-    LEFT_JOIN(manager, Employee.ReportsTo.EQ(manager.EmployeeId)).
+stmt := 
     SELECT(
         Employee.EmployeeId,
         Employee.FirstName,
         manager.EmployeeId,
         manager.FirstName,
+    ).FROM(
+        Employee.
+          LEFT_JOIN(manager, Employee.ReportsTo.EQ(manager.EmployeeId)).
     )
+
 ```
 _This example could also be written without tag alias, by just introducing of a new type `type Manager model.Employee`._
 
