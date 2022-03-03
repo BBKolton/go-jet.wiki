@@ -15,13 +15,13 @@ row is updated. Expressions can use any column names of the table. (postgres, sq
 
 ## Example
 
-```java
+```go
 // replace all Bing links with Yahoo
 updateStmt := Link.UPDATE(Link.Name, Link.URL).
     SET("Yahoo", "http://yahoo.com").
     WHERE(Link.Name.EQ(String("Bing")))
 
-// OR using type-safe SET (recommended)
+// OR using type-safe SET
 updateStmt := Link.UPDATE().
     SET(
         Link.Name.SET(String("Yahoo")),
@@ -37,9 +37,9 @@ SET (name, url) = ('Yahoo', 'http://yahoo.com')
 WHERE link.name = 'Bing';
 ```
 
-Short-hand notation to update values from model data:
+The **recommended** way to update the table is with models:
 
-```java
+```go
 yahoo := model.Link{
     URL:  "http://www.yahoo.com",
     Name: "Yahoo",
@@ -51,7 +51,7 @@ updateStmt := Link.
     WHERE(Link.Name.EQ(String("Bing")))
 ```
 
-`Link.Name, Link.URL, Link.Description` - can be replaced with Link.MutableColumns(all columns minus primary key column).  
+`Link.Name, Link.URL, Link.Description` - can be replaced with `Link.MutableColumns(all columns minus primary key column).  
 Primary key columns usually are not updated.
 
 ```java
