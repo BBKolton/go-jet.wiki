@@ -24,7 +24,7 @@ _This list might be extended with feature Jet releases._
 ## Example
 ### Insert row by row
 
-```java
+```golang
 insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
     VALUES(100, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
     VALUES(101, "http://www.google.com", "Google", DEFAULT).
@@ -32,7 +32,7 @@ insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
 ```
 Debug SQL of above insert statement:
 
-```java
+```sql
 INSERT INTO test_sample.link (id, url, name, description) VALUES
      (100, 'http://www.postgresqltutorial.com', 'PostgreSQL Tutorial', DEFAULT),
      (101, 'http://www.google.com', 'Google', DEFAULT),
@@ -41,8 +41,8 @@ INSERT INTO test_sample.link (id, url, name, description) VALUES
 
 
 
-There is also shorthand notation for inserting model data:
-```java
+There is also type-safe insert notation using model types(**recommended**):
+```golang
 tutorial := model.Link{
     ID:   100,
     URL:  "http://www.postgresqltutorial.com",
@@ -67,14 +67,14 @@ insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
     MODEL(yahoo)
 ```
 Or event shorter if model data is in the slice:
-```java
+```golang
 insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
     MODELS([]model.Link{turorial, google, yahoo})
 ```
 `Link.ID, Link.URL, Link.Name, Link.Description` - is the same as `Link.AllColumns` 
 so above statement can be simplified to:
 
-```java
+```golang
 insertStmt := Link.INSERT(Link.AllColumns).
     MODELS([]model.Link{turorial, google, yahoo})
 ```
@@ -82,14 +82,14 @@ insertStmt := Link.INSERT(Link.AllColumns).
 `Link.ID` is a primary key autoincrement column so it can be omitted in INSERT statement.  
 `Link.MutableColumns` - is shorthand notation for list of all columns minus primary key columns.
 
-```java
+```golang
 insertStmt := Link.INSERT(Link.MutableColumns).
     MODELS([]model.Link{turorial, google, yahoo})
 ```
 
 Inserts using `VALUES`, `MODEL` and `MODELS` can appear as the part of the same insert statement.
 
-```java
+```golang
 insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description, Link.Description).
     VALUES(101, "http://www.google.com", "Google", DEFAULT, DEFAULT).
     MODEL(turorial).
@@ -97,7 +97,7 @@ insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description, Link.D
 ``` 
 
 ### Insert using query
-```java
+```golang
 // duplicate first 10 entries
 insertStmt := Link.
     INSERT(Link.URL, Link.Name).
@@ -109,13 +109,13 @@ insertStmt := Link.
 ```
 ### [PostgreSQL] Insert with ON CONFLICT update
 
-```java
+```golang
 Employee.INSERT(Employee.AllColumns).
 MODEL(employee).
 ON_CONFLICT(Employee.EmployeeID).DO_NOTHING()
 ```
 
-```java
+```golang
 Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
 VALUES(100, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
 ON_CONFLICT(Link.ID).DO_UPDATE(
