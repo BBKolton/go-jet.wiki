@@ -107,7 +107,9 @@ insertStmt := Link.
             WHERE(Link.ID.GT(Int(0)).AND(Link.ID.LT_EQ(10))),
     )
 ```
-### [PostgreSQL] Insert with ON CONFLICT update
+### Upsert
+
+#### [PostgreSQL, SQLite] Insert with ON CONFLICT update
 
 ```golang
 Employee.INSERT(Employee.AllColumns).
@@ -126,7 +128,7 @@ ON_CONFLICT(Link.ID).DO_UPDATE(
 )
 ```
 
-```java
+```golang
 Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
 VALUES(100, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
 ON_CONFLICT(Link.ID).
@@ -142,8 +144,8 @@ ON_CONFLICT(Link.ID).
     )
 ```
 
-### [MySQL] Insert with ON DUPLICATE KEY UPDATE
-```java
+#### [MySQL] Insert with ON DUPLICATE KEY UPDATE
+```golang
 Link.INSERT().
 VALUES(randId, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
 ON_DUPLICATE_KEY_UPDATE(
@@ -156,12 +158,12 @@ ON_DUPLICATE_KEY_UPDATE(
 
 To execute insert statement and get sql.Result:
 
-```java
+```golang
 res, err := insertStmt.Exec(db)
 ```
 
 To execute insert statement and return records inserted, insert statement has to have RETURNING clause:
-```go
+```golang
 insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
     VALUES(100, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
     VALUES(101, "http://www.google.com", "Google", DEFAULT).
