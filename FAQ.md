@@ -30,7 +30,7 @@ var request struct {
 }
 // ...
 
-projectionList := ProjectionList{}
+var projectionList ProjectionList
 
 for _, columnName := range request.ColumnsToSelect {
 	switch columnName {
