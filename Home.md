@@ -46,7 +46,7 @@ which defaults to $GOPATH/bin or $HOME/go/bin if the GOPATH environment variable
 
 
 
-Jet requires already defined database schema(with tables, views, enums etc), so that `jet` generator can generate SQL Builder and Model files. File generation is very fast, and can be added as every pre-build step. 
+Jet requires already defined database schema(with tables, views, enums etc), so that `jet` generator can generate SQL Builder and Model files. File generation is very fast, and can be even added as pre-build step, but recommendation is to include generated files in the project repo. 
 Sample command:
 ```sh
 jet -dsn=postgresql://jet:jet@localhost:5432/jetdb -schema=dvds -path=./.gen
@@ -60,19 +60,24 @@ import . "some_path/.gen/jetdb/dvds/table"
 import "some_path/.gen/jetdb/dvds/model"
 ```
 
-To write SQL queries for PostgreSQL import:
+To write SQL queries for `PostgreSQL` and `Cockroach` import:
 ```go
 . "github.com/go-jet/jet/postgres"
 ```
 
-To write SQL queries for MySQL and MariaDB import:
+To write SQL queries for `MySQL` and `MariaDB` import:
 ```go
 . "github.com/go-jet/jet/mysql"
+```
+
+To write SQL queries for `SQLite` import:
+```go
+. "github.com/go-jet/jet/sqlite"
 ```
 _*Dot import so that Go code resemble as much as native SQL. Dot import is not mandatory._
 
 Write SQL: 
-```java
+```golang
 // sub-query
 rRatingFilms := 
     SELECT(
