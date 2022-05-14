@@ -13,7 +13,7 @@ This files can be generated in from command line and programmatically from the c
 
 Install jet to one of the folder from PATH environment variable. This will allow generating jet files from any location inside the shell.
 
-Jet generator executable can be install in one of the following ways:
+Jet generator executable can be installed in one of the following ways:
 
 - (Go1.16+) Install jet generator using go install:
 ```sh
