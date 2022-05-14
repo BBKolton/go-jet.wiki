@@ -2,7 +2,7 @@
 ## Jet
 Jet is a framework for writing type-safe SQL queries in Go, with ability to easily 
 convert database query result to desired arbitrary object structure.  
-Jet currently supports `PostgreSQL`, `MySQL`, `MariaDB` and `SQLite`. Future releases will add support for additional databases.
+Jet currently supports `PostgreSQL`, `MySQL`, `CockroachDB`, `MariaDB` and `SQLite`. Future releases will add support for additional databases.
 
 Jet is the easiest and fastest way to write complex SQL queries and map database query result 
 into complex object composition. __It is not an ORM.__  
@@ -19,37 +19,32 @@ Use the command bellow to add jet as a dependency into `go.mod` project:
 $ go get -u github.com/go-jet/jet/v2
 ```
 
-Jet generator can be install in the following ways:
+Jet generator can be install in one of the following ways:
 
-1) Install jet generator to GOPATH/bin folder:
+- (Go1.16+) Install jet generator using go install:
 ```sh
-cd $GOPATH/src/ && GO111MODULE=off go get -u github.com/go-jet/jet/cmd/jet
+go install github.com/go-jet/jet/v2/cmd/jet@latest
 ```
-*Make sure GOPATH/bin folder is added to the PATH environment variable.*
+*Jet generator is installed to the directory named by the GOBIN environment variable, 
+which defaults to $GOPATH/bin or $HOME/go/bin if the GOPATH environment variable is not set.* 
 
-2) Install jet generator to specific folder:
-
+- Install jet generator to specific folder:
 ```sh
 git clone https://github.com/go-jet/jet.git
 cd jet && go build -o dir_path ./cmd/jet
 ```
 *Make sure `dir_path` folder is added to the PATH environment variable.*
 
-3) (Go1.16+) Install jet generator using go install:
-```sh
-go install github.com/go-jet/jet/v2/cmd/jet@latest
-```
-*Jet generator is installed to the directory named by the GOBIN environment variable, 
-which defaults to $GOPATH/bin or $HOME/go/bin if the GOPATH environment variable is not set.*
+
 
 ### Usage
 
 
 
-Jet requires already defined database schema(with tables, views, enums etc), so that `jet` generator can generate SQL Builder and Model files. File generation is very fast, and can be even added as pre-build step, but recommendation is to include generated files in the project repo. 
+Jet requires running database instance with already defined database schema(with tables, views, enums etc), so that `jet` generator can generate SQL Builder and Model files. File generation is very fast, and can be even added as pre-build step, but recommendation is to include generated files in the project repo. 
 Sample command:
 ```sh
-jet -dsn=postgresql://jet:jet@localhost:5432/jetdb -schema=dvds -path=./.gen
+jet -dsn=postgresql://jet:jet@localhost:5432/jetdb?sslmode=disable -schema=dvds -path=./.gen
 ```
 Detail info about jet generator can be found at [Generator](https://github.com/go-jet/jet/wiki/Generator).
 
@@ -60,7 +55,7 @@ import . "some_path/.gen/jetdb/dvds/table"
 import "some_path/.gen/jetdb/dvds/model"
 ```
 
-To write SQL queries for `PostgreSQL` and `Cockroach` import:
+To write SQL queries for `PostgreSQL` and `CockroachDB` import:
 ```go
 . "github.com/go-jet/jet/postgres"
 ```
