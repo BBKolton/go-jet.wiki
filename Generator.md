@@ -13,36 +13,28 @@ This files can be generated in from command line and programmatically from the c
 
 Install jet to one of the folder from PATH environment variable. This will allow generating jet files from any location inside the shell.
 
-Jet generator executables can be installed in the following ways:
+Jet generator executable can be install in one of the following ways:
 
-1) Install jet generator to GOPATH/bin folder:
+- (Go1.16+) Install jet generator using go install:
 ```sh
-cd $GOPATH/src/ && GO111MODULE=off go get -u github.com/go-jet/jet/cmd/jet
+go install github.com/go-jet/jet/v2/cmd/jet@latest
 ```
-*Make sure GOPATH/bin folder is added to the PATH environment variable.*
+*Jet generator is installed to the directory named by the GOBIN environment variable,
+which defaults to $GOPATH/bin or $HOME/go/bin if the GOPATH environment variable is not set.*
 
-2) Install jet generator to specific folder:
-
+- Install jet generator to specific folder:
 ```sh
 git clone https://github.com/go-jet/jet.git
 cd jet && go build -o dir_path ./cmd/jet
 ```
 *Make sure `dir_path` folder is added to the PATH environment variable.*
 
-3) (Go1.16+) Install jet generator using go install:
-```sh
-go install github.com/go-jet/jet/v2/cmd/jet@latest
-```
-*Jet generator is installed to the directory named by the GOBIN environment variable, 
-which defaults to $GOPATH/bin or $HOME/go/bin if the GOPATH environment variable is not set.*
-
-
 Test jet generator can be found in the PATH.
 ```
 
 $ jet -h
 
-Jet generator 2.7.0
+Jet generator 2.8.0
 
 Usage:
   -source
