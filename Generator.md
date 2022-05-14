@@ -38,7 +38,7 @@ Jet generator 2.8.0
 
 Usage:
   -source
-        Database system name (postgres, mysql, mariadb or sqlite)
+        Database system name (postgres, mysql, cockroachdb, mariadb or sqlite)
   -dsn
         Data source name. Unified format for connecting to database.
         PostgreSQL: https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING
@@ -61,7 +61,7 @@ Usage:
   -dbname
         Database name. Used only if dsn is not set.
   -schema
-        Database schema name. Used only if dsn is not set. (default "public")(PostgreSQL only)
+        Database schema name. (default "public")(PostgreSQL only)
   -params
         Additional connection string parameters(optional). Used only if dsn is not set.
   -sslmode
@@ -77,15 +77,17 @@ Usage:
 
 Example command:
 
-        $ jet -dsn=postgresql://jet:jet@localhost:5432/jetdb -schema=dvds -path=./gen
+        $ jet -dsn=postgresql://jet:jet@localhost:5432/jetdb?sslmode=disable -schema=dvds -path=./gen
+        $ jet -dsn=postgres://jet:jet@localhost:26257/jetdb?sslmode=disable -schema=dvds -path=./gen   #cockroachdb
         $ jet -source=postgres -dsn="user=jet password=jet host=localhost port=5432 dbname=jetdb" -schema=dvds -path=./gen
         $ jet -source=mysql -host=localhost -port=3306 -user=jet -password=jet -dbname=jetdb -path=./gen
         $ jet -source=sqlite -dsn="file://path/to/sqlite/database/file" -path=./gen
+
 ```
 
-__PostgreSQL__
+__PostgreSQL__ or __CockroachDB__
 
-To generate jet SQL Builder and Data Model files from postgres database we need to call `jet` generator with postgres 
+To generate jet SQL Builder and Data Model files from postgres(or cockroach) database we need to call `jet` generator with postgres 
 connection parameters and root destination folder path for generated files.   
 Assuming we are running local postgres database, with user `jet`, password `pass`, database `jetdb` and schema `dvds`, we will use this command:
 ```sh
