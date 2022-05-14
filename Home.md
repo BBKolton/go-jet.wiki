@@ -19,7 +19,7 @@ Use the command bellow to add jet as a dependency into `go.mod` project:
 $ go get -u github.com/go-jet/jet/v2
 ```
 
-Jet generator can be install in one of the following ways:
+Jet generator can be installed in one of the following ways:
 
 - (Go1.16+) Install jet generator using go install:
 ```sh
