@@ -63,6 +63,15 @@ updateStmt := Link.
     WHERE(Link.Name.EQ(String("Bing")))
 ```
 
+`ColumnList` can be used to pass a custom list of columns to the UPDATE query:
+```golang
+columnList := ColumnList{Link.Name, Link.Description}
+updateStmt := Link.
+    UPDATE(columnList).
+    MODEL(yahoo).
+    WHERE(Link.Name.EQ(String("Bing")))
+```
+
 ### Execute statement
 
 To execute update statement and get sql.Result:
