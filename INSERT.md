@@ -20,10 +20,9 @@ The expressions can use any column names of the table. Use _TableName_.AllColumn
 
 _This list might be extended with feature Jet releases._ 
 
-
-## Example
 ### Insert row by row
 
+#### Using VALUES (not recommended, see bellow)
 ```golang
 insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
     VALUES(100, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
@@ -40,8 +39,9 @@ INSERT INTO test_sample.link (id, url, name, description) VALUES
 ```
 
 
+#### Using MODEL, MODELS (recommended)
+This notation is recommended, because model types will add type and pointer safety to insert query.
 
-There is also type-safe insert notation using model types(**recommended**):
 ```golang
 tutorial := model.Link{
     ID:   100,
@@ -111,12 +111,14 @@ insertStmt := Link.
 
 #### [PostgreSQL, SQLite] Insert with ON CONFLICT update
 
+- ON CONFLICT DO NOTHING
 ```golang
 Employee.INSERT(Employee.AllColumns).
 MODEL(employee).
 ON_CONFLICT(Employee.EmployeeID).DO_NOTHING()
 ```
 
+- ON CONFLICT DO UPDATE
 ```golang
 Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
 VALUES(100, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
@@ -128,6 +130,7 @@ ON_CONFLICT(Link.ID).DO_UPDATE(
 )
 ```
 
+- ON CONFLICT DO UPDATE WHERE
 ```golang
 Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
 VALUES(100, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
