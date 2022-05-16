@@ -13,7 +13,7 @@ Following clauses are supported:
 - `RETURNING(output_expression...)` - expressions to be computed and returned by the UPDATE statement after each 
 row is updated. Expressions can use any column names of the table. (postgres, sqlite)
 
-## Example
+### Update using SET method (not recommended, see bellow)
 
 ```go
 // replace all Bing links with Yahoo
@@ -37,7 +37,9 @@ SET (name, url) = ('Yahoo', 'http://yahoo.com')
 WHERE link.name = 'Bing';
 ```
 
-The **recommended** way to update the table is with models:
+### Update using MODEL (recommended)
+
+This notation is recommended, because model types will add type and pointer safety to update query.
 
 ```go
 yahoo := model.Link{
@@ -54,7 +56,7 @@ updateStmt := Link.
 `Link.Name, Link.URL, Link.Description` - can be replaced with `Link.MutableColumns(all columns minus primary key column).  
 Primary key columns usually are not updated.
 
-```java
+```golang
 updateStmt := Link.
     UPDATE(Link.MutableColumns).
     MODEL(yahoo).
