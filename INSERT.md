@@ -87,10 +87,17 @@ insertStmt := Link.INSERT(Link.MutableColumns).
     MODELS([]model.Link{turorial, google, yahoo})
 ```
 
+`ColumnList` can be used to pass a custom list of columns to the INSERT query:
+```golang
+columnList := ColumnList{Link.Name, Link.Description}
+insertStmt := Link.INSERT(columnList).
+    MODEL(turorial)
+```
+
 Inserts using `VALUES`, `MODEL` and `MODELS` can appear as the part of the same insert statement.
 
 ```golang
-insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description, Link.Description).
+insertStmt := Link.INSERT(Link.ID, Link.URL, Link.Name, Link.Description).
     VALUES(101, "http://www.google.com", "Google", DEFAULT, DEFAULT).
     MODEL(turorial).
     MODELS([]model.Link{yahoo})
