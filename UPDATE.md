@@ -53,7 +53,7 @@ updateStmt := Link.
     WHERE(Link.Name.EQ(String("Bing")))
 ```
 
-`Link.Name, Link.URL, Link.Description` - can be replaced with `Link.MutableColumns(all columns minus primary key column).Primary key columns usually are not updated.
+`Link.Name, Link.URL, Link.Description` - can be replaced with `Link.MutableColumns(all columns minus primary key column). Primary key columns usually are not updated.
 
 ```golang
 updateStmt := Link.
