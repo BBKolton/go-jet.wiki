@@ -119,7 +119,7 @@ func (m MoneyType) Value() (driver.Value, error) {
 }
 ```
 
-### Generated types wrap
+### Wrap generated types
 
 Similar behavior can be achieved without customizing a generator. For instance, assuming table name is `my_table`, and `my_table` has a column `money` of the type `NUMERIC`. 
 
