@@ -220,14 +220,18 @@ MySQL and MariaDB generates SQL in a form: `CAST(exp AS integer)`
 
 For some expressions SQL builder can't deduce expression type directly. For instance scalar sub-query:
 ```go
-    ( SELECT(MAXf(Film.RentalRate)).
-      FROM(Film)                    ).LT(Float(11.1))
+    Float(11.1).LT(
+        SELECT(MAX(Film.RentalRate)).
+        FROM(Film)
+    )
 ```  
 This expression would not compile, because sub-query, although calculates one scalar float value, it is not a float expression.
 To fix this sub-query can be cast to some float type, or just wrapped as float expression:
 ```go
-    FloatExp( SELECT(MAXf(Film.RentalRate)).
-              FROM(Film)                    ).LT(Float(11.1))
+    Float(11.1).LT(FloatExp(
+        SELECT(MAX(Film.RentalRate)).
+        FROM(Film)
+    ))
 ```
 There are wrappers for all supported types:
 ```go 
