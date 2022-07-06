@@ -217,4 +217,6 @@ func demo() {
 Note that `sqlIDs` must be of type `[]Expression` or the compilation will fail.  
 _This is a bug, and it will be fixed in version V3. IN/NOT_IN right argument should match the type of the left argument._
 
+
+## Scan stopped working after naming a destination type
  
