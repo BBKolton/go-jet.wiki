@@ -5,6 +5,9 @@
 * [How to use jet in multi-tenant environment?](#how-to-use-jet-in-multi-tenant-environment)
 * [How to change model field type?](#how-to-change-model-field-type)
 * [How to call custom or currently unsupported SQL function?](#how-to-call-custom-or-currently-unsupported-sql-function)
+* [How to use IN/NOT_IN with dynamic list of values?](how-to-use-innot_in-with-dynamic-list-of-values)
+
+
 ## How to execute jet statement in SQL transaction?
 
 ```go
@@ -182,5 +185,36 @@ stmt3 := RawStatement(`
 	SELECT dvds.get_film_count(#1, #2) AS "film_count";`, RawArgs{"#1": 100, "#2": 120},
 )
 ```
+
+## How to use IN/NOT_IN with dynamic list of values?
+
+```golang
+import (
+	. "myapp/table"
+	. "github.com/go-jet/jet/v2/sqlite"
+)
+
+func demo() {
+	var userIDs = []int64{1, 2, 3}         // dynamic list, could be user provided
+	var sqlIDs []Expression                // !!! sqlite.Expression list !!! 
+
+	for _, userID := range userIDs {
+		sqlIDs = append(sqlIDs, Int(userID))
+	}
+
+	SELECT(
+		Users.AllColumns,
+	).FROM(
+		Users,
+	).WHERE(
+		Users.UserID.IN(sqlIDs...),
+	)
+
+	...
+}
+```
+
+Note that `sqlIDs` must be of type `[]Expression` or the compilation will fail.  
+_This is a bug, and it will be fixed in version V3. IN/NOT_IN right argument should match the type of the left argument._
 
  
