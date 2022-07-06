@@ -5,7 +5,8 @@
 * [How to use jet in multi-tenant environment?](#how-to-use-jet-in-multi-tenant-environment)
 * [How to change model field type?](#how-to-change-model-field-type)
 * [How to call custom or currently unsupported SQL function?](#how-to-call-custom-or-currently-unsupported-sql-function)
-* [How to use IN/NOT_IN with dynamic list of values?](how-to-use-innot_in-with-dynamic-list-of-values)
+* [How to use IN/NOT_IN with dynamic list of values?](#how-to-use-innot_in-with-dynamic-list-of-values)
+* [Scan stopped working after naming a destination type](#scan-stopped-working-after-naming-a-destination-type)
 
 
 ## How to execute jet statement in SQL transaction?
@@ -219,4 +220,47 @@ _This is a bug, and it will be fixed in version V3. IN/NOT_IN right argument sho
 
 
 ## Scan stopped working after naming a destination type
+
+Usually developers start with a query that looks something like this:
+
+```golang
+stmt := SELECT(
+		MAX(Payment.Amount).AS("max_amount")  // alias equivalent to ".max_amount"
+	).FROM(
+		Payment,
+	).WHERE(
+		Payment.ID.EQ(Int(101)),
+	)
+
+var dest struct {
+	MaxAmount int
+}
+
+err := stmt.QueryContext(ctx, db, &dest)
+```
+This scan will work, because there is a valid mapping between alias and destination struct field.   
+Alias(`.max_amount`) => Field(`.MaxAmount`). Note that destination is anonymous type.
+
+After naming the destination type, this mapping is broken.  
+```golang
+type MyStruct struct {
+	MaxAmount int
+}
+
+var dest MyStruct	
+```
+Alias(`.max_amount`) =| Field(`MyStruct.MaxAmount`)  
+
+Now the scan will not work. To fix it we need to update query alias:
+
+```golang
+SELECT(
+	MAX(Payment.Amount).AS("my_struct.max_amount")  
+).FROM(
+ 	Payment,
+... 
+```
+
+_The same logic would apply if `dest` is slice of anonymous types._
+
  
