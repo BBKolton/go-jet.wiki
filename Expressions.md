@@ -32,7 +32,8 @@ Time(23, 6, 6, 1)
 Timez(23, 6, 6, 222, +200)    
 Timestamp(2010, 10, 21, 15, 30, 12, 333)    
 Timestampz(2010, 10, 21, 15, 30, 12, 444, 0)    
-Bytea("byte array"), Bytea([]byte("byte array"))  
+Bytea("byte array"), Bytea([]byte("byte array"))
+Json(`{"firstName": "John", "lastName": "Doe"}`)
 
 ```
 ##### Interval type:  
