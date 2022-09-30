@@ -15,6 +15,7 @@ MariaDB - https://mariadb.com/kb/en/library/select/
 ### Supported clauses
 
 - `SELECT(expressions...)` - expressions to form output rows of the SELECT statement.
+- `OPTIMIZER_HINTS(hints...)` - provides a way to optimize query execution per-statement basis (MySQL only)
 - `DISTINCT()` - remove all duplicate rows from result set
 - `FROM(tableSource...)` - specifies one or more source tables for the SELECT.
 - `WHERE(condition)` - only rows for which condition returns true will be selected.
@@ -56,6 +57,17 @@ SELECT 1 + 12 - 21,
 ``` 
 `film.name AS "film.name"` - column names are aliased by default. Alias is used during execution to map row result to 
 appropriate `model` structure.   
+
+#### OPTIMIZER_HINTS (MySQL only)
+
+```golang
+SELECT(Actor.ActorID).
+OPTIMIZER_HINTS(MAX_EXECUTION_TIME(1), QB_NAME("mainQueryBlock"), "NO_ICP(actor)")
+```
+
+```sql
+SELECT /*+ MAX_EXECUTION_TIME(1) QB_NAME(mainQueryBlock) NO_ICP(actor) */ actor.actor_id AS "actor.actor_id"
+```
 
 #### DISTINCT clause
 
