@@ -157,11 +157,27 @@ ON_CONFLICT(Link.ID).
 #### [MySQL] Insert with ON DUPLICATE KEY UPDATE
 ```golang
 Link.INSERT().
-VALUES(randId, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
-ON_DUPLICATE_KEY_UPDATE(
-    Link.ID.SET(Link.ID.ADD(Int(11))),
-    Link.Name.SET(String("PostgreSQL Tutorial 2")),
-)
+	VALUES(randId, "http://www.postgresqltutorial.com", "PostgreSQL Tutorial", DEFAULT).
+	ON_DUPLICATE_KEY_UPDATE(
+    		Link.ID.SET(Link.ID.ADD(Int(11))),
+    		Link.Name.SET(String("PostgreSQL Tutorial 2")),
+	)
+```
+- New rows aliased
+```golang
+Link.INSERT().
+	MODEL(model.Link{
+		{
+			ID:          randId,
+			URL:         "https://www.postgresqltutorial.com",
+			Name:        "PostgreSQL Tutorial",
+			Description: nil,
+		},
+	}).AS_NEW().      // Note !!! 
+	ON_DUPLICATE_KEY_UPDATE(
+		Link.URL.SET(Link.NEW.URL),
+		Link.Name.SET(Link.NEW.Name),
+	)
 ```
 
 ## Execute statement
