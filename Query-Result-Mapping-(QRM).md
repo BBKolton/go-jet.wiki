@@ -21,9 +21,7 @@ Lets say we want to retrieve list of cities, with list of customers for each cit
 For simplicity we will narrow the choice to 'London' and 'York'.
 
 ```go
-stmt := City.
-    INNER_JOIN(Address, Address.CityID.EQ(City.CityID)).
-    INNER_JOIN(Customer, Customer.AddressID.EQ(Address.AddressID)).
+stmt := 
     SELECT(
         City.CityID, 
         City.City,
@@ -31,11 +29,14 @@ stmt := City.
         Address.Address,
         Customer.CustomerID, 
         Customer.LastName,
+    ).FROM(
+        City.
+            INNER_JOIN(Address, Address.CityID.EQ(City.CityID)).
+            INNER_JOIN(Customer, Customer.AddressID.EQ(Address.AddressID)).
     ).
     WHERE(City.City.EQ(String("London")).OR(City.City.EQ(String("York")))).
     ORDER_BY(City.CityID, Address.AddressID, Customer.CustomerID)
 ```
-_Note that we are using [jet select](https://github.com/go-jet/jet/wiki/SELECT#2-jet-select-statement) statement format_
 
 Debug sql of above statement:
 ```sql
@@ -52,7 +53,7 @@ WHERE (city.city = 'London') OR (city.city = 'York')
 ORDER BY city.city_id, address.address_id, customer.customer_id;
 ```
 
-Note that every column is aliased by default. Format is "`table_name`.`column_name`"
+**Note that every column is aliased by default. Format is "`table_name`.`column_name`".**
 
 Above statement will produce following result set:
 
@@ -200,7 +201,8 @@ Field type can be of any base Go lang type, plus any type that implements `sql.S
 Lets rewrite above example to use custom model types instead generated ones:
 
 ```go
-type MyAddress struct {
+// Address struct has the same name and fields as auto-generated model struct
+type Address struct {
     ID  	 int32 `sql:"primary_key"`
     AddressLine  string
 }
@@ -209,7 +211,7 @@ type MyCustomer struct {
     ID         int32 `sql:"primary_key"`
     LastName   *string
 
-    Address MyAddress
+    Address Address
 }
 
 type MyCity struct {
@@ -223,12 +225,12 @@ dest2 := []MyCity{}
 
 stmt2 := 
     SELECT(
-        City.CityID.AS("my_city.id"),                 //snake case
-        City.City.AS("myCity.Name"),                  //camel case
-        Address.AddressID.AS("My_Address.id"),        //mixed case
-        Address.Address.AS("my address.address line"), //with spaces
-        Customer.CustomerID.AS("my_customer.id"),
-        Customer.LastName.AS("my_customer.last_name"),
+        City.CityID.AS("my_city.id"),                 // snake case
+        City.City.AS("myCity.Name"),                  // camel case
+        Address.AddressID,                            // No need for aliasing. 
+        Address.Address,                              // Default aliasing still works.  
+        Customer.CustomerID.AS("My_Customer.id"),      //mixed case
+        Customer.LastName.AS("my customer.last name"), //with spaces
     ).FROM(
         City.
             INNER_JOIN(Address, Address.CityID.EQ(City.CityID)).
@@ -314,9 +316,7 @@ var dest []struct {
     }
 }
 
-stmt := City.
-    INNER_JOIN(Address, Address.CityID.EQ(City.CityID)).
-    INNER_JOIN(Customer, Customer.AddressID.EQ(Address.AddressID)).
+stmt := 
     SELECT(
         City.CityID.AS("city_id"),
         City.City.AS("city_name"),
@@ -324,7 +324,11 @@ stmt := City.
         Customer.LastName.AS("last_name"),
         Address.AddressID.AS("address_id"),
         Address.Address.AS("address_line"),
-    ).
+    ).FROM(
+        City.
+            INNER_JOIN(Address, Address.CityID.EQ(City.CityID)).
+            INNER_JOIN(Customer, Customer.AddressID.EQ(Address.AddressID)).
+    )
     WHERE(City.City.EQ(String("London")).OR(City.City.EQ(String("York")))).
     ORDER_BY(City.CityID, Address.AddressID, Customer.CustomerID)
 
@@ -356,9 +360,7 @@ var dest []struct {
     } `alias:"customer.*"`                                          // struct is now refering to all  customer.* columns
 }
 
-stmt := City.
-    INNER_JOIN(Address, Address.CityID.EQ(City.CityID)).
-    INNER_JOIN(Customer, Customer.AddressID.EQ(Address.AddressID)).
+stmt := 
     SELECT(
         City.CityID,
         City.City,
@@ -366,6 +368,10 @@ stmt := City.
         Customer.LastName,
         Address.AddressID,
         Address.Address,
+    ).FROM(
+        City.
+            INNER_JOIN(Address, Address.CityID.EQ(City.CityID)).
+            INNER_JOIN(Customer, Customer.AddressID.EQ(Address.AddressID)).
     ).
     WHERE(City.City.EQ(String("London")).OR(City.City.EQ(String("York")))).
     ORDER_BY(City.CityID, Address.AddressID, Customer.CustomerID)
