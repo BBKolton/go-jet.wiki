@@ -225,25 +225,30 @@ Usually developers start with a query that looks something like this:
 
 ```golang
 stmt := SELECT(
-		MAX(Payment.Amount).AS("max_amount")  // alias equivalent to ".max_amount"
-	).FROM(
-		Payment,
-	).WHERE(
-		Payment.ID.EQ(Int(101)),
-	)
+	Payment.PaymentID,                    // no need to alias, "payment.payment_id" alias is added automatically
+	MAX(Payment.Amount).AS("max_amount"), // alias equivalent to ".max_amount"
+).FROM(
+	Payment,
+).WHERE(
+	Payment.CustomerID.EQ(Int(101)),
+).GROUP_BY(
+	Payment.PaymentID,
+)
 
 var dest struct {
+	model.Payment
 	MaxAmount int
 }
 
 err := stmt.QueryContext(ctx, db, &dest)
 ```
-This scan will work, because there is a valid mapping between alias and destination struct field.   
+This scan will work for `MaxAmount` field, because there is a valid mapping between alias and destination struct field.   
 Alias(`.max_amount`) => Field(`.MaxAmount`). Note that destination is anonymous type.
 
 After naming the destination type, this mapping is broken.  
 ```golang
 type MyStruct struct {
+	model.Payment
 	MaxAmount int
 }
 
@@ -251,11 +256,12 @@ var dest MyStruct
 ```
 Alias(`.max_amount`) =| Field(`MyStruct.MaxAmount`)  
 
-Now the scan will not work. To fix it we need to update query alias:
+Now, the scan will not work. To fix it we need to update query alias:
 
 ```golang
 SELECT(
-	MAX(Payment.Amount).AS("my_struct.max_amount")  
+	Payment.PaymentID,                               // still no need to alias
+	MAX(Payment.Amount).AS("my_struct.max_amount"),  // ".max_amount" -> "my_struct.max_amount"
 ).FROM(
  	Payment,
 ... 
