@@ -264,5 +264,5 @@ LIMIT(30)
 
 Second form is added, because sometimes feels more natural to first think about the tables 
 of interest, and than about the columns.  
-Although the second form feels more natural, the first form is preferred because it looks and feels more like a native SQL.
+Although the second form feels more natural, the first form is preferred because it looks and feels more like a native SQL.    
 **Both forms produces exactly the same raw SQL.** 
