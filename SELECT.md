@@ -242,7 +242,8 @@ SELECT(
     Customer.AllColumns,
 ).
 FROM(Payment.
-    INNER_JOIN(Customer, Payment.CustomerID.EQ(Customer.CustomerID))).
+    INNER_JOIN(Customer, Payment.CustomerID.EQ(Customer.CustomerID)),
+).
 ORDER_BY(Payment.PaymentID.ASC()).
 LIMIT(30)
 ```
