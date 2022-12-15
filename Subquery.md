@@ -135,10 +135,11 @@ SELECT "rFilms"."film.film_id" AS "film.film_id",
 ### What if sub-query projection is not a table column?
 For instance:
 ```go
-customersPayments := Payment.
-    SELECT(
+customersPayments := SELECT(
         Payment.CustomerID,
         SUMf(Payment.Amount).AS("amount_sum"),
+    ).FROM(
+        Payment,
     ).
     GROUP_BY(Payment.CustomerID).
     AsTable("customer_payment_sum")
