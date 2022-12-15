@@ -177,12 +177,12 @@ stmt := SELECT(
 	Film.FilmID,
 	Film.Title,
 	languages.AllColumns(),
-).FROM(
+    ).FROM(
 	Film, 
         languages,
-).WHERE(
+    ).WHERE(
 	Film.FilmID.EQ(Int(1))
-)
+    )
 ```
 
 
