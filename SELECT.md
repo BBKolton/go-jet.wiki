@@ -3,6 +3,7 @@
 - [Supported clauses](#supported-clauses)
     - [Example per clause](#example-per-clause)
 - [Two forms of select statements](#two-forms-of-select-statements)
+- [Table aliasing](#table-aliasing)
 - [Sub-query](https://github.com/go-jet/jet/wiki/Subquery)
 
 
@@ -266,3 +267,29 @@ Second form is added, because sometimes feels more natural to first think about 
 of interest, and than about the columns.  
 Although the second form feels more natural, the first form is preferred because it looks and feels more like a native SQL.    
 **Both forms produces exactly the same raw SQL.** 
+
+### Table aliasing
+
+```golang
+// alias first
+manager := Employee.AS("Manager")
+
+// then aliased table can be used in a statement
+stmt := SELECT(
+	manager.AllColumns,
+).FROM(
+	manager,
+)
+```
+
+```sql
+SELECT "Manager"."EmployeeId" AS "Manager.EmployeeId",
+     "Manager"."LastName" AS "Manager.LastName",
+     "Manager"."FirstName" AS "Manager.FirstName",
+     "Manager"."Title" AS "Manager.Title",
+FROM chinook."Employee" AS "Manager";
+
+```
+
+_Note that `model.Employee` can not be used as a destination for this query. Expected destination type name is now `Manager`._
+
