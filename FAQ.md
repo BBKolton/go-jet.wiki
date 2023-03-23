@@ -214,6 +214,13 @@ func demo() {
 	...
 }
 ```
+For tuple comparison use `ROW` method.
+```golang
+ROW(Users.UserID, Users.Name).IN(
+    ROW(Int(1), String("John")),
+    ROW(Int(2), String("Mike")),
+)
+```
 
 Note that `sqlIDs` must be of type `[]Expression` or the compilation will fail.  
 _This is a bug, and it will be fixed in version V3. IN/NOT_IN right argument should match the type of the left argument._
