@@ -130,11 +130,35 @@ WHERE film.length > 150
 #### GROUP BY clause
 ```go
 Go:
-.GROUP_BY(Film.Length)
+1) .GROUP_BY(Film.Length)
+// postgres
+2) .GROUP_BY(
+	GROUPING_SETS(
+		WRAP(Inventory.FilmID, Inventory.StoreID),
+		WRAP(Inventory.FilmID),
+		WRAP(),
+	),
+   )
+3) .GROUP_BY(
+	CUBE(Country.Country, City.City),
+   )
+4) .GROUP_BY(
+	ROLLUP(Country.Country, City.City),
+   )
+// mysql
+5) .GROUP_BY(
+	WITH_ROLLUP(Inventory.FilmID, Inventory.StoreID),
+)	
 ```
 ```sql
 SQL:
-GROUP BY film.length
+1) GROUP BY film.length
+-- postgres
+2) GROUP BY GROUPING SETS((inventory.film_id, inventory.store_id), (inventory.film_id), ())
+3) GROUP BY CUBE(country.country, city.city)
+4) GROUP BY ROLLUP(country.country, city.city)
+-- mysql
+5) GROUP BY inventory.film_id, inventory.store_id WITH ROLLUP
 ```
 #### WINDOW
 ```go
