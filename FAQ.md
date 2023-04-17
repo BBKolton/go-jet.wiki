@@ -86,6 +86,7 @@ stmt := SELECT(Customer.AllColumns).
 
 ## How to use jet in multi-tenant environment?
 
+SQL Builder default targeted schema can be changed using `FromSchema` method:
 ```go    
 multiTenant1 :=
         SELECT(Artist.AllColumns).
@@ -100,6 +101,12 @@ multiTenant2 :=
 	FROM(Artist2).
 	ORDER_BY(Artist2.ArtistId).
 	LIMIT(10)
+```
+Alternatively, each table and view default schema can be changed using global `UseSchema` method:
+
+```golang
+table.UseSchema("chinook2")
+view.UseSchema("chinook2")
 ```
 
 ## How to change model field type?
