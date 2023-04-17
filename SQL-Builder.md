@@ -16,7 +16,7 @@ Following rules are applied to generate table/views SQL Builder files:
 - for every column of table/view there is a field column in SQL Builder table type. 
 Field name is camel case of column name. See below table for type mapping.
 - `AllColumns` is used as shorthand notation for list of all columns.
-- `MutableColumns` are all columns minus primary key columns _(Useful in INSERT or UPDATE statements)_.
+- `MutableColumns` are all columns except primary key and generated columns. _(Useful in INSERT or UPDATE statements)_.
 
 ##### Mappings of database types to sql builder column types:
 PostgreSQL:   
