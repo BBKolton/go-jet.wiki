@@ -315,5 +315,22 @@ FROM chinook."Employee" AS "Manager";
 
 ```
 
-_Note that `model.Employee` can not be used as a destination for this query. Expected destination type name is now `Manager`._
+Note that `model.Employee` can not be used as a destination for this query. Expected destination type name is now `Manager`.   
+To use generated model types with aliased tables there are two options:  
+1) Define new type
+```golang
+type Manager model.Employee
+var dest Manager
+
+err := stmt.Query(db, &dest)
+```
+2) Field aliasing
+
+```golang
+var dest struct {
+    Manager model.Employee `alias:"Manager.*"`
+}
+
+err := stmt.Query(db, &dest)
+```
 
