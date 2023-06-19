@@ -41,13 +41,13 @@ _This list might be extended with feature Jet releases._
 
 Sample SELECT clause written in Go:
 ```go
+   // dot "." import implied
    SELECT(
         Int(1).ADD(Int(12)).SUB(Int(21)),                           // arbitrary expression
         Film.Name,                                                  // column
         Customer.FirstName.CONCAT(Customer.LastName).AS("FullName") // alias
    )
 ```
-_*Above statement uses dot "." import_
 
 Above SQL clause in go will produce following raw SQL:
 
