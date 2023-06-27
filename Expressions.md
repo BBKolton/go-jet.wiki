@@ -10,7 +10,8 @@ Jet SQL builder supports following expression types:
  - Timez expressions (Time with time zone)
  - Timestamp expressions
  - Timestampz expressions (Timestamp with time zone)  
- - Interval expressions 
+ - Interval expressions
+ - Row(tuple) expressions 
  - Raw expressions
 
 _*This list might be extended with feature Jet releases._  
@@ -247,6 +248,14 @@ There are wrappers for all supported types:
  - TimestampzExp(exp)
 ```
 **Cast wrapper does NOT inject cast operator to generated SQL.**
+
+## Row(tuple) expressions
+
+`ROW` constructor can be used to build a row value (or a tuple) using expressions provided as parameters.
+
+```golang
+ROW(Actor.ActorID, Actor.FirstName, Int(0)) //--sql--> ROW(actor.actor_id, actor.first_name, 0);
+```
 
 ## Raw Expression
 Raw expression can be used for any of the unsupported functions, operators or expressions. 
