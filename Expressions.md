@@ -11,7 +11,7 @@ Jet SQL builder supports following expression types:
  - Timestamp expressions
  - Timestampz expressions (Timestamp with time zone)  
  - Interval expressions 
- - Row expressions
+ - Raw expressions
 
 _*This list might be extended with feature Jet releases._  
 
