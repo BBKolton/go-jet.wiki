@@ -130,7 +130,7 @@ If the first argument is integer expression second argument can only be integer 
 | Method                         | Example                                             | Debug SQL                            |
 | ------------------------------ | ------------------------------------------------   |----------------------------                |
 | `ADD`                            | `Int(1).ADD(table.Film.Length)`                  | `1 + film.length`                      |
-| `SUB`                            | `Float(1.11).SUB(Int(1))`                        | `1.11 + 1`                             |
+| `SUB`                            | `Float(1.11).SUB(Int(1))`                        | `1.11 - 1`                             |
 | `MUL`                            | `Int(1).MUL(table.Film.Length)`                  | `1 * film.length`                      |
 | `DIV`                            | `Float(1.11).DIV(Float(3.33)`                    | `1.11 / 3.33`                          |
 | `MOD`                            | `Int(10).MOD(table.Film.Length)`                 | `10 % film.length`                     |
