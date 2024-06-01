@@ -118,7 +118,7 @@ Generator will by default represents, exact decimal types (`DECIMAL` and `NUMERI
 
 To overcome this issue, we need to create a new type to store decimal values, and then instruct [generator to use this new type instead of default `float64`](https://github.com/go-jet/jet/wiki/Generator#generator-customization).
 
-**New type has to implement sql.Serializer and sql.Valuer interface.**
+**New type has to implement sql.Scanner and sql.Valuer interface.**
 ```go
 type MoneyType int64  // or some other representation 
 
