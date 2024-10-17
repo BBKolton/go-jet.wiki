@@ -14,9 +14,12 @@ Jet SQL builder supports following expression types:
  - Row(tuple) expressions 
  - Raw expressions
 
-_*This list might be extended with feature Jet releases._  
+> [!NOTE]
+This list might be extended with feature Jet releases.
+  
+> [!NOTE]
+> Not every SQL dialect supports every expression type.
 
-MySQL and MariaDB does not support Timez and Timestampz expression.   
 
 
 ### Literal Types
