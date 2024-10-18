@@ -1,11 +1,11 @@
 
 This section outlines the process for creating a temporary table using the `VALUES` clause in Jet.
 
-- SQL dialects:
-    - [Postgres/CockroachDB](#postgrescockroachdb)
-    - [MySQL](#mysql)
-    - [SQLite](#sqlite)
-    - [MariaDB](#mariadb) 
+SQL dialects:
+  - [Postgres/CockroachDB](#postgrescockroachdb)
+  - [MySQL](#mysql)
+  - [SQLite](#sqlite)
+  - [MariaDB](#mariadb) 
 
 
 
