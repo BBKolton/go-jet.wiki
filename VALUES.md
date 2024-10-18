@@ -127,7 +127,7 @@ stmt := SELECT(Payment.AllColumns).
 ```
 
 > [!NOTE]  
-> SQLite does not support direct column aliasing when `VALUES` is used as subquery. To reference `VALUES` columns, use the default column names: `column1`, `column2`, `columnN`... When column aliasing is important, consider using a CTE approach.
+> SQLite does not support direct column aliasing when `VALUES` is used as subquery. To reference `VALUES` columns, use the default column names: `column1`, `column2`, `columnN`... When column aliasing is required, consider using a CTE approach.
 #### Using CTE
 ```golang
 paymentID := IntegerColumn("payment_ID")
