@@ -286,11 +286,11 @@ SELECT(
 ORDER_BY(Payment.PaymentID.ASC()).
 LIMIT(30)
 ```
-
-Second form is added, because sometimes feels more natural to first think about the tables 
-of interest, and than about the columns. Although the second form feels more natural, the first 
+> [!NOTE] 
+> Jet form is added, because sometimes feels more natural to first think about the tables 
+of interest, and then about the columns. Although the second form feels more natural, the first 
 form is preferred because it looks and feels more like a native SQL.    
-**Both forms produces exactly the same raw SQL.** 
+**Both forms produce exactly the same raw SQL.** 
 
 ### Table aliasing
 
