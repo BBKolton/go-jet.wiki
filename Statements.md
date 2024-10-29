@@ -28,11 +28,11 @@ Statements can be executed with following methods:
 database/transaction connection `db` and returns `sql.Result`.
 - `Rows(ctx context.Context, db qrm.Queryable) (*Rows, error)` - executes statements over db connection/transaction and returns rows
 
-Each execution method first creates parameterized sql query with list of arguments and then initiates appropriate call on database connection `db qrm.DB`. 
+Each execution method first creates parameterized sql query with list of arguments and then initiates appropriate call on database connection `db`. 
 
 `Exec` and `ExecContext` are just a wrappers around `db qrm.Executable` call to `Exec` and `ExecContext`.
 
-`Query` and `QueryContext` are Query Result Mapping (QRM) methods. They execute statement over `db qrm.DB` with `Query` or `QueryContext` methods while performing grouping of each row result into the `destination`. 
+`Query` and `QueryContext` are Query Result Mapping (QRM) methods. They execute statement over `db qrm.Queryable` with `Query` or `QueryContext` methods while performing grouping of each row result into the `destination`. 
 
 Database connection `db qrm.Queryable` and `db qrm.Executable` can be of any type that implements following interface:
 
