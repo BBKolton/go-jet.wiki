@@ -21,27 +21,28 @@ Following statements are supported:
 * [WITH](https://github.com/go-jet/jet/wiki/WITH)
 
 Statements can be executed with following methods:
-- `Query(db qrm.DB, dest interface{}) error` - executes statement over database connection/transaction `db` and stores query result in destination `dest`. Destination can be either pointer to struct or pointer to a slice. If destination is pointer to struct and query result set is empty, method returns `qrm.ErrNoRows`.
-- `QueryContext(context context.Context, db qrm.DB, dest interface{}) error` - executes statement with a `context` over database connection/transaction `db` and stores query result in destination `dest`. Destination can be either pointer to struct or pointer to a slice. If destination is pointer to struct and query result set is empty, method returns qrm.ErrNoRows.
-- `Exec(db qrm.DB) (sql.Result, error)` - executes statement over database connection/transaction `db` and returns `sql.Result`.
-- `ExecContext(context context.Context, db qrm.DB) (sql.Result, error)` - executes statement with context over 
+- `Query(db qrm.Queryable, dest interface{}) error` - executes statement over database connection/transaction `db` and stores query result in destination `dest`. Destination can be either pointer to struct or pointer to a slice. If destination is pointer to struct and query result set is empty, method returns `qrm.ErrNoRows`.
+- `QueryContext(context context.Context, db qrm.Queryable, dest interface{}) error` - executes statement with a `context` over database connection/transaction `db` and stores query result in destination `dest`. Destination can be either pointer to struct or pointer to a slice. If destination is pointer to struct and query result set is empty, method returns qrm.ErrNoRows.
+- `Exec(db qrm.Executable) (sql.Result, error)` - executes statement over database connection/transaction `db` and returns `sql.Result`.
+- `ExecContext(context context.Context, db qrm.Executable) (sql.Result, error)` - executes statement with context over 
 database/transaction connection `db` and returns `sql.Result`.
-- `Rows(ctx context.Context, db qrm.DB) (*Rows, error)` - executes statements over db connection/transaction and returns rows
+- `Rows(ctx context.Context, db qrm.Queryable) (*Rows, error)` - executes statements over db connection/transaction and returns rows
 
 Each execution method first creates parameterized sql query with list of arguments and then initiates appropriate call on database connection `db qrm.DB`. 
 
-Exec and ExecContext are just a wrappers around `db qrm.DB` call to `Exec` and `ExecContext`.
+`Exec` and `ExecContext` are just a wrappers around `db qrm.Executable` call to `Exec` and `ExecContext`.
 
 `Query` and `QueryContext` are Query Result Mapping (QRM) methods. They execute statement over `db qrm.DB` with `Query` or `QueryContext` methods while performing grouping of each row result into the `destination`. 
 
-Database connection `db qrm.DB` can be of any type that implements following interface:
+Database connection `db qrm.Queryable` and `db qrm.Executable` can be of any type that implements following interface:
 
 ```go
-type DB interface {
-	Exec(query string, args ...interface{}) (sql.Result, error)
-	ExecContext(ctx context.Context, query string, args ...interface{}) (sql.Result, error)
-	Query(query string, args ...interface{}) (*sql.Rows, error)
+type Queryable interface {
 	QueryContext(ctx context.Context, query string, args ...interface{}) (*sql.Rows, error)
+}
+
+type Executable interface {
+	ExecContext(ctx context.Context, query string, args ...interface{}) (sql.Result, error)
 }
 ```
 
