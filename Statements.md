@@ -202,3 +202,73 @@ for rows.Next() {
         ...
 }
 ```
+
+### Prepared Statements Caching
+
+
+Here’s a more polished version:
+
+The standard Go SQL library prepares a statement for each query before execution. This means that for each Query or Exec operation, there are two database calls: one to prepare and one to execute the statement. With prepared statement caching, the number of database calls is reduced by half—only one prepare call and then only one execute call is needed per query.
+
+To enable prepared statement caching, developers simply need to update the database opening code.
+
+For example:
+
+```golang
+var db *sql.DB
+
+db, err := sql.Open(driverName, connectionString)
+```
+
+would be replaced with:
+
+```golang
+var db *stmtcache.DB
+
+sqlDB, err := sql.Open(driverName, connectionString)
+
+db = stmtcache.New(sqlDB)
+```
+
+`stmtcache.DB` is a wrapper around `sql.DB` that intercepts all database queries. For new queries, this wrapper first creates a prepared statement, caches it, and then executes the query. Any subsequent query will use the cached prepared statement.
+
+Since `stmtcache.DB` shares the same interface as `sql.DB`, it can be used interchangeably in any context where `sql.DB` is used. For example:
+
+```golang
+var db *stmtcache.DB
+...
+err := stmt.Query(db, &dest)
+res, err := stmt.Exec(db) 
+tx := db.Begin() // Prepared statement caching is enabled on transaction created from *stmtcache.DB as well.
+```
+
+
+#### How to Skip Statement Caching when `stmtcache.DB` is used
+
+To bypass statement caching, developers can access the underlying `sql.DB` directly.
+
+```golang
+var db *stmtcache.DB
+....
+err := stmt.Query(db.DB, &dest)
+```
+
+#### When to Use Prepared Statement Caching
+
+Prepared statement caching should be considered in the following scenarios:
+
+- Geographical Distance: If the application server and database are distant, such as in different AWS regions, caching prepared statements can save a round trip to the database.
+- Large Queries: For complex or lengthy queries, caching ensures the database uses a prepared statement each time, reducing the need to re-parse the query.
+- Repetitive Queries: When querying the database in a loop (e.g., during data migration), caching prepared statements can improve performance by avoiding repeated preparation.
+
+However, if the application and database server are close (e.g., using SQLite) and the queries are simple, using a prepared statement cache may add unnecessary latency, as each database call would require a mutex lock/unlock and map access.
+
+
+
+
+
+
+
+
+
+
