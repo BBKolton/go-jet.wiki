@@ -208,7 +208,7 @@ for rows.Next() {
 
 The standard Go SQL library prepares a statement for each query before execution. This means that for each Query or Exec operation, there are two database calls: one to prepare and one to execute the statement. With prepared statement caching, the number of database calls is reduced by half—only one prepare call and then only one execute call is needed per query.
 
-To enable prepared statement caching, developers simply need to update the database opening code.
+To enable prepared statement caching, developers only need to update the database initialization code.
 
 For example:
 
