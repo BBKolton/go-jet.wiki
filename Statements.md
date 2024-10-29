@@ -8,6 +8,7 @@
     - [Execute statement using QueryContext method](#execute-statement-using-querycontext-method)
     - [Execute statement using ExecContext method](#execute-statement-using-execcontext-method)
     - [Execute statement using Rows method](#execute-statement-using-rows-method)
+- [Prepared Statements Caching](#prepared-statements-caching)
 
 ### Executing statements
 
@@ -236,7 +237,7 @@ var db *stmtcache.DB
 ...
 err := stmt.Query(db, &dest)
 res, err := stmt.Exec(db) 
-tx := db.Begin() // Prepared statement caching is enabled on transaction created from *stmtcache.DB as well.
+tx := db.Begin() // prepared statement caching is enabled on transaction created from *stmtcache.DB as well.
 ```
 
 
