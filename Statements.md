@@ -230,6 +230,10 @@ db = stmtcache.New(sqlDB)
 
 `stmtcache.DB` is a wrapper around `sql.DB` that intercepts all database queries. For new queries, this wrapper first creates a prepared statement, caches it, and then executes the query. Any subsequent query will use the cached prepared statement.
 
+
+> [!WARNING]  
+> Do not use prepared statements caching with raw expressions(or statements) with hard code parameters. Not only will prepared statements not be reused, but this practice may also lead to potential memory leaks, as new prepared statements will be created and cached for every distinct parameter.
+
 Since `stmtcache.DB` shares the same interface as `sql.DB`, it can be used interchangeably in any context where `sql.DB` is used. For example:
 
 ```golang
@@ -261,7 +265,6 @@ Prepared statement caching should be considered in the following scenarios:
 
 However, if the application and database server are close (e.g., using SQLite) and the queries are simple, using a prepared statement cache may add unnecessary latency, as each database call would require a mutex lock/unlock and map access.  
 Additionally, if a connection pooler is used (such as PgBouncer), prepared statement caching should be avoided depending on the pooler mode.
-
 
 
 
