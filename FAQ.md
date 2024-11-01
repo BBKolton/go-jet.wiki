@@ -4,8 +4,7 @@
 * [How to construct dynamic condition?](#how-to-construct-dynamic-condition)
 * [How to use jet in multi-tenant environment?](#how-to-use-jet-in-multi-tenant-environment)
 * [How to change model field type?](#how-to-change-model-field-type)
-* [How to call custom or currently unsupported SQL function?](#how-to-call-custom-or-currently-unsupported-sql-function)
-* [How to use custom or currently unsupported SQL operators?](#how-to-use-custom-or-currently-unsupported-sql-operators)
+* [How to Use Custom(or Currently Unsupported) Functions and Operators?](#how-to-use-customor-currently-unsupported-functions-and-operators)
 * [How to use IN/NOT_IN with dynamic list of values?](#how-to-use-innot_in-with-dynamic-list-of-values)
 * [Scan stopped working after naming a destination type](#scan-stopped-working-after-naming-a-destination-type)
 
@@ -157,18 +156,21 @@ type MyTable struct {
 }
 ```
 
-## How to call custom or currently unsupported SQL function?
+## How to Use Custom(or Currently Unsupported) Functions and Operators?
 
-Lets say our database contains following SQL function:
+Although most database functions and operators are supported, some are still missing. The internal Jet functionalities are exposed, allowing developers to implement any missing features as needed.
+
+### How to use custom(or currently unsupported) SQL function?
+
+Let’s  say our database contains following SQL function:
 ```sql
 create function get_film_count(len_from int, len_to int)
-...
 ```
 
-Developer can define utility function:
+Developer can define a utility function:
 ```golang
-func GET_FILM_COUNT(lenFrom, lenTo IntegerExpression) IntegerExpression { //or (lenFrom, lenTo int) if there is no need to pass a column as a parameter
-	return IntExp(Func("dvds.get_film_count", lenFrom, lenTo))
+func GET_FILM_COUNT(lenFrom, lenTo IntegerExpression) IntegerExpression { // or (lenFrom, lenTo int) if there is no need 
+	return IntExp(Func("dvds.get_film_count", lenFrom, lenTo))        // to pass a column or expression as a parameter
 }
 ```
 And now, this new function can be called directly from the SQL query:
@@ -179,7 +181,26 @@ stmt := SELECT(
 )
 ```
 
-The same affect can be achieved using [Raw](https://github.com/go-jet/jet/wiki/Expressions#raw-expression) expression method:
+### How to use custom(or currently unsupported) operators
+
+Similar to custom or unsupported functions, any operators can be defined as utility functions using `CustomExpression` and `Token`. 
+For example, if our DBMS has a case-insensitive LIKE operator called `ILIKE`, we can define a utility function as follows:
+```golang
+func ILIKE(lhs, rhs StringExpression) BoolExpression {
+	return BoolExp(CustomExpression(lhs, Token("ILIKE"), rhs))
+}
+```
+
+And use it like so:
+```golang
+stmt := SELECT(
+	ILIKE(String("FOOFoo"), String("foo%")).AS("foo_like"),
+)
+```
+
+### Raw Expression Fallback
+
+If, for any reason, the above approaches do not work for you, the same effect can be achieved using the [Raw](https://github.com/go-jet/jet/wiki/Expressions#raw-expression) expression method: 
 
 ```golang
 stmt2 := SELECT(
@@ -187,37 +208,15 @@ stmt2 := SELECT(
 )
 ```
 
-With the loss of all jet benefits, the entire statement can also be written as a raw query, using [RawStatement](https://github.com/go-jet/jet/wiki/Statements#raw-statements) method:
+### Raw Statement Fallback
+
+With the loss of all Jet benefits, the entire statement can also be written as a raw query using the [RawStatement](https://github.com/go-jet/jet/wiki/Statements#raw-statements) method:
 
 ```golang
 stmt3 := RawStatement(`
 	SELECT dvds.get_film_count(#1, #2) AS "film_count";`, RawArgs{"#1": 100, "#2": 120},
 )
 ```
-
-
-## How to use custom or currently unsupported SQL operators?
-
-Much like [custom or unsupported functions](#how-to-call-custom-or-currently-unsupported-sql-function),
-binary operators (that is, operators that take two operands) can be defined  as utility functions using `BinaryOperator`.
-For example, say our DBMS has a case-insensitive `LIKE` operator called `ILIKE`.
-Then we can define a utility function like this:
-```golang
-func ILIKE(lhs, rhs StringExpression) BoolExpression {
-	return BoolExp(BinaryOperator(lhs, rhs, "ILIKE"))
-}
-```
-
-And use it like so:
-```golang
-stmt := SELECT(
-	ILIKE(String("foo%"), String("FOOFoo")).AS("starts_with_foo"))
-```
-
-At the moment, there is no public API for wrapping unary or ternary operators in this manner,
-but feel free to submit a feature request issue. In the meantime, you can always fall back on [Raw](https://github.com/go-jet/jet/wiki/Expressions#raw-expression)
-or [RawStatement](https://github.com/go-jet/jet/wiki/Statements#raw-statements).
-
 
 ## How to use IN/NOT_IN with dynamic list of values?
 
