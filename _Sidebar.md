@@ -20,7 +20,6 @@
     * [How to construct dynamic condition?](https://github.com/go-jet/jet/wiki/FAQ#how-to-construct-dynamic-condition) 
     * [How to use jet in multi-tenant environment?](https://github.com/go-jet/jet/wiki/FAQ#how-to-use-jet-in-multi-tenant-environment)
     * [How to change model field type?](https://github.com/go-jet/jet/wiki/FAQ#how-to-change-model-field-type)
-    * [How to call custom or currently unsupported SQL function?](https://github.com/go-jet/jet/wiki/FAQ#how-to-call-custom-or-currently-unsupported-sql-function)
-    * [How to use custom or currently unsupported SQL operators?](https://github.com/go-jet/jet/wiki/FAQ#how-to-use-custom-or-currently-unsupported-sql-operators)
+    * [How to Use Custom(or Currently Unsupported) Functions and Operators?](https://github.com/go-jet/jet/wiki/FAQ#how-to-use-customor-currently-unsupported-functions-and-operators)
     * [How to use IN/NOT_IN with dynamic list of values?](https://github.com/go-jet/jet/wiki/FAQ#how-to-use-innot_in-with-dynamic-list-of-values)
     * [Scan stopped working after naming a destination type](https://github.com/go-jet/jet/wiki/FAQ#scan-stopped-working-after-naming-a-destination-type)
