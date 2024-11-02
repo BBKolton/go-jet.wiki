@@ -4,7 +4,7 @@
 * [How to construct dynamic condition?](#how-to-construct-dynamic-condition)
 * [How to use jet in multi-tenant environment?](#how-to-use-jet-in-multi-tenant-environment)
 * [How to change model field type?](#how-to-change-model-field-type)
-* [How to Use Custom(or Currently Unsupported) Functions and Operators?](#how-to-use-customor-currently-unsupported-functions-and-operators)
+* [How to use custom(or currently unsupported) functions and operators?](#how-to-use-customor-currently-unsupported-functions-and-operators)
 * [How to use IN/NOT_IN with dynamic list of values?](#how-to-use-innot_in-with-dynamic-list-of-values)
 * [Scan stopped working after naming a destination type](#scan-stopped-working-after-naming-a-destination-type)
 
