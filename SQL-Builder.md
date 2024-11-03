@@ -153,7 +153,7 @@ Address.AllColumns.Except(excludedColumns)
 ```
 To change table alias of each column within `ColumnList` use `As` method:
 ```golang
-Address.AllColumns.As("my_address.*)
+Address.AllColumns.As("my_address.*")
 
 Address.AllColumns.As("") // this will remove table alias 
 ```
