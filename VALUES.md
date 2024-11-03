@@ -59,7 +59,7 @@ stmt := WITH(
 
 > [!IMPORTANT]  
 > While the `ROW` constructor creates a new row expression, it is not a suitable replacement for `WRAP` in the `VALUES` context.  
-> When specifying elements for `VALUES` rows,`Int` or `Float` constructors can't be used, as they do not add explicit type casting. Instead, use more specific types such as `Int32`, `Int64`, `Float32`, `Float64`, etc..
+> When specifying elements for `VALUES` rows,`Int` or `Float` constructors can't be used, as they do not add explicit type casting. Instead, use more specific types such as `Int32`, `Int64`, `Real`, `Double`, etc..
 
 
 ### MySQL
