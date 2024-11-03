@@ -221,9 +221,9 @@ db, err := sql.Open(driverName, connectionString)
 would be replaced with:
 
 ```golang
-var db *stmtcache.DB
-
 sqlDB, err := sql.Open(driverName, connectionString)
+
+var db *stmtcache.DB
 
 db = stmtcache.New(sqlDB)
 ```
