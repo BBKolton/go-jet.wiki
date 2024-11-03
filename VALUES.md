@@ -28,7 +28,7 @@ values := VALUES(
 
 stmt := SELECT(Payment.AllColumns).
 	FROM(Payment.INNER_JOIN(values, paymentID.EQ(Payment.PaymentID))).
-	WHERE(increase.GT(Float(1.03)))
+	WHERE(increase.GT(Double(1.03)))
 ```
 
 #### Using CTE
