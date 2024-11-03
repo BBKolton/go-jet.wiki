@@ -104,6 +104,7 @@ Enum type has two helper methods to:
     - easily convert enum to string.
 - for every enum value there is one constant defined. 
 Name of the constant is in format `{CamelCase(enum_name)}_{CamelCase(enum_value_name)}`.
+- there is one slice contains list of all enums defined named `{CamelCase(enum_name)}AllValues`
 
 #### Example
 
@@ -130,27 +131,41 @@ const (
 	MpaaRating_Nc17 MpaaRating = "NC-17"
 )
 
-func (e *MpaaRating) Scan(value interface{}) error {
-	if v, ok := value.(string); !ok {
-		return errors.New("jet: Invalid data for MpaaRating enum")
-	} else {
-		switch string(v) {
-		case "G":
-			*e = MpaaRating_G
-		case "PG":
-			*e = MpaaRating_Pg
-		case "PG-13":
-			*e = MpaaRating_Pg13
-		case "R":
-			*e = MpaaRating_R
-		case "NC-17":
-			*e = MpaaRating_Nc17
-		default:
-			return errors.New("Inavlid data " + string(v) + "for MpaaRating enum")
-		}
+var MpaaRatingAllValues = []MpaaRating{
+	MpaaRating_G,
+	MpaaRating_Pg,
+	MpaaRating_Pg13,
+	MpaaRating_R,
+	MpaaRating_Nc17,
+}
 
-		return nil
+func (e *MpaaRating) Scan(value interface{}) error {
+	var enumValue string
+	switch val := value.(type) {
+	case string:
+		enumValue = val
+	case []byte:
+		enumValue = string(val)
+	default:
+		return errors.New("jet: Invalid scan value for AllTypesEnum enum. Enum value has to be of type string or []byte")
 	}
+
+	switch enumValue {
+	case "G":
+		*e = MpaaRating_G
+	case "PG":
+		*e = MpaaRating_Pg
+	case "PG-13":
+		*e = MpaaRating_Pg13
+	case "R":
+		*e = MpaaRating_R
+	case "NC-17":
+		*e = MpaaRating_Nc17
+	default:
+		return errors.New("jet: Invalid scan value '" + enumValue + "' for MpaaRating enum")
+	}
+
+	return nil
 }
 
 func (e MpaaRating) String() string {
