@@ -160,11 +160,13 @@ type MyTable struct {
 
 Although most database functions and operators are supported, some are still missing. The internal Jet functionalities are exposed, allowing developers to implement any missing features as needed.
 
-### How to use custom(or currently unsupported) SQL function?
+### Scalar Functions
 
-Let’s  say our database contains following SQL function:
+Scalar functions return a single value of a specific data type  (e.g., INTEGER, VARCHAR, DATE). 
+
+Let’s  say our database contains following scalar returning function:
 ```sql
-create function get_film_count(len_from int, len_to int)
+CREATE FUNCTION get_film_count(len_from int, len_to int) RETURNS int
 ```
 
 Developer can define a utility function:
@@ -181,7 +183,39 @@ stmt := SELECT(
 )
 ```
 
-### How to use custom(or currently unsupported) operators
+### Set-Returning Functions
+
+Set-returning functions return a set of rows rather than a single scalar value.
+
+Let’s  say our database contains following set-returning function:
+```sql
+CREATE FUNCTION dvds.film_in_stock(p_film_id integer, p_store_id integer, OUT p_film_count integer) RETURNS SETOF integer
+```
+
+To use this function as a table source in the FROM clause, developers must use raw statement wrapped in a CTE (Common Table Expression):
+```golang
+inventoryID := IntegerColumn("inventoryID")
+filmsInStock := CTE("film_in_stock", inventoryID)
+
+stmt := WITH(
+	filmsInStock.AS(
+		RawStatement("SELECT * FROM dvds.film_in_stock(#filmID, #storeID)",
+			RawArgs{
+				"#filmID":  1,
+				"#storeID": 2,
+			}),
+	),
+)(
+	SELECT(
+		Inventory.AllColumns,
+	).FROM(Inventory.
+		INNER_JOIN(filmsInStock, Inventory.InventoryID.EQ(inventoryID)),
+	),
+)
+```
+
+
+### Operators
 
 Similar to custom or unsupported functions, any operators can be defined as utility functions using `CustomExpression` and `Token`. 
 For example, if our DBMS has a case-insensitive LIKE operator called `ILIKE`, we can define a utility function as follows:
