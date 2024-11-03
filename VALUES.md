@@ -20,10 +20,10 @@ paymentID := IntegerColumn("payment_ID")
 increase := FloatColumn("increase")
 
 values := VALUES(
-	WRAP(Int32(20564), Float32(1.21)),
-	WRAP(Int32(20567), Float32(1.02)),
-	WRAP(Int32(20570), Float32(1.34)),
-	WRAP(Int32(20573), Float32(1.72)),
+	WRAP(Int32(20564), Double(1.21)),
+	WRAP(Int32(20567), Double(1.02)),
+	WRAP(Int32(20570), Double(1.34)),
+	WRAP(Int32(20573), Double(1.72)),
 ).AS("values", paymentID, increase)
 
 stmt := SELECT(Payment.AllColumns).
@@ -40,10 +40,10 @@ paymentsToUpdate := CTE("values_cte", paymentID, increase)
 stmt := WITH(
 	paymentsToUpdate.AS(
 		VALUES(
-			WRAP(Int32(20564), Float32(1.21)),
-			WRAP(Int32(20567), Float32(1.02)),
-			WRAP(Int32(20570), Float32(1.34)),
-			WRAP(Int32(20573), Float32(1.72)),
+			WRAP(Int32(20564), Double(1.21)),
+			WRAP(Int32(20567), Double(1.02)),
+			WRAP(Int32(20570), Double(1.34)),
+			WRAP(Int32(20573), Double(1.72)),
 		),
 	),
 )(
