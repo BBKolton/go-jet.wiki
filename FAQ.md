@@ -234,7 +234,7 @@ stmt := SELECT(
 
 ### Raw Expression Fallback
 
-If, for any reason, the above approaches do not work for you, the same effect can be achieved using the [Raw](https://github.com/go-jet/jet/wiki/Expressions#raw-expression) expression method: 
+If, for any reason, the above approaches do not work for you, the same effect can be achieved using the [Raw](https://github.com/go-jet/jet/wiki/Expressions#raw-expression) expression: 
 
 ```golang
 stmt2 := SELECT(
@@ -244,7 +244,7 @@ stmt2 := SELECT(
 
 ### Raw Statement Fallback
 
-With the loss of all Jet benefits, the entire statement can also be written as a raw query using the [RawStatement](https://github.com/go-jet/jet/wiki/Statements#raw-statements) method:
+With the loss of all Jet benefits, the entire statement can also be written as a raw query using the [RawStatement](https://github.com/go-jet/jet/wiki/Statements#raw-statements):
 
 ```golang
 stmt3 := RawStatement(`
