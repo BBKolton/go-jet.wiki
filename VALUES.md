@@ -1,5 +1,5 @@
 
-This section outlines the process for creating a temporary table using the `VALUES` clause in Jet.
+This section outlines the process for creating a temporary table using the `VALUES` statement in Jet.
 
 SQL dialects:
   - [Postgres/CockroachDB](#postgrescockroachdb)
