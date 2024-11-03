@@ -151,3 +151,9 @@ Address.AllColumns.Except(StringColumn("postal_code"), StringColumn("phone"), Ti
 excludedColumns := ColumnList{Address.PostalCode, Address.Phone, Address.LastUpdate, Film.Title}
 Address.AllColumns.Except(excludedColumns)
 ```
+To change table alias of each column within `ColumnList` use `As` method:
+```golang
+Address.AllColumns.As("my_address.*)
+
+Address.AllColumns.As("") // this will remove table alias 
+```
