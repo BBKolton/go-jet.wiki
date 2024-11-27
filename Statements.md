@@ -232,7 +232,7 @@ db = stmtcache.New(sqlDB)
 
 
 > [!WARNING]  
-> Do not use prepared statements caching with raw expressions(or statements) with hard code parameters. Not only will prepared statements not be reused, but this practice may also lead to potential memory leaks, as new prepared statements will be created and cached for every distinct parameter.
+> Do not use prepared statements caching with raw expressions(or statements) with hard coded parameters. Not only will prepared statements not be reused, but this practice may also lead to potential memory leaks, as new prepared statements will be created and cached for every distinct parameter.
 
 Since `stmtcache.DB` shares the same interface as `sql.DB`, it can be used interchangeably in any context where `sql.DB` is used. For example:
 
