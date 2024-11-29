@@ -148,7 +148,7 @@ Go:
 // mysql
 5) .GROUP_BY(
 	WITH_ROLLUP(Inventory.FilmID, Inventory.StoreID),
-)	
+   )	
 ```
 ```sql
 SQL:
