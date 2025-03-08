@@ -172,14 +172,14 @@ CREATE FUNCTION get_film_count(len_from int, len_to int) RETURNS int
 Developer can define a utility function:
 ```golang
 func GET_FILM_COUNT(lenFrom, lenTo IntegerExpression) IntegerExpression { // or (lenFrom, lenTo int) if there is no need 
-	return IntExp(Func("dvds.get_film_count", lenFrom, lenTo))        // to pass a column or expression as a parameter
+     return IntExp(Func("dvds.get_film_count", lenFrom, lenTo))        // to pass a column or expression as a parameter
 }
 ```
 And now, this new function can be called directly from the SQL query:
 
 ```golang
 stmt := SELECT(
-	GET_FILM_COUNT(Int(100), Int(120)).AS("film_count"),
+     GET_FILM_COUNT(Int(100), Int(120)).AS("film_count"),
 )
 ```
 
@@ -206,11 +206,11 @@ stmt := WITH(
 			}),
 	),
 )(
-	SELECT(
-		Inventory.AllColumns,
-	).FROM(Inventory.
-		INNER_JOIN(filmsInStock, Inventory.InventoryID.EQ(inventoryID)),
-	),
+     SELECT(
+     	Inventory.AllColumns,
+     ).FROM(Inventory.
+     	INNER_JOIN(filmsInStock, Inventory.InventoryID.EQ(inventoryID)),
+     ),
 )
 ```
 
@@ -221,14 +221,14 @@ Similar to custom or unsupported functions, any operators can be defined as util
 For example, if our DBMS has a case-insensitive LIKE operator called `ILIKE`, we can define a utility function as follows:
 ```golang
 func ILIKE(lhs, rhs StringExpression) BoolExpression {
-	return BoolExp(CustomExpression(lhs, Token("ILIKE"), rhs))
+     return BoolExp(CustomExpression(lhs, Token("ILIKE"), rhs))
 }
 ```
 
 And use it like so:
 ```golang
 stmt := SELECT(
-	ILIKE(String("FOOFoo"), String("foo%")).AS("foo_like"),
+     ILIKE(String("FOOFoo"), String("foo%")).AS("foo_like"),
 )
 ```
 
@@ -238,7 +238,7 @@ If, for any reason, the above approaches do not work for you, the same effect ca
 
 ```golang
 stmt2 := SELECT(
-	Raw("dvds.get_film_count(#1, #2)", RawArgs{"#1": 100, "#2": 120}).AS("film_count"),
+     Raw("dvds.get_film_count(#1, #2)", RawArgs{"#1": 100, "#2": 120}).AS("film_count"),
 )
 ```
 
@@ -248,7 +248,7 @@ With the loss of all Jet benefits, the entire statement can also be written as a
 
 ```golang
 stmt3 := RawStatement(`
-	SELECT dvds.get_film_count(#1, #2) AS "film_count";`, RawArgs{"#1": 100, "#2": 120},
+     SELECT dvds.get_film_count(#1, #2) AS "film_count";`, RawArgs{"#1": 100, "#2": 120},
 )
 ```
 
@@ -261,20 +261,20 @@ import (
 )
 
 func demo() {
-	var userIDs = []int64{1, 2, 3}         // dynamic list, could be user provided
-	var sqlIDs []Expression                // !!! sqlite.Expression list !!! 
+     var userIDs = []int64{1, 2, 3}         // dynamic list, could be user provided
+     var sqlIDs []Expression                // !!! sqlite.Expression list !!! 
 
-	for _, userID := range userIDs {
-		sqlIDs = append(sqlIDs, Int(userID))
-	}
+     for _, userID := range userIDs {
+     	sqlIDs = append(sqlIDs, Int(userID))
+     }
 
-	SELECT(
-		Users.AllColumns,
-	).FROM(
-		Users,
-	).WHERE(
-		Users.UserID.IN(sqlIDs...),
-	)
+     SELECT(
+     	Users.AllColumns,
+     ).FROM(
+     	Users,
+     ).WHERE(
+     	Users.UserID.IN(sqlIDs...),
+     )
 
 	...
 }
@@ -297,19 +297,19 @@ Usually developers start with a query that looks something like this:
 
 ```golang
 stmt := SELECT(
-	Payment.PaymentID,                    // no need to alias, "payment.payment_id" alias is added automatically
-	MAX(Payment.Amount).AS("max_amount"), // alias equivalent to ".max_amount"
+     Payment.PaymentID,                    // no need to alias, "payment.payment_id" alias is added automatically
+     MAX(Payment.Amount).AS("max_amount"), // alias equivalent to ".max_amount"
 ).FROM(
-	Payment,
+     Payment,
 ).WHERE(
-	Payment.CustomerID.EQ(Int(101)),
+     Payment.CustomerID.EQ(Int(101)),
 ).GROUP_BY(
-	Payment.PaymentID,
+     Payment.PaymentID,
 )
 
 var dest struct {
-	model.Payment
-	MaxAmount int
+     model.Payment
+     MaxAmount int
 }
 
 err := stmt.QueryContext(ctx, db, &dest)
@@ -320,8 +320,8 @@ Alias(`.max_amount`) => Field(`.MaxAmount`). Note that destination is anonymous 
 After naming the destination type, this mapping is broken.  
 ```golang
 type MyStruct struct {
-	model.Payment
-	MaxAmount int
+    model.Payment
+    MaxAmount int
 }
 
 var dest MyStruct	
@@ -332,10 +332,10 @@ Now, the scan will not work. To fix it we need to update query alias:
 
 ```golang
 SELECT(
-	Payment.PaymentID,                               // still no need to alias
-	MAX(Payment.Amount).AS("my_struct.max_amount"),  // ".max_amount" -> "my_struct.max_amount"
+    Payment.PaymentID,                               // still no need to alias
+    MAX(Payment.Amount).AS("my_struct.max_amount"),  // ".max_amount" -> "my_struct.max_amount"
 ).FROM(
- 	Payment,
+    Payment,
 ... 
 ```
 
