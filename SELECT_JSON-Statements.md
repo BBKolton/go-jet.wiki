@@ -7,6 +7,8 @@
 * [Raw JSON](#raw-json)
 * [Custom JSON Unmarshaler](#custom-json-unmarshaler)
 
+-----
+
 In some cases, performance issues can arise with `SELECT` statements. The issue is that number of rows tends to grow rapidly as more tables are joined, as result set is de-normalized and contains a lot of duplicate data. For a small number of rows (e.g., fewer than 1,000), this isn't a major concern. However, as the row count exceeds a certain threshold (e.g., more than 10,000), the performance impact becomes noticeable.
 
 One way to avoid data duplication during the transfer between the SQL server and the web server is to encode query result as JSON first on the SQL server, and then return that JSON as a result. Instead of returning a large set of rows, the query now returns a single row with one column containing the entire result as JSON.
@@ -16,6 +18,8 @@ Depending of number of duplication and how close sql server and web server are, 
 Jet provides built-in support for JSON result generation via two specialized statement types:
 * `SELECT_JSON_OBJ` – returns a single JSON object.
 * `SELECT_JSON_ARR` – returns a JSON array of objects
+
+-----
 
 ### SELECT_JSON_OBJ
 
