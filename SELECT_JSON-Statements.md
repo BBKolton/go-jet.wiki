@@ -1,3 +1,11 @@
+## Contents
+* [`SELECT_JSON_OBJ`](#select_json_obj)
+* [`SELECT_JSON_ARR`](#select_json_arr)
+* [Combining `SELECT_JSON` Statements](#combining-select_json-statements)
+    * [Creating Complex JSON Objects with multiple `SELECT_JSON` statements](#creating-complex-json-objects-with-multiple-select_json-statements)
+    * [Combining `SELECT_JSON` with Other Statements (`SELECT`, `INSERT`, `UPDATE`, `DELETE`)](#combining-select_json-with-other-statements-select-insert-update-delete)
+* [Raw JSON](#raw-json)
+* [Custom JSON Unmarshaler](#custom-json-unmarshaler)
 
 In some cases, performance issues can arise with `SELECT` statements. The issue is that number of rows tends to grow rapidly as more tables are joined, as result set is de-normalized and contains a lot of duplicate data. For a small number of rows (e.g., fewer than 1,000), this isn't a major concern. However, as the row count exceeds a certain threshold (e.g., more than 10,000), the performance impact becomes noticeable.
 
@@ -119,7 +127,7 @@ ORDER BY rental.staff_id ASC;
 >[!NOTE]
 > `SELECT_JSON` statements support the same clauses as regular SELECT statements, making them easily interchangeable.
 
-## Combining SELECT_JSON
+## Combining SELECT_JSON Statements
 
 ### Creating Complex JSON Objects with multiple `SELECT_JSON` statements
 
