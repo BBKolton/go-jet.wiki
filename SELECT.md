@@ -1,3 +1,12 @@
+
+SELECT statement is used to retrieve records from one or more tables in PostgreSQL.  
+More about SELECT statement can be found at:  
+PostgreSQL - https://www.postgresql.org/docs/11/sql-select.html  
+MySQL - https://dev.mysql.com/doc/refman/8.0/en/select.html  
+MariaDB - https://mariadb.com/kb/en/library/select/  
+
+----
+
 ## Contents 
 
 - [Supported clauses](#supported-clauses)
@@ -5,13 +14,6 @@
 - [Two forms of select statements](#two-forms-of-select-statements)
 - [Table aliasing](#table-aliasing)
 - [Sub-query](https://github.com/go-jet/jet/wiki/Subquery)
-
-
-SELECT statement is used to retrieve records from one or more tables in PostgreSQL.  
-More about SELECT statement can be found at:  
-PostgreSQL - https://www.postgresql.org/docs/11/sql-select.html  
-MySQL - https://dev.mysql.com/doc/refman/8.0/en/select.html  
-MariaDB - https://mariadb.com/kb/en/library/select/  
 
 ### Supported clauses
 
