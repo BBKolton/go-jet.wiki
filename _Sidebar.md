@@ -7,7 +7,7 @@
     * [Statements](https://github.com/go-jet/jet/wiki/Statements)
         * [SELECT](https://github.com/go-jet/jet/wiki/SELECT)
             * [Sub-query](https://github.com/go-jet/jet/wiki/Subquery)
-        * [SELECT_JSON](https://github.com/go-jet/jet/wiki/SELECT-JSON-Statements)      
+        * [SELECT_JSON](https://github.com/go-jet/jet/wiki/SELECT_JSON-Statements)      
         * [INSERT](https://github.com/go-jet/jet/wiki/INSERT)
         * [UPDATE](https://github.com/go-jet/jet/wiki/UPDATE)
         * [DELETE](https://github.com/go-jet/jet/wiki/DELETE)
