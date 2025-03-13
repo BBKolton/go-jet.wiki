@@ -1,11 +1,4 @@
-## Contents
-* [`SELECT_JSON_OBJ`](#select_json_obj)
-* [`SELECT_JSON_ARR`](#select_json_arr)
-* [Combining `SELECT_JSON` Statements](#combining-select_json-statements)
-    * [Creating Complex JSON Objects with multiple `SELECT_JSON` statements](#creating-complex-json-objects-with-multiple-select_json-statements)
-    * [Combining `SELECT_JSON` with Other Statements (`SELECT`, `INSERT`, `UPDATE`, `DELETE`)](#combining-select_json-with-other-statements-select-insert-update-delete)
-* [Raw JSON](#raw-json)
-* [Custom JSON Unmarshaler](#custom-json-unmarshaler)
+
 
 -----
 
@@ -15,9 +8,18 @@ One way to avoid data duplication during the transfer between the SQL server and
 
 Depending of number of duplication and how close sql server and web server are, in some cases it is possible to achieve several-fold performance improvements over standard queries.
 
-Jet provides built-in support for JSON result generation via two specialized statement types:
-* `SELECT_JSON_OBJ` – returns a single JSON object.
-* `SELECT_JSON_ARR` – returns a JSON array of objects
+Jet provides built-in support for JSON result generation via two specialized statement types: `SELECT_JSON_OBJ` and `SELECT_JSON_ARR`.
+
+-----
+
+## Contents
+* [`SELECT_JSON_OBJ`](#select_json_obj)
+* [`SELECT_JSON_ARR`](#select_json_arr)
+* [Combining `SELECT_JSON` Statements](#combining-select_json-statements)
+    * [Creating Complex JSON Objects with multiple `SELECT_JSON` statements](#creating-complex-json-objects-with-multiple-select_json-statements)
+    * [Combining `SELECT_JSON` with Other Statements (`SELECT`, `INSERT`, `UPDATE`, `DELETE`)](#combining-select_json-with-other-statements-select-insert-update-delete)
+* [Raw JSON](#raw-json)
+* [Custom JSON Unmarshaler](#custom-json-unmarshaler)
 
 -----
 
