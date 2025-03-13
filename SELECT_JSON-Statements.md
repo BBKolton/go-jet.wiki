@@ -21,7 +21,7 @@ stmt := SELECT_JSON_OBJ(Actor.AllColumns).
 	WHERE(Actor.ActorID.EQ(Int32(2)))
 ```
 
-The destination must be a pointer to a struct or a map[string]any:
+The destination must be a pointer to a struct or a `map[string]any`:
 
 ```golang
 var dest model.Actor
@@ -70,7 +70,7 @@ stmt := SELECT_JSON_ARR(Rental.AllColumns).
 	ORDER_BY(Rental.StaffID.ASC())
 ```
 
-The destination must be a pointer to a slice of structs (e.g., []model.Rental) or a slice of maps ([]map[string]any):
+The destination must be a pointer to a slice of structs (e.g., `[]model.Rental`) or a slice of maps (`[]map[string]any`):
 
 ```golang
 var dest []model.Rental
@@ -230,7 +230,7 @@ Each nested `SELECT_JSON` used as a projection must have an alias(or the query w
 
 ### Combining SELECT_JSON with Other Statements (SELECT, INSERT, UPDATE, DELETE)
 
-`SELECT_JSON` statements can also be combined with other SQL statements to return hybrid results. For example, the following query returns the `Rentals` as a JSON array while returning the `Customer` as a regular result set.
+`SELECT_JSON` statements can also be combined with other SQL statements to return hybrid results. For example, the following query returns the `Rentals` as a JSON array while `Customers` are returned as a regular result set.
 
 ```golang
 	stmt := SELECT(
@@ -244,7 +244,7 @@ Each nested `SELECT_JSON` used as a projection must have an alias(or the query w
 	).FROM(
 		Customer,
 	).WHERE(
-		Customer.ID.EQ(Int32(11))
+		Customer.CustomerID.EQ(Int32(11)),
 	)
 
 	var dest struct {
@@ -258,6 +258,72 @@ Each nested `SELECT_JSON` used as a projection must have an alias(or the query w
 
 In this case, the query may return multiple rows, one of which contains a JSON column named `Rentals`. To ensure proper handling of the JSON column in the query result, the corresponding struct field must be tagged with the `json_column` tag.
 
+<details>
+  <summary>Click to see stmt.Sql() output</summary>
+
+`PostgreSQL/CockroachDB`:
+```sql
+SELECT customer.customer_id AS "customer.customer_id",
+     customer.store_id AS "customer.store_id",
+     customer.first_name AS "customer.first_name",
+     customer.last_name AS "customer.last_name",
+     customer.email AS "customer.email",
+     customer.address_id AS "customer.address_id",
+     customer.activebool AS "customer.activebool",
+     customer.create_date AS "customer.create_date",
+     customer.last_update AS "customer.last_update",
+     customer.active AS "customer.active",
+     (
+          SELECT json_agg(row_to_json(rentals_records)) AS "rentals_json"
+          FROM (
+                    SELECT rental.rental_id AS "rentalID",
+                         to_char(rental.rental_date, 'YYYY-MM-DD"T"HH24:MI:SS.USZ') AS "rentalDate",
+                         rental.inventory_id AS "inventoryID",
+                         rental.customer_id AS "customerID",
+                         to_char(rental.return_date, 'YYYY-MM-DD"T"HH24:MI:SS.USZ') AS "returnDate",
+                         rental.staff_id AS "staffID",
+                         to_char(rental.last_update, 'YYYY-MM-DD"T"HH24:MI:SS.USZ') AS "lastUpdate"
+                    FROM dvds.rental
+                    WHERE rental.customer_id = customer.customer_id
+                    ORDER BY rental.rental_id
+                    OFFSET $1
+               ) AS rentals_records
+     ) AS "Rentals"
+FROM dvds.customer
+WHERE customer.customer_id = $2::integer;
+```
+
+`MySQL/MariaDB`:
+```sql
+SELECT customer.customer_id AS "customer.customer_id",
+     customer.store_id AS "customer.store_id",
+     customer.first_name AS "customer.first_name",
+     customer.last_name AS "customer.last_name",
+     customer.email AS "customer.email",
+     customer.address_id AS "customer.address_id",
+     customer.active AS "customer.active",
+     customer.create_date AS "customer.create_date",
+     customer.last_update AS "customer.last_update",
+     (
+          SELECT JSON_ARRAYAGG(JSON_OBJECT(
+                    'rentalID', rental.rental_id,
+                    'rentalDate', DATE_FORMAT(rental.rental_date,'%Y-%m-%dT%H:%i:%s.%fZ'),
+                    'inventoryID', rental.inventory_id,
+                    'customerID', rental.customer_id,
+                    'returnDate', DATE_FORMAT(rental.return_date,'%Y-%m-%dT%H:%i:%s.%fZ'),
+                    'staffID', rental.staff_id,
+                    'lastUpdate', DATE_FORMAT(rental.last_update,'%Y-%m-%dT%H:%i:%s.%fZ')
+               )) AS "json"
+          FROM dvds.rental
+          WHERE rental.customer_id = customer.customer_id
+          ORDER BY rental.rental_id
+          OFFSET ?
+     ) AS "Rentals"
+FROM dvds.customer
+WHERE customer.customer_id = ?;
+```
+Args:  [1 11]
+</details>
 
 ### Raw JSON
 
@@ -308,6 +374,14 @@ By default, the `SELECT_JSON` Query method unmarshals results using the `json.Un
 For example, to use the `github.com/bytedance/sonic` library for JSON unmarshaling, you can configure it during application initialization as follows:
 
 ```golang
-qrm.GlobalConfig.JsonUnmarshalFunc = sonic.Unamrshal
+import(
+    "github.com/go-jet/jet/v2/qrm"
+    "github.com/bytedance/sonic"
+)
+
+func ServerStartUp(){
+    qrm.GlobalConfig.JsonUnmarshalFunc = sonic.Unamrshal
+}
+
 ```
-This will replace the standard library's unmarshaling function with `Unamrshal` function from the sonic libarary.
+This will replace the standard library's unmarshaling function with `Unamrshal` function from the `sonic` libarary.
