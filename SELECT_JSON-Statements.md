@@ -268,7 +268,7 @@ Each nested `SELECT_JSON` used as a projection must have an alias(or the query w
 	err := stmt.QueryContext(ctx, db, &dest)
 ```
 
-In this case, the query may return multiple rows, one of which contains a JSON column named `Rentals`. To ensure proper handling of the JSON column in the query result, the corresponding struct field must be tagged with the `json_column` tag.
+In this case, the query may return multiple rows, and multiple columns of which one is JSON column named `Rentals`. To ensure proper scanning  of the JSON column, the destination struct field must be tagged with the `json_column` tag.
 
 <details>
   <summary>Click to see stmt.Sql() output</summary>
@@ -377,7 +377,9 @@ Example (using the query from above):
 ```
 
 In this approach, the query returns the raw JSON data as a `[]byte`, which is then directly written to the HTTP response, bypassing the need for unmarshalling. 
-The generated JSON is encoded in accordance with `RFC 7159` and follows the format used by the standard library's encoding/json package.
+
+> [!NOTE]  
+> The generated JSON is encoded in accordance with `RFC 7159`, the same format used by the standard library's encoding/json package.
 
 ### Custom JSON Unmarshaler
 
@@ -396,4 +398,4 @@ func ServerStartUp(){
 }
 
 ```
-This will replace the standard library's unmarshaling function with `Unamrshal` function from the `sonic` libarary.
+This will replace default QRM JSON unmarshaling function with `Unamrshal` function from the `sonic` libarary.
