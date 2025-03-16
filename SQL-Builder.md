@@ -17,6 +17,7 @@ Following rules are applied to generate table/views SQL Builder files:
 Field name is camel case of column name. See below table for type mapping.
 - `AllColumns` is used as shorthand notation for list of all columns.
 - `MutableColumns` are all columns except primary key and generated columns. _(Useful in INSERT or UPDATE statements)_.
+- `DefaultColumns` are all columns with DEFAULT value set.
 
 ##### Mappings of database types to sql builder column types:
 PostgreSQL:   
@@ -31,13 +32,14 @@ PostgreSQL:
 | timestamp with time zone                        |  ColumnTimestampz                                  |
 | time without time zone                          |  ColumnTime                                        |
 | time with time zone                             |  ColumnTimez                                       |
+| bytea                                           |  ColumnBytea                                       |
 | enums, text, character, character varying       |                                                    |
-| bytea, uuid                                     |                                                    |
+| uuid                                            |                                                    |
 | and all remaining types                         |  ColumnString                                      |
 
 MySQL and MariaDB:   
 
-| Database type(postgres)                         | Sql builder column type                                            |
+| Database type(postgres)                         | Sql builder column type                            |
 | ----------------------------------------------- | -------------------------------------------------- |
 | boolean                                         |  ColumnBool                                        |
 | tinyint, smallint, mediumint, integer, bigint   |  ColumnInteger                                     |
@@ -45,8 +47,9 @@ MySQL and MariaDB:
 | date                                            |  ColumnDate                                        |
 | timestamp, datetime                             |  ColumnTimestamp                                   |
 | time                                            |  ColumnTime                                        |
+| blob                                            |  ColumnBlob                                        |
 | enums, text, character, character varying       |                                                    |
-| blob and all remaining types                    |  ColumnString                                      |
+| and all remaining types                         |  ColumnString                                      |
 
 #### Example
 
@@ -137,7 +140,7 @@ var MpaaRating = &struct {
 ```
 
 ### Column list
-In addition to the generated `AllColumns` and `MutableColumns` lists, the developer can create new ColumnList:
+In addition to the generated `AllColumns`, `MutableColumns` and `DefaultColumns` lists, the developer can create new `ColumnList`:
 ```go
 updateColumnList := ColumnList{Link.Description, Link.Name, Link.URL}
 
