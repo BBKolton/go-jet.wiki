@@ -5,6 +5,7 @@ Jet SQL builder supports following expression types:
  - Integer expressions
  - Float expressions
  - String expressions
+ - Blob/Bytea expressions
  - Date expressions
  - Time expressions
  - Timez expressions (Time with time zone)
@@ -82,6 +83,7 @@ ColumnBool
 ColumnInteger
 ColumnFloat
 ColumnString
+ColumnBlob/ColumnBytea
 ColumnDate
 ColumnTime
 ColumnTimez
@@ -245,6 +247,7 @@ There are wrappers for all supported types:
  - IntExp(exp)
  - FloatExp(exp)
  - StringExp(exp)
+ - BlobExp(exp)/ByteaExp(exp)
  - DateExp(exp)
  - TimeExp(exp)
  - TimezExp(exp)
